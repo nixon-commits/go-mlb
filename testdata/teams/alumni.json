@@ -1,0 +1,106 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "people": [
+    {
+      "id": 609280,
+      "fullName": "Miguel Andujar",
+      "link": "/api/v1/people/609280",
+      "firstName": "Miguel",
+      "lastName": "Andujar",
+      "primaryNumber": "41",
+      "birthDate": "1995-03-02",
+      "currentAge": 31,
+      "birthCity": "San Cristobal",
+      "birthCountry": "Dominican Republic",
+      "height": "6' 0\"",
+      "weight": 211,
+      "active": true,
+      "primaryPosition": {
+        "code": "7",
+        "name": "Outfielder",
+        "type": "Outfielder",
+        "abbreviation": "LF"
+      },
+      "useName": "Miguel",
+      "useLastName": "Andujar",
+      "middleName": "Enrique",
+      "boxscoreName": "Andujar",
+      "nickName": "Papa",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "pronunciation": "ahn-DOO-har",
+      "mlbDebutDate": "2017-06-28",
+      "batSide": {
+        "code": "R",
+        "description": "Right"
+      },
+      "pitchHand": {
+        "code": "R",
+        "description": "Right"
+      },
+      "nameFirstLast": "Miguel Andujar",
+      "nameSlug": "miguel-andujar-609280",
+      "firstLastName": "Miguel Andujar",
+      "lastFirstName": "Andujar, Miguel",
+      "lastInitName": "Andujar, M",
+      "initLastName": "M Andujar",
+      "fullFMLName": "Miguel Enrique Andujar",
+      "fullLFMName": "Andujar, Miguel Enrique",
+      "strikeZoneTop": 3.191,
+      "strikeZoneBottom": 1.61,
+      "alumniLastSeason": "2022"
+    },
+    {
+      "id": 643217,
+      "fullName": "Andrew Benintendi",
+      "link": "/api/v1/people/643217",
+      "firstName": "Andrew",
+      "lastName": "Benintendi",
+      "primaryNumber": "23",
+      "birthDate": "1994-07-06",
+      "currentAge": 31,
+      "birthCity": "Cincinnati",
+      "birthStateProvince": "OH",
+      "birthCountry": "USA",
+      "height": "5' 9\"",
+      "weight": 185,
+      "active": true,
+      "primaryPosition": {
+        "code": "7",
+        "name": "Outfielder",
+        "type": "Outfielder",
+        "abbreviation": "LF"
+      },
+      "useName": "Andrew",
+      "useLastName": "Benintendi",
+      "middleName": "Sebastian",
+      "boxscoreName": "Benintendi",
+      "nickName": "Benny",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "draftYear": 2015,
+      "mlbDebutDate": "2016-08-02",
+      "batSide": {
+        "code": "L",
+        "description": "Left"
+      },
+      "pitchHand": {
+        "code": "L",
+        "description": "Left"
+      },
+      "nameFirstLast": "Andrew Benintendi",
+      "nameSlug": "andrew-benintendi-643217",
+      "firstLastName": "Andrew Benintendi",
+      "lastFirstName": "Benintendi, Andrew",
+      "lastInitName": "Benintendi, A",
+      "initLastName": "A Benintendi",
+      "fullFMLName": "Andrew Sebastian Benintendi",
+      "fullLFMName": "Benintendi, Andrew Sebastian",
+      "strikeZoneTop": 3.068,
+      "strikeZoneBottom": 1.548,
+      "alumniLastSeason": "2022"
+    }
+  ]
+}

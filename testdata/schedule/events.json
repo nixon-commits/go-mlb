@@ -1,0 +1,794 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "totalItems": 30,
+    "totalEvents": 30,
+    "totalGames": 0,
+    "totalGamesInProgress": 0,
+    "dates": [
+        {
+            "date": "2024-07-04",
+            "totalItems": 30,
+            "totalEvents": 30,
+            "totalGames": 0,
+            "totalGamesInProgress": 0,
+            "games": [],
+            "events": [
+                {
+                    "id": 767183,
+                    "nonGameGuid": "fd1225eb-c180-44c3-863a-8c55de66c205",
+                    "name": "Classic Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T16:00:00Z",
+                    "venue": {
+                        "id": 2889,
+                        "name": "Busch Stadium",
+                        "link": "/api/v1/venues/2889"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 9,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 138,
+                            "name": "St. Louis Cardinals",
+                            "link": "/api/v1/teams/138"
+                        }
+                    ]
+                },
+                {
+                    "id": 766223,
+                    "nonGameGuid": "05b6b1a1-5c19-4423-a969-419691cce336",
+                    "name": "Ballpark Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T14:00:00Z",
+                    "venue": {
+                        "id": 2602,
+                        "name": "Great American Ball Park",
+                        "link": "/api/v1/venues/2602"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 5,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 113,
+                            "name": "Cincinnati Reds",
+                            "link": "/api/v1/teams/113"
+                        }
+                    ]
+                },
+                {
+                    "id": 766413,
+                    "nonGameGuid": "a32ce22f-afac-494a-ad4c-9e2cbd8b63c3",
+                    "name": "Dodger Stadium Pregame Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-05T01:00:00Z",
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 30,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 119,
+                            "name": "Los Angeles Dodgers",
+                            "link": "/api/v1/teams/119"
+                        }
+                    ]
+                },
+                {
+                    "id": 762253,
+                    "nonGameGuid": "4bde5819-cd49-45d7-a1a6-b5e3bc3eb57b",
+                    "name": "VIP Experience - Braves vs Giants",
+                    "eventType": {
+                        "code": "O",
+                        "name": "Other"
+                    },
+                    "eventDate": "2024-07-04T19:00:00Z",
+                    "venue": {
+                        "id": 4705,
+                        "name": "Truist Park",
+                        "link": "/api/v1/venues/4705"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 22,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 144,
+                            "name": "Atlanta Braves",
+                            "link": "/api/v1/teams/144"
+                        }
+                    ]
+                },
+                {
+                    "id": 761228,
+                    "nonGameGuid": "aa2630af-575e-4af7-8769-1185f6032910",
+                    "name": "2024 Classic Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T19:00:00Z",
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 21,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 147,
+                            "name": "New York Yankees",
+                            "link": "/api/v1/teams/147"
+                        }
+                    ]
+                },
+                {
+                    "id": 775618,
+                    "nonGameGuid": "a8c2b8f4-72e1-48c5-87b5-63fe2700313f",
+                    "name": "MLB Big Inning",
+                    "eventType": {
+                        "code": "S",
+                        "name": "Studio Event"
+                    },
+                    "eventDate": "2024-07-04T18:00:00Z",
+                    "venue": {
+                        "id": 401,
+                        "name": "TBD",
+                        "link": "/api/v1/venues/401"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 19,
+                    "publicFacing": true
+                },
+                {
+                    "id": 763463,
+                    "nonGameGuid": "8f1ab6d6-ae43-41c1-89e4-cab7b44597e7",
+                    "name": "Oracle Park Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T22:00:00Z",
+                    "venue": {
+                        "id": 2395,
+                        "name": "Oracle Park",
+                        "link": "/api/v1/venues/2395"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 29,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 137,
+                            "name": "San Francisco Giants",
+                            "link": "/api/v1/teams/137"
+                        }
+                    ]
+                },
+                {
+                    "id": 771547,
+                    "nonGameGuid": "1e529e29-af38-45c4-9b86-e386736510b4",
+                    "name": "Classic Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T15:00:00Z",
+                    "venue": {
+                        "id": 2392,
+                        "name": "Minute Maid Park",
+                        "link": "/api/v1/venues/2392"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 7,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 117,
+                            "name": "Houston Astros",
+                            "link": "/api/v1/teams/117"
+                        }
+                    ]
+                },
+                {
+                    "id": 767003,
+                    "nonGameGuid": "58e85e20-0b11-45ee-b5f7-7df0e031f46f",
+                    "name": "July 4, 2024 360 Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T16:20:00Z",
+                    "venue": {
+                        "id": 2889,
+                        "name": "Busch Stadium",
+                        "link": "/api/v1/venues/2889"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 11,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 138,
+                            "name": "St. Louis Cardinals",
+                            "link": "/api/v1/teams/138"
+                        }
+                    ]
+                },
+                {
+                    "id": 771546,
+                    "nonGameGuid": "78ff0921-4009-4a11-a1d4-6dbde0fb5dea",
+                    "name": "Minute Maid Park Ultimate Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T17:00:00Z",
+                    "venue": {
+                        "id": 2392,
+                        "name": "Minute Maid Park",
+                        "link": "/api/v1/venues/2392"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 13,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 117,
+                            "name": "Houston Astros",
+                            "link": "/api/v1/teams/117"
+                        }
+                    ]
+                },
+                {
+                    "id": 771098,
+                    "nonGameGuid": "4e38510e-6de0-4000-9814-1a18ca6f901d",
+                    "name": "2024 Pregame Glimpse of Greatness",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T17:05:00Z",
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 15,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 147,
+                            "name": "New York Yankees",
+                            "link": "/api/v1/teams/147"
+                        }
+                    ]
+                },
+                {
+                    "id": 765146,
+                    "nonGameGuid": "091cbde6-203a-4d90-b144-dfa0b2de790d",
+                    "name": "Botanic Garden Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T17:30:00Z",
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 17,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 119,
+                            "name": "Los Angeles Dodgers",
+                            "link": "/api/v1/teams/119"
+                        }
+                    ]
+                },
+                {
+                    "id": 762138,
+                    "nonGameGuid": "81c3d11b-8ac2-4378-b718-4b7d7c14aa66",
+                    "name": "Braves - Giants Batting Practice Experience",
+                    "eventType": {
+                        "code": "O",
+                        "name": "Other"
+                    },
+                    "eventDate": "2024-07-04T20:30:00Z",
+                    "venue": {
+                        "id": 4705,
+                        "name": "Truist Park",
+                        "link": "/api/v1/venues/4705"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 26,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 144,
+                            "name": "Atlanta Braves",
+                            "link": "/api/v1/teams/144"
+                        }
+                    ]
+                },
+                {
+                    "id": 765465,
+                    "nonGameGuid": "29ac49f8-ac21-4361-9d19-68f230153cb9",
+                    "name": "Target Field Pregame Experience Tour",
+                    "eventType": {
+                        "code": "O",
+                        "name": "Other"
+                    },
+                    "eventDate": "2024-07-04T14:00:00Z",
+                    "endDateTime": "2024-07-04T14:30:00Z",
+                    "venue": {
+                        "id": 3312,
+                        "name": "Target Field",
+                        "link": "/api/v1/venues/3312"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 3,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 142,
+                            "name": "Minnesota Twins",
+                            "link": "/api/v1/teams/142"
+                        }
+                    ]
+                },
+                {
+                    "id": 771544,
+                    "nonGameGuid": "5a392a7f-c807-479f-8d08-426e59658520",
+                    "name": "A Minute in Minute Maid Park",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T19:00:00Z",
+                    "venue": {
+                        "id": 2392,
+                        "name": "Minute Maid Park",
+                        "link": "/api/v1/venues/2392"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 24,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 117,
+                            "name": "Houston Astros",
+                            "link": "/api/v1/teams/117"
+                        }
+                    ]
+                },
+                {
+                    "id": 759256,
+                    "nonGameGuid": "549c7ec2-8826-468e-9d5a-2551712634c9",
+                    "name": "2024 Pregame Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T17:05:00Z",
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 14,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 147,
+                            "name": "New York Yankees",
+                            "link": "/api/v1/teams/147"
+                        }
+                    ]
+                },
+                {
+                    "id": 761629,
+                    "nonGameGuid": "a500fff2-c4df-4c82-bbc3-98f40d51b500",
+                    "name": "Kauffman Stadium Experience",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T16:30:00Z",
+                    "venue": {
+                        "id": 7,
+                        "name": "Kauffman Stadium",
+                        "link": "/api/v1/venues/7"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 12,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 118,
+                            "name": "Kansas City Royals",
+                            "link": "/api/v1/teams/118"
+                        }
+                    ]
+                },
+                {
+                    "id": 764572,
+                    "nonGameGuid": "6b5f0b04-bc3b-4571-aa34-74a9e231f970",
+                    "name": "Suite Guest Pass",
+                    "eventType": {
+                        "code": "O",
+                        "name": "Other"
+                    },
+                    "eventDate": "2024-07-04T17:10:00Z",
+                    "endDateTime": "2024-07-04T18:10:00Z",
+                    "venue": {
+                        "id": 3312,
+                        "name": "Target Field",
+                        "link": "/api/v1/venues/3312"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 16,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 142,
+                            "name": "Minnesota Twins",
+                            "link": "/api/v1/teams/142"
+                        }
+                    ]
+                },
+                {
+                    "id": 765649,
+                    "nonGameGuid": "9f46f741-0924-4255-9f50-9660614b068a",
+                    "name": "Target Field VIP Tour",
+                    "eventType": {
+                        "code": "O",
+                        "name": "Other"
+                    },
+                    "eventDate": "2024-07-04T14:00:00Z",
+                    "venue": {
+                        "id": 3312,
+                        "name": "Target Field",
+                        "link": "/api/v1/venues/3312"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 4,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 142,
+                            "name": "Minnesota Twins",
+                            "link": "/api/v1/teams/142"
+                        }
+                    ]
+                },
+                {
+                    "id": 775587,
+                    "nonGameGuid": "df7abdbc-067f-4c61-8896-6c86a8483d38",
+                    "name": "Coors Field Stadium Tours",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T16:00:00Z",
+                    "venue": {
+                        "id": 19,
+                        "name": "Coors Field",
+                        "link": "/api/v1/venues/19"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 10,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 115,
+                            "name": "Colorado Rockies",
+                            "link": "/api/v1/teams/115"
+                        }
+                    ]
+                },
+                {
+                    "id": 767714,
+                    "nonGameGuid": "04048489-b2e0-4d26-9ca0-a21eb6943755",
+                    "name": "2024 Wrigley Field Tours",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T13:00:00Z",
+                    "venue": {
+                        "id": 17,
+                        "name": "Wrigley Field",
+                        "link": "/api/v1/venues/17"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 1,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 112,
+                            "name": "Chicago Cubs",
+                            "link": "/api/v1/teams/112"
+                        }
+                    ]
+                },
+                {
+                    "id": 766818,
+                    "nonGameGuid": "6d5b3ad8-0921-4f4e-9679-f15f224ebc85",
+                    "name": "Cardinals Museum",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T16:00:00Z",
+                    "venue": {
+                        "id": 2889,
+                        "name": "Busch Stadium",
+                        "link": "/api/v1/venues/2889"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 8,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 138,
+                            "name": "St. Louis Cardinals",
+                            "link": "/api/v1/teams/138"
+                        }
+                    ]
+                },
+                {
+                    "id": 764263,
+                    "nonGameGuid": "827446f7-6e55-46ae-b654-e1c748ccb324",
+                    "name": "Truist Park Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T18:30:00Z",
+                    "venue": {
+                        "id": 4705,
+                        "name": "Truist Park",
+                        "link": "/api/v1/venues/4705"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 20,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 144,
+                            "name": "Atlanta Braves",
+                            "link": "/api/v1/teams/144"
+                        }
+                    ]
+                },
+                {
+                    "id": 768767,
+                    "nonGameGuid": "69e8fa58-af3e-4d7b-8442-5febe8fa71a4",
+                    "name": "Truist Park Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T18:00:00Z",
+                    "venue": {
+                        "id": 4705,
+                        "name": "Truist Park",
+                        "link": "/api/v1/venues/4705"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 18,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 144,
+                            "name": "Atlanta Braves",
+                            "link": "/api/v1/teams/144"
+                        }
+                    ]
+                },
+                {
+                    "id": 773118,
+                    "nonGameGuid": "09ea5799-b758-45d7-a31a-659c9cd401c3",
+                    "name": "Fenway Park Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T13:00:00Z",
+                    "venue": {
+                        "id": 3,
+                        "name": "Fenway Park",
+                        "link": "/api/v1/venues/3"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 2,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 111,
+                            "name": "Boston Red Sox",
+                            "link": "/api/v1/teams/111"
+                        }
+                    ]
+                },
+                {
+                    "id": 760892,
+                    "nonGameGuid": "ff40d8ae-1374-4374-8741-419abe35dfe8",
+                    "name": "Petco Park Daily Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T21:00:00Z",
+                    "venue": {
+                        "id": 2680,
+                        "name": "Petco Park",
+                        "link": "/api/v1/venues/2680"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 27,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 135,
+                            "name": "San Diego Padres",
+                            "link": "/api/v1/teams/135"
+                        }
+                    ]
+                },
+                {
+                    "id": 765299,
+                    "nonGameGuid": "b48e4a5b-e4f3-4333-9783-a3263302fd0a",
+                    "name": "Dodger Stadium Tours",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T19:30:00Z",
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 25,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 119,
+                            "name": "Los Angeles Dodgers",
+                            "link": "/api/v1/teams/119"
+                        }
+                    ]
+                },
+                {
+                    "id": 764659,
+                    "nonGameGuid": "ed4a5038-3393-44e1-a426-539f31ab23cf",
+                    "name": "PNC Park Tour",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T19:00:00Z",
+                    "venue": {
+                        "id": 31,
+                        "name": "PNC Park",
+                        "link": "/api/v1/venues/31"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 23,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 134,
+                            "name": "Pittsburgh Pirates",
+                            "link": "/api/v1/teams/134"
+                        }
+                    ]
+                },
+                {
+                    "id": 770743,
+                    "nonGameGuid": "d0266553-20ce-4a93-b8a5-c1e12c95fbec",
+                    "name": "Hall of Fame Admission",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T14:00:00Z",
+                    "venue": {
+                        "id": 2602,
+                        "name": "Great American Ball Park",
+                        "link": "/api/v1/venues/2602"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 6,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 113,
+                            "name": "Cincinnati Reds",
+                            "link": "/api/v1/teams/113"
+                        }
+                    ]
+                },
+                {
+                    "id": 767478,
+                    "nonGameGuid": "8cfab2fb-23c7-4339-8386-ac3a76761aff",
+                    "name": "Dodger Stadium VIP Tours",
+                    "eventType": {
+                        "code": "B",
+                        "name": "Ballpark Tours"
+                    },
+                    "eventDate": "2024-07-04T21:30:00Z",
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "isMultiDay": false,
+                    "isPrimaryCalendar": false,
+                    "eventNumber": 28,
+                    "publicFacing": true,
+                    "teams": [
+                        {
+                            "id": 119,
+                            "name": "Los Angeles Dodgers",
+                            "link": "/api/v1/teams/119"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

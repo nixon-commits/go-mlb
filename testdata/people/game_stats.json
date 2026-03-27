@@ -1,0 +1,510 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "stats": [
+        {
+            "exemptions": [],
+            "splits": [
+                {
+                    "stat": {
+                        "gamesStarted": 1,
+                        "caughtStealing": 0,
+                        "stolenBases": 0,
+                        "stolenBasePercentage": ".---",
+                        "caughtStealingPercentage": ".---",
+                        "assists": 0,
+                        "putOuts": 2,
+                        "errors": 0,
+                        "chances": 2,
+                        "fielding": ".000",
+                        "passedBall": 0,
+                        "pickoffs": 0
+                    },
+                    "type": "gameLog",
+                    "group": "fielding"
+                },
+                {
+                    "stat": {},
+                    "type": "gameLog",
+                    "group": "pitching"
+                },
+                {
+                    "stat": {
+                        "summary": "1-4 | 2B, BB, 2 K",
+                        "gamesPlayed": 1,
+                        "flyOuts": 0,
+                        "groundOuts": 1,
+                        "airOuts": 0,
+                        "runs": 1,
+                        "doubles": 1,
+                        "triples": 0,
+                        "homeRuns": 0,
+                        "strikeOuts": 2,
+                        "baseOnBalls": 1,
+                        "intentionalWalks": 0,
+                        "hits": 1,
+                        "hitByPitch": 0,
+                        "atBats": 4,
+                        "caughtStealing": 0,
+                        "stolenBases": 0,
+                        "stolenBasePercentage": ".---",
+                        "groundIntoDoublePlay": 1,
+                        "groundIntoTriplePlay": 0,
+                        "plateAppearances": 5,
+                        "totalBases": 2,
+                        "rbi": 0,
+                        "leftOnBase": 5,
+                        "sacBunts": 0,
+                        "sacFlies": 0,
+                        "catchersInterference": 0,
+                        "pickoffs": 0,
+                        "atBatsPerHomeRun": "-.--"
+                    },
+                    "type": "gameLog",
+                    "group": "hitting"
+                }
+            ]
+        },
+        {
+            "type": {
+                "displayName": "vsPlayer5Y"
+            },
+            "group": {
+                "displayName": "hitting"
+            },
+            "totalSplits": 0,
+            "exemptions": [],
+            "splits": []
+        },
+        {
+            "type": {
+                "displayName": "vsPlayer5Y"
+            },
+            "group": {
+                "displayName": "pitching"
+            },
+            "totalSplits": 0,
+            "exemptions": [],
+            "splits": []
+        },
+        {
+            "type": {
+                "displayName": "playLog"
+            },
+            "group": {
+                "displayName": "hitting"
+            },
+            "exemptions": [],
+            "splits": [
+                {
+                    "stat": {
+                        "play": {
+                            "details": {
+                                "call": {
+                                    "code": "X",
+                                    "description": "In play, out(s)"
+                                },
+                                "description": "In play, out(s)",
+                                "code": "X",
+                                "ballColor": "rgba(26, 86, 190, 1.0)",
+                                "trailColor": "rgba(50, 0, 221, 1.0)",
+                                "isInPlay": true,
+                                "isStrike": false,
+                                "isBall": false,
+                                "type": {
+                                    "code": "SI",
+                                    "description": "Sinker"
+                                },
+                                "awayScore": 0,
+                                "homeScore": 0,
+                                "isOut": true,
+                                "hasReview": false
+                            },
+                            "count": {
+                                "balls": 0,
+                                "strikes": 0,
+                                "outs": 3,
+                                "inning": 1
+                            },
+                            "pitchData": {
+                                "startSpeed": 94.0,
+                                "endSpeed": 85.6,
+                                "strikeZoneTop": 4.0,
+                                "strikeZoneBottom": 1.88,
+                                "coordinates": {
+                                    "aY": 32.401598231011775,
+                                    "aZ": -26.347708176807863,
+                                    "pfxX": 7.676538237585987,
+                                    "pfxZ": 3.1053445079170476,
+                                    "pX": -0.18932930837615258,
+                                    "pZ": 2.1877908340096424,
+                                    "vX0": -4.502325147001736,
+                                    "vY0": -136.68612887212703,
+                                    "vZ0": -5.073484587956481,
+                                    "x": 124.22,
+                                    "y": 179.71,
+                                    "x0": 0.4888129016586834,
+                                    "y0": 50.00450729748989,
+                                    "z0": 5.895826782457356,
+                                    "aX": 14.409415606092693
+                                },
+                                "breaks": {
+                                    "breakAngle": 26.4,
+                                    "breakLength": 7.2,
+                                    "breakY": 24.0,
+                                    "breakVertical": -26.5,
+                                    "breakVerticalInduced": 4.7,
+                                    "breakHorizontal": -12.8,
+                                    "spinRate": 2091,
+                                    "spinDirection": 139
+                                },
+                                "zone": 8,
+                                "typeConfidence": 2.0,
+                                "plateTime": 0.4019636554390855,
+                                "extension": 6.244829692393474
+                            },
+                            "hitData": {
+                                "launchSpeed": 99.4,
+                                "launchAngle": -20.0,
+                                "totalDistance": 7.0,
+                                "trajectory": "ground_ball",
+                                "hardness": "medium",
+                                "location": "5",
+                                "coordinates": {
+                                    "coordX": 102.33,
+                                    "coordY": 164.25
+                                }
+                            },
+                            "index": 0,
+                            "playId": "c4049ab7-ade9-4865-9397-a941d44e975f",
+                            "pitchNumber": 1,
+                            "startTime": "2024-03-28T20:19:51.056Z",
+                            "endTime": "2024-03-28T20:19:58.477Z",
+                            "isPitch": true,
+                            "type": "pitch"
+                        }
+                    }
+                },
+                {
+                    "stat": {
+                        "play": {
+                            "details": {
+                                "call": {
+                                    "code": "B",
+                                    "description": "Ball"
+                                },
+                                "description": "Ball",
+                                "code": "B",
+                                "ballColor": "rgba(39, 161, 39, 1.0)",
+                                "trailColor": "rgba(50, 0, 221, 1.0)",
+                                "isInPlay": false,
+                                "isStrike": false,
+                                "isBall": true,
+                                "type": {
+                                    "code": "SI",
+                                    "description": "Sinker"
+                                },
+                                "awayScore": 0,
+                                "homeScore": 4,
+                                "isOut": false,
+                                "hasReview": false
+                            },
+                            "count": {
+                                "balls": 4,
+                                "strikes": 0,
+                                "outs": 0,
+                                "inning": 4
+                            },
+                            "pitchData": {
+                                "startSpeed": 91.9,
+                                "endSpeed": 83.4,
+                                "strikeZoneTop": 3.79782375986549,
+                                "strikeZoneBottom": 1.95169567514817,
+                                "coordinates": {
+                                    "aY": 32.66033158180129,
+                                    "aZ": -30.5810088081764,
+                                    "pfxX": 11.057457557764986,
+                                    "pfxZ": 0.8932422448231971,
+                                    "pX": 0.19586421843961613,
+                                    "pZ": 1.7262614383503514,
+                                    "vX0": -5.210336964410526,
+                                    "vY0": -133.64338892892783,
+                                    "vZ0": -4.797869699263535,
+                                    "x": 109.53,
+                                    "y": 192.17,
+                                    "x0": 0.7495349813476491,
+                                    "y0": 50.00320940221427,
+                                    "z0": 5.77891794273231,
+                                    "aX": 19.714621892315737
+                                },
+                                "breaks": {
+                                    "breakAngle": 30.0,
+                                    "breakLength": 8.4,
+                                    "breakY": 24.0,
+                                    "breakVertical": -32.2,
+                                    "breakVerticalInduced": 0.6,
+                                    "breakHorizontal": -18.6,
+                                    "spinRate": 2125,
+                                    "spinDirection": 139
+                                },
+                                "zone": 14,
+                                "typeConfidence": 2.0,
+                                "plateTime": 0.41212595176552025,
+                                "extension": 6.141553015403259
+                            },
+                            "index": 3,
+                            "playId": "2df20735-65ed-4c6c-991c-2d84a200b51a",
+                            "pitchNumber": 4,
+                            "startTime": "2024-03-28T21:04:08.921Z",
+                            "endTime": "2024-03-28T21:04:14.617Z",
+                            "isPitch": true,
+                            "type": "pitch"
+                        }
+                    }
+                },
+                {
+                    "stat": {
+                        "play": {
+                            "details": {
+                                "call": {
+                                    "code": "W",
+                                    "description": "Swinging Strike (Blocked)"
+                                },
+                                "description": "Swinging Strike (Blocked)",
+                                "code": "W",
+                                "ballColor": "rgba(170, 21, 11, 1.0)",
+                                "trailColor": "rgba(0, 34, 255, 1.0)",
+                                "isInPlay": false,
+                                "isStrike": true,
+                                "isBall": false,
+                                "type": {
+                                    "code": "CU",
+                                    "description": "Curveball"
+                                },
+                                "awayScore": 1,
+                                "homeScore": 4,
+                                "isOut": true,
+                                "hasReview": false
+                            },
+                            "count": {
+                                "balls": 0,
+                                "strikes": 3,
+                                "outs": 1,
+                                "inning": 5
+                            },
+                            "pitchData": {
+                                "startSpeed": 82.4,
+                                "endSpeed": 75.4,
+                                "strikeZoneTop": 4.0,
+                                "strikeZoneBottom": 1.88,
+                                "coordinates": {
+                                    "aY": 27.199413662953067,
+                                    "aZ": -43.965032515302546,
+                                    "pfxX": -6.774520679050548,
+                                    "pfxZ": -8.248465758574385,
+                                    "pX": -0.7889273712706153,
+                                    "pZ": 0.7103229731452122,
+                                    "vX0": -1.141326811018883,
+                                    "vY0": -119.90360944115005,
+                                    "vZ0": -2.991387184887256,
+                                    "x": 147.07,
+                                    "y": 219.6,
+                                    "x0": 0.5745158724099954,
+                                    "y0": 50.00523563152668,
+                                    "z0": 5.968828962665248,
+                                    "aX": -9.681303040810437
+                                },
+                                "breaks": {
+                                    "breakAngle": 12.0,
+                                    "breakLength": 13.2,
+                                    "breakY": 24.0,
+                                    "breakVertical": -56.3,
+                                    "breakVerticalInduced": -15.4,
+                                    "breakHorizontal": 12.5,
+                                    "spinRate": 3160,
+                                    "spinDirection": 318
+                                },
+                                "zone": 13,
+                                "typeConfidence": 2.0,
+                                "plateTime": 0.4601016845802737,
+                                "extension": 6.229335773170544
+                            },
+                            "index": 2,
+                            "playId": "39030cfa-ff08-41ec-a103-1272dfd8f9d0",
+                            "pitchNumber": 3,
+                            "startTime": "2024-03-28T21:29:11.326Z",
+                            "endTime": "2024-03-28T21:29:16.367Z",
+                            "isPitch": true,
+                            "type": "pitch"
+                        }
+                    }
+                },
+                {
+                    "stat": {
+                        "play": {
+                            "details": {
+                                "call": {
+                                    "code": "D",
+                                    "description": "In play, no out"
+                                },
+                                "description": "In play, no out",
+                                "code": "D",
+                                "ballColor": "rgba(26, 86, 190, 1.0)",
+                                "trailColor": "rgba(0, 34, 255, 1.0)",
+                                "isInPlay": true,
+                                "isStrike": false,
+                                "isBall": false,
+                                "type": {
+                                    "code": "CU",
+                                    "description": "Curveball"
+                                },
+                                "awayScore": 4,
+                                "homeScore": 4,
+                                "isOut": false,
+                                "hasReview": false
+                            },
+                            "count": {
+                                "balls": 1,
+                                "strikes": 2,
+                                "outs": 0,
+                                "inning": 7
+                            },
+                            "pitchData": {
+                                "startSpeed": 81.6,
+                                "endSpeed": 74.4,
+                                "strikeZoneTop": 4.0,
+                                "strikeZoneBottom": 1.88,
+                                "coordinates": {
+                                    "aY": 25.69587019685944,
+                                    "aZ": -40.43710053344295,
+                                    "pfxX": 7.169587187316823,
+                                    "pfxZ": -5.863506752037823,
+                                    "pX": -0.17819213685292015,
+                                    "pZ": 2.5604147454299455,
+                                    "vX0": -1.5790505538929742,
+                                    "vY0": -118.76817010207262,
+                                    "vZ0": 0.21196959421276929,
+                                    "x": 123.79,
+                                    "y": 169.65,
+                                    "x0": -0.4301269927285104,
+                                    "y0": 50.00404856326893,
+                                    "z0": 6.1900449960025075,
+                                    "aX": 10.10075882429816
+                                },
+                                "breaks": {
+                                    "breakAngle": 13.2,
+                                    "breakLength": 12.0,
+                                    "breakY": 24.0,
+                                    "breakVertical": -51.7,
+                                    "breakVerticalInduced": -10.2,
+                                    "breakHorizontal": -12.5,
+                                    "spinRate": 3246,
+                                    "spinDirection": 32
+                                },
+                                "zone": 8,
+                                "typeConfidence": 2.0,
+                                "plateTime": 0.46365667292437607,
+                                "extension": 5.9747741647197845
+                            },
+                            "hitData": {
+                                "launchSpeed": 100.6,
+                                "launchAngle": 22.0,
+                                "totalDistance": 289.0,
+                                "trajectory": "line_drive",
+                                "hardness": "hard",
+                                "location": "7",
+                                "coordinates": {
+                                    "coordX": 42.27,
+                                    "coordY": 117.26
+                                }
+                            },
+                            "index": 6,
+                            "playId": "d718f6a5-cc8e-4677-83aa-09c98bf3d4b8",
+                            "pitchNumber": 5,
+                            "startTime": "2024-03-28T22:03:16.103Z",
+                            "endTime": "2024-03-28T22:03:29.944Z",
+                            "isPitch": true,
+                            "type": "pitch"
+                        }
+                    }
+                },
+                {
+                    "stat": {
+                        "play": {
+                            "details": {
+                                "call": {
+                                    "code": "S",
+                                    "description": "Swinging Strike"
+                                },
+                                "description": "Swinging Strike",
+                                "code": "S",
+                                "ballColor": "rgba(170, 21, 11, 1.0)",
+                                "trailColor": "rgba(119, 0, 152, 1.0)",
+                                "isInPlay": false,
+                                "isStrike": true,
+                                "isBall": false,
+                                "type": {
+                                    "code": "FS",
+                                    "description": "Splitter"
+                                },
+                                "awayScore": 5,
+                                "homeScore": 4,
+                                "isOut": true,
+                                "hasReview": false
+                            },
+                            "count": {
+                                "balls": 1,
+                                "strikes": 3,
+                                "outs": 3,
+                                "inning": 8
+                            },
+                            "pitchData": {
+                                "startSpeed": 88.1,
+                                "endSpeed": 80.6,
+                                "strikeZoneTop": 4.0,
+                                "strikeZoneBottom": 1.88,
+                                "coordinates": {
+                                    "aY": 27.50963683733916,
+                                    "aZ": -34.482713345238174,
+                                    "pfxX": -7.989039750336357,
+                                    "pfxZ": -1.402535138751909,
+                                    "pX": 0.5616331700969144,
+                                    "pZ": 0.9441520357493032,
+                                    "vX0": 10.692709522926586,
+                                    "vY0": -127.76962609207388,
+                                    "vZ0": -2.983025225078185,
+                                    "x": 95.59,
+                                    "y": 213.29,
+                                    "x0": -2.648949905119897,
+                                    "y0": 50.00432452140489,
+                                    "z0": 4.849911128616954,
+                                    "aX": -13.1477040211581
+                                },
+                                "breaks": {
+                                    "breakAngle": 18.0,
+                                    "breakLength": 9.6,
+                                    "breakY": 24.0,
+                                    "breakVertical": -38.6,
+                                    "breakVerticalInduced": -3.0,
+                                    "breakHorizontal": 11.9,
+                                    "spinRate": 1529,
+                                    "spinDirection": 257
+                                },
+                                "zone": 14,
+                                "typeConfidence": 2.0,
+                                "plateTime": 0.4294739491409447,
+                                "extension": 6.3336535533304446
+                            },
+                            "index": 3,
+                            "playId": "9429e593-8f78-48fb-acc9-1b89f58946b1",
+                            "pitchNumber": 4,
+                            "startTime": "2024-03-28T22:30:46.494Z",
+                            "endTime": "2024-03-28T22:30:51.154Z",
+                            "isPitch": true,
+                            "type": "pitch"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,455 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "totalItems": 5,
+    "totalEvents": 0,
+    "totalGames": 5,
+    "totalGamesInProgress": 0,
+    "wait": 10,
+    "dates": [
+        {
+            "date": "2024-10-25",
+            "totalItems": 1,
+            "totalEvents": 0,
+            "totalGames": 1,
+            "totalGamesInProgress": 0,
+            "games": [
+                {
+                    "gamePk": 775300,
+                    "gameGuid": "fb97fd78-be7e-4439-b30c-733a91400fbf",
+                    "link": "/api/v1.1/game/775300/feed/live",
+                    "gameType": "W",
+                    "season": "2024",
+                    "gameDate": "2024-10-26T00:08:00Z",
+                    "officialDate": "2024-10-25",
+                    "status": {
+                        "abstractGameState": "Final",
+                        "codedGameState": "F",
+                        "detailedState": "Final",
+                        "statusCode": "F",
+                        "startTimeTBD": false,
+                        "abstractGameCode": "F"
+                    },
+                    "teams": {
+                        "away": {
+                            "team": {
+                                "id": 147,
+                                "name": "New York Yankees",
+                                "link": "/api/v1/teams/147"
+                            },
+                            "leagueRecord": {
+                                "wins": 0,
+                                "losses": 1,
+                                "pct": ".000"
+                            },
+                            "score": 3,
+                            "isWinner": false,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        },
+                        "home": {
+                            "team": {
+                                "id": 119,
+                                "name": "Los Angeles Dodgers",
+                                "link": "/api/v1/teams/119"
+                            },
+                            "leagueRecord": {
+                                "wins": 1,
+                                "losses": 0,
+                                "pct": "1.000"
+                            },
+                            "score": 6,
+                            "isWinner": true,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        }
+                    },
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "content": {
+                        "link": "/api/v1/game/775300/content"
+                    },
+                    "isTie": false,
+                    "isFeaturedGame": false,
+                    "gameNumber": 1,
+                    "publicFacing": true,
+                    "doubleHeader": "N",
+                    "gamedayType": "P",
+                    "tiebreaker": "N",
+                    "calendarEventID": "14-775300-2024-10-25",
+                    "seasonDisplay": "2024",
+                    "dayNight": "night",
+                    "description": "World Series Game 1",
+                    "scheduledInnings": 9,
+                    "reverseHomeAwayStatus": false,
+                    "inningBreakLength": 120,
+                    "gamesInSeries": 7,
+                    "seriesGameNumber": 1,
+                    "seriesDescription": "World Series",
+                    "recordSource": "S",
+                    "ifNecessary": "N",
+                    "ifNecessaryDescription": "Normal Game"
+                }
+            ],
+            "events": []
+        },
+        {
+            "date": "2024-10-26",
+            "totalItems": 1,
+            "totalEvents": 0,
+            "totalGames": 1,
+            "totalGamesInProgress": 0,
+            "games": [
+                {
+                    "gamePk": 775294,
+                    "gameGuid": "e8d50a03-7c3f-44f5-87bb-43476e34fe94",
+                    "link": "/api/v1.1/game/775294/feed/live",
+                    "gameType": "W",
+                    "season": "2024",
+                    "gameDate": "2024-10-27T00:08:00Z",
+                    "officialDate": "2024-10-26",
+                    "status": {
+                        "abstractGameState": "Final",
+                        "codedGameState": "F",
+                        "detailedState": "Final",
+                        "statusCode": "F",
+                        "startTimeTBD": false,
+                        "abstractGameCode": "F"
+                    },
+                    "teams": {
+                        "away": {
+                            "team": {
+                                "id": 147,
+                                "name": "New York Yankees",
+                                "link": "/api/v1/teams/147"
+                            },
+                            "leagueRecord": {
+                                "wins": 0,
+                                "losses": 2,
+                                "pct": ".000"
+                            },
+                            "score": 2,
+                            "isWinner": false,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        },
+                        "home": {
+                            "team": {
+                                "id": 119,
+                                "name": "Los Angeles Dodgers",
+                                "link": "/api/v1/teams/119"
+                            },
+                            "leagueRecord": {
+                                "wins": 2,
+                                "losses": 0,
+                                "pct": "1.000"
+                            },
+                            "score": 4,
+                            "isWinner": true,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        }
+                    },
+                    "venue": {
+                        "id": 22,
+                        "name": "Dodger Stadium",
+                        "link": "/api/v1/venues/22"
+                    },
+                    "content": {
+                        "link": "/api/v1/game/775294/content"
+                    },
+                    "isTie": false,
+                    "isFeaturedGame": false,
+                    "gameNumber": 1,
+                    "publicFacing": true,
+                    "doubleHeader": "N",
+                    "gamedayType": "P",
+                    "tiebreaker": "N",
+                    "calendarEventID": "14-775294-2024-10-26",
+                    "seasonDisplay": "2024",
+                    "dayNight": "night",
+                    "description": "World Series Game 2",
+                    "scheduledInnings": 9,
+                    "reverseHomeAwayStatus": false,
+                    "inningBreakLength": 120,
+                    "gamesInSeries": 7,
+                    "seriesGameNumber": 2,
+                    "seriesDescription": "World Series",
+                    "recordSource": "S",
+                    "ifNecessary": "N",
+                    "ifNecessaryDescription": "Normal Game"
+                }
+            ],
+            "events": []
+        },
+        {
+            "date": "2024-10-28",
+            "totalItems": 1,
+            "totalEvents": 0,
+            "totalGames": 1,
+            "totalGamesInProgress": 0,
+            "games": [
+                {
+                    "gamePk": 775298,
+                    "gameGuid": "e6fed413-e8ca-4217-bdf0-d13912b4411a",
+                    "link": "/api/v1.1/game/775298/feed/live",
+                    "gameType": "W",
+                    "season": "2024",
+                    "gameDate": "2024-10-29T00:08:00Z",
+                    "officialDate": "2024-10-28",
+                    "status": {
+                        "abstractGameState": "Final",
+                        "codedGameState": "F",
+                        "detailedState": "Final",
+                        "statusCode": "F",
+                        "startTimeTBD": false,
+                        "abstractGameCode": "F"
+                    },
+                    "teams": {
+                        "away": {
+                            "team": {
+                                "id": 119,
+                                "name": "Los Angeles Dodgers",
+                                "link": "/api/v1/teams/119"
+                            },
+                            "leagueRecord": {
+                                "wins": 3,
+                                "losses": 0,
+                                "pct": "1.000"
+                            },
+                            "score": 4,
+                            "isWinner": true,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        },
+                        "home": {
+                            "team": {
+                                "id": 147,
+                                "name": "New York Yankees",
+                                "link": "/api/v1/teams/147"
+                            },
+                            "leagueRecord": {
+                                "wins": 0,
+                                "losses": 3,
+                                "pct": ".000"
+                            },
+                            "score": 2,
+                            "isWinner": false,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        }
+                    },
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "content": {
+                        "link": "/api/v1/game/775298/content"
+                    },
+                    "isTie": false,
+                    "isFeaturedGame": false,
+                    "gameNumber": 1,
+                    "publicFacing": true,
+                    "doubleHeader": "N",
+                    "gamedayType": "P",
+                    "tiebreaker": "N",
+                    "calendarEventID": "14-775298-2024-10-28",
+                    "seasonDisplay": "2024",
+                    "dayNight": "night",
+                    "description": "World Series Game 3",
+                    "scheduledInnings": 9,
+                    "reverseHomeAwayStatus": false,
+                    "inningBreakLength": 120,
+                    "gamesInSeries": 7,
+                    "seriesGameNumber": 3,
+                    "seriesDescription": "World Series",
+                    "recordSource": "S",
+                    "ifNecessary": "N",
+                    "ifNecessaryDescription": "Normal Game"
+                }
+            ],
+            "events": []
+        },
+        {
+            "date": "2024-10-29",
+            "totalItems": 1,
+            "totalEvents": 0,
+            "totalGames": 1,
+            "totalGamesInProgress": 0,
+            "games": [
+                {
+                    "gamePk": 775297,
+                    "gameGuid": "79cb2c8c-d698-49f7-9c33-0bb7a6895efb",
+                    "link": "/api/v1.1/game/775297/feed/live",
+                    "gameType": "W",
+                    "season": "2024",
+                    "gameDate": "2024-10-30T00:08:00Z",
+                    "officialDate": "2024-10-29",
+                    "status": {
+                        "abstractGameState": "Final",
+                        "codedGameState": "F",
+                        "detailedState": "Final",
+                        "statusCode": "F",
+                        "startTimeTBD": false,
+                        "abstractGameCode": "F"
+                    },
+                    "teams": {
+                        "away": {
+                            "team": {
+                                "id": 119,
+                                "name": "Los Angeles Dodgers",
+                                "link": "/api/v1/teams/119"
+                            },
+                            "leagueRecord": {
+                                "wins": 3,
+                                "losses": 1,
+                                "pct": ".750"
+                            },
+                            "score": 4,
+                            "isWinner": false,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        },
+                        "home": {
+                            "team": {
+                                "id": 147,
+                                "name": "New York Yankees",
+                                "link": "/api/v1/teams/147"
+                            },
+                            "leagueRecord": {
+                                "wins": 1,
+                                "losses": 3,
+                                "pct": ".250"
+                            },
+                            "score": 11,
+                            "isWinner": true,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        }
+                    },
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "content": {
+                        "link": "/api/v1/game/775297/content"
+                    },
+                    "isTie": false,
+                    "isFeaturedGame": false,
+                    "gameNumber": 1,
+                    "publicFacing": true,
+                    "doubleHeader": "N",
+                    "gamedayType": "P",
+                    "tiebreaker": "N",
+                    "calendarEventID": "14-775297-2024-10-29",
+                    "seasonDisplay": "2024",
+                    "dayNight": "night",
+                    "description": "World Series Game 4",
+                    "scheduledInnings": 9,
+                    "reverseHomeAwayStatus": false,
+                    "inningBreakLength": 120,
+                    "gamesInSeries": 7,
+                    "seriesGameNumber": 4,
+                    "seriesDescription": "World Series",
+                    "recordSource": "S",
+                    "ifNecessary": "N",
+                    "ifNecessaryDescription": "Normal Game"
+                }
+            ],
+            "events": []
+        },
+        {
+            "date": "2024-10-30",
+            "totalItems": 1,
+            "totalEvents": 0,
+            "totalGames": 1,
+            "totalGamesInProgress": 0,
+            "games": [
+                {
+                    "gamePk": 775296,
+                    "gameGuid": "920f8c2c-a626-4716-9ffb-89b3059e2dfe",
+                    "link": "/api/v1.1/game/775296/feed/live",
+                    "gameType": "W",
+                    "season": "2024",
+                    "gameDate": "2024-10-31T00:08:00Z",
+                    "officialDate": "2024-10-30",
+                    "status": {
+                        "abstractGameState": "Final",
+                        "codedGameState": "F",
+                        "detailedState": "Final",
+                        "statusCode": "F",
+                        "startTimeTBD": false,
+                        "abstractGameCode": "F"
+                    },
+                    "teams": {
+                        "away": {
+                            "team": {
+                                "id": 119,
+                                "name": "Los Angeles Dodgers",
+                                "link": "/api/v1/teams/119"
+                            },
+                            "leagueRecord": {
+                                "wins": 4,
+                                "losses": 1,
+                                "pct": ".800"
+                            },
+                            "score": 7,
+                            "isWinner": true,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        },
+                        "home": {
+                            "team": {
+                                "id": 147,
+                                "name": "New York Yankees",
+                                "link": "/api/v1/teams/147"
+                            },
+                            "leagueRecord": {
+                                "wins": 1,
+                                "losses": 4,
+                                "pct": ".200"
+                            },
+                            "score": 6,
+                            "isWinner": false,
+                            "splitSquad": false,
+                            "seriesNumber": 1
+                        }
+                    },
+                    "venue": {
+                        "id": 3313,
+                        "name": "Yankee Stadium",
+                        "link": "/api/v1/venues/3313"
+                    },
+                    "content": {
+                        "link": "/api/v1/game/775296/content"
+                    },
+                    "isTie": false,
+                    "isFeaturedGame": true,
+                    "gameNumber": 1,
+                    "publicFacing": true,
+                    "doubleHeader": "N",
+                    "gamedayType": "P",
+                    "tiebreaker": "N",
+                    "calendarEventID": "14-775296-2024-10-30",
+                    "seasonDisplay": "2024",
+                    "dayNight": "night",
+                    "description": "World Series Game 5",
+                    "scheduledInnings": 9,
+                    "reverseHomeAwayStatus": false,
+                    "inningBreakLength": 120,
+                    "gamesInSeries": 7,
+                    "seriesGameNumber": 5,
+                    "seriesDescription": "World Series",
+                    "recordSource": "S",
+                    "ifNecessary": "N",
+                    "ifNecessaryDescription": "Normal Game"
+                }
+            ],
+            "events": []
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "teams": [
+    {
+      "springLeague": {
+        "id": 115,
+        "name": "Grapefruit League",
+        "link": "/api/v1/league/115",
+        "abbreviation": "GL"
+      },
+      "allStarStatus": "N",
+      "id": 147,
+      "name": "New York Yankees",
+      "link": "/api/v1/teams/147",
+      "season": 2026,
+      "venue": {
+        "id": 3313,
+        "name": "Yankee Stadium",
+        "link": "/api/v1/venues/3313"
+      },
+      "springVenue": {
+        "id": 2523,
+        "link": "/api/v1/venues/2523"
+      },
+      "teamCode": "nya",
+      "fileCode": "nyy",
+      "abbreviation": "NYY",
+      "teamName": "Yankees",
+      "locationName": "Bronx",
+      "firstYearOfPlay": "1903",
+      "league": {
+        "id": 103,
+        "name": "American League",
+        "link": "/api/v1/league/103"
+      },
+      "division": {
+        "id": 201,
+        "name": "American League East",
+        "link": "/api/v1/divisions/201"
+      },
+      "sport": {
+        "id": 1,
+        "link": "/api/v1/sports/1",
+        "name": "Major League Baseball"
+      },
+      "shortName": "NY Yankees",
+      "franchiseName": "New York",
+      "clubName": "Yankees",
+      "active": true
+    },
+    {
+      "allStarStatus": "F",
+      "id": 386,
+      "name": "New York Yankees Prospects",
+      "link": "/api/v1/teams/386",
+      "season": 2026,
+      "venue": {
+        "id": 2523,
+        "name": "George M. Steinbrenner Field",
+        "link": "/api/v1/venues/2523"
+      },
+      "teamCode": "nyp",
+      "fileCode": "t386",
+      "abbreviation": "NYP",
+      "teamName": "Yankees Prospects",
+      "locationName": "Tampa",
+      "firstYearOfPlay": "2001",
+      "league": {
+        "id": 590,
+        "name": "Futures Game",
+        "link": "/api/v1/league/590"
+      },
+      "sport": {
+        "id": 21,
+        "link": "/api/v1/sports/21",
+        "name": "Minor League Baseball"
+      },
+      "shortName": "Yankees Prospects",
+      "parentOrgName": "New York Yankees",
+      "parentOrgId": 147,
+      "franchiseName": "Yankees Prospects",
+      "clubName": "Yankees Prospects",
+      "active": true
+    },
+    {
+      "allStarStatus": "N",
+      "id": 531,
+      "name": "Scranton/Wilkes-Barre RailRiders",
+      "link": "/api/v1/teams/531",
+      "season": 2026,
+      "venue": {
+        "id": 2797,
+        "name": "PNC Field",
+        "link": "/api/v1/venues/2797"
+      },
+      "teamCode": "swb",
+      "fileCode": "t531",
+      "abbreviation": "SWB",
+      "teamName": "RailRiders",
+      "locationName": "Moosic",
+      "firstYearOfPlay": "1989",
+      "league": {
+        "id": 117,
+        "name": "International League",
+        "link": "/api/v1/league/117"
+      },
+      "division": {
+        "id": 219,
+        "name": "International League East",
+        "link": "/api/v1/divisions/219"
+      },
+      "sport": {
+        "id": 11,
+        "link": "/api/v1/sports/11",
+        "name": "Triple-A"
+      },
+      "shortName": "Scranton/WB",
+      "parentOrgName": "New York Yankees",
+      "parentOrgId": 147,
+      "franchiseName": "Scranton/WB",
+      "clubName": "RailRiders",
+      "active": true
+    }
+  ]
+}

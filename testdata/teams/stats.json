@@ -1,0 +1,59 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "stats": [
+        {
+            "type": {
+                "displayName": "season"
+            },
+            "group": {
+                "displayName": "hitting"
+            },
+            "exemptions": [],
+            "splits": [
+                {
+                    "season": "2024",
+                    "stat": {
+                        "gamesPlayed": 162,
+                        "groundOuts": 1410,
+                        "airOuts": 1433,
+                        "runs": 815,
+                        "doubles": 243,
+                        "triples": 15,
+                        "homeRuns": 237,
+                        "strikeOuts": 1326,
+                        "baseOnBalls": 672,
+                        "intentionalWalks": 26,
+                        "hits": 1352,
+                        "hitByPitch": 49,
+                        "avg": ".248",
+                        "atBats": 5450,
+                        "obp": ".333",
+                        "slg": ".429",
+                        "ops": ".762",
+                        "caughtStealing": 26,
+                        "stolenBases": 88,
+                        "stolenBasePercentage": ".772",
+                        "caughtStealingPercentage": ".228",
+                        "groundIntoDoublePlay": 138,
+                        "numberOfPitches": 24962,
+                        "plateAppearances": 6245,
+                        "totalBases": 2336,
+                        "rbi": 782,
+                        "leftOnBase": 1141,
+                        "sacBunts": 14,
+                        "sacFlies": 57,
+                        "babip": ".283",
+                        "groundOutsToAirouts": "0.98",
+                        "catchersInterference": 3,
+                        "atBatsPerHomeRun": "23.00"
+                    },
+                    "team": {
+                        "id": 147,
+                        "name": "New York Yankees",
+                        "link": "/api/v1/teams/147"
+                    }
+                }
+            ]
+        }
+    ]
+}

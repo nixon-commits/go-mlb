@@ -549,3 +549,139 @@ type PlayEvent struct {
 	// Review (can appear on pitch events)
 	ReviewDetails *ReviewDetails `json:"reviewDetails,omitempty"`
 }
+
+// HotColdZone represents one zone in a batter's hot/cold zone display.
+type HotColdZone struct {
+	Zone  string `json:"zone"`
+	Color string `json:"color"`
+	Temp  string `json:"temp"`
+	Value string `json:"value"`
+}
+
+// HotColdZoneSplitStat contains the stat name and zone data for one split.
+type HotColdZoneSplitStat struct {
+	Name  string        `json:"name"`
+	Zones []HotColdZone `json:"zones,omitempty"`
+}
+
+// HotColdZoneSplit wraps one split's stat data.
+type HotColdZoneSplit struct {
+	Stat HotColdZoneSplitStat `json:"stat"`
+}
+
+// HotColdZoneStat contains one stat group's hot/cold zone data.
+type HotColdZoneStat struct {
+	Group      *StatDisplayType   `json:"group,omitempty"`
+	Type       *StatDisplayType   `json:"type,omitempty"`
+	Exemptions []any              `json:"exemptions,omitempty"`
+	Splits     []HotColdZoneSplit `json:"splits,omitempty"`
+}
+
+// HotColdZoneStats contains batter hot/cold zone statistics.
+type HotColdZoneStats struct {
+	Stats []HotColdZoneStat `json:"stats,omitempty"`
+}
+
+// PlayMatchup describes the batter-pitcher matchup for a plate appearance.
+type PlayMatchup struct {
+	Batter                 PersonReference    `json:"batter"`
+	BatSide                CodeDescription    `json:"batSide"`
+	Pitcher                PersonReference    `json:"pitcher"`
+	PitchHand              CodeDescription    `json:"pitchHand"`
+	PostOnFirst            *PersonReference   `json:"postOnFirst,omitempty"`
+	PostOnSecond           *PersonReference   `json:"postOnSecond,omitempty"`
+	PostOnThird            *PersonReference   `json:"postOnThird,omitempty"`
+	BatterHotColdZones     []any              `json:"batterHotColdZones,omitempty"`
+	PitcherHotColdZones    []any              `json:"pitcherHotColdZones,omitempty"`
+	BatterHotColdZoneStats *HotColdZoneStats  `json:"batterHotColdZoneStats,omitempty"`
+	Splits                 *PlayMatchupSplits `json:"splits,omitempty"`
+}
+
+// PlayResult contains the outcome of a plate appearance.
+type PlayResult struct {
+	Type        *string `json:"type,omitempty"`
+	Event       *string `json:"event,omitempty"`
+	EventType   *string `json:"eventType,omitempty"`
+	Description *string `json:"description,omitempty"`
+	RBI         *int    `json:"rbi,omitempty"`
+	AwayScore   *int    `json:"awayScore,omitempty"`
+	HomeScore   *int    `json:"homeScore,omitempty"`
+	IsOut       bool    `json:"isOut"`
+}
+
+// PlayAbout contains timing and state information for a plate appearance.
+type PlayAbout struct {
+	AtBatIndex       int    `json:"atBatIndex"`
+	HalfInning       string `json:"halfInning"`
+	IsTopInning      bool   `json:"isTopInning"`
+	Inning           int    `json:"inning"`
+	StartTime        string `json:"startTime"`
+	EndTime          string `json:"endTime"`
+	IsComplete       bool   `json:"isComplete"`
+	IsScoringPlay    bool   `json:"isScoringPlay"`
+	HasReview        bool   `json:"hasReview"`
+	HasOut           bool   `json:"hasOut"`
+	CaptivatingIndex *int   `json:"captivatingIndex,omitempty"`
+}
+
+// Play represents a single plate appearance with its result, matchup,
+// pitch-by-pitch events, and runner movements. This is the core reusable
+// type shared by playByPlay, the live feed, winProbability, and withMetrics.
+type Play struct {
+	Result        PlayResult     `json:"result"`
+	About         PlayAbout      `json:"about"`
+	Count         Count          `json:"count"`
+	Matchup       PlayMatchup    `json:"matchup"`
+	Runners       []Runner       `json:"runners,omitempty"`
+	PlayEvents    []PlayEvent    `json:"playEvents,omitempty"`
+	PitchIndex    []int          `json:"pitchIndex,omitempty"`
+	ActionIndex   []int          `json:"actionIndex,omitempty"`
+	RunnerIndex   []int          `json:"runnerIndex,omitempty"`
+	AtBatIndex    int            `json:"atBatIndex"`
+	PlayEndTime   *string        `json:"playEndTime,omitempty"`
+	ReviewDetails *ReviewDetails `json:"reviewDetails,omitempty"`
+}
+
+// InningHitCoordinates contains spray chart pixel coordinates for hits
+// in the playsByInning structure. Uses x/y keys (different from HitCoordinates
+// which uses coordX/coordY).
+type InningHitCoordinates struct {
+	X *float64 `json:"x,omitempty"`
+	Y *float64 `json:"y,omitempty"`
+}
+
+// InningHit represents a batted ball in the playsByInning hits array.
+// Includes both hits and outs (type "H" = hit, "O" = out).
+type InningHit struct {
+	Team        TeamReference         `json:"team"`
+	Inning      int                   `json:"inning"`
+	Pitcher     PersonReference       `json:"pitcher"`
+	Batter      PersonReference       `json:"batter"`
+	Coordinates *InningHitCoordinates `json:"coordinates,omitempty"`
+	Type        string                `json:"type"`
+	Description string                `json:"description"`
+}
+
+// InningHits holds the batted balls for both teams in an inning.
+type InningHits struct {
+	Away []InningHit `json:"away,omitempty"`
+	Home []InningHit `json:"home,omitempty"`
+}
+
+// PlaysByInning groups plays by inning with indices into the allPlays array
+// and spray chart hit data.
+type PlaysByInning struct {
+	StartIndex int         `json:"startIndex"`
+	EndIndex   int         `json:"endIndex"`
+	Top        []int       `json:"top,omitempty"`
+	Bottom     []int       `json:"bottom,omitempty"`
+	Hits       *InningHits `json:"hits,omitempty"`
+}
+
+// PlayByPlayResponse is the top-level response from the playByPlay endpoint.
+type PlayByPlayResponse struct {
+	AllPlays      []Play          `json:"allPlays,omitempty"`
+	CurrentPlay   *Play           `json:"currentPlay,omitempty"`
+	ScoringPlays  []int           `json:"scoringPlays,omitempty"`
+	PlaysByInning []PlaysByInning `json:"playsByInning,omitempty"`
+}

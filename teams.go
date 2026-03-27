@@ -201,3 +201,75 @@ func (s *TeamsService) Alumni(ctx context.Context, teamID int, opts ...RequestOp
 
 	return resp.People, nil
 }
+
+// Stats returns team-level statistics for the team with the given teamID.
+// It wraps GET /api/v1/teams/{teamId}/stats.
+//
+// Common options: WithStatType, WithStatGroup, WithSeason, WithFields.
+func (s *TeamsService) Stats(ctx context.Context, teamID int, opts ...RequestOption) ([]models.TeamStat, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/stats", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.StatsResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling stats response: %w", err)
+	}
+
+	return resp.Stats, nil
+}
+
+// Leaders returns the team leaderboards for the team with the given teamID.
+// It wraps GET /api/v1/teams/{teamId}/leaders.
+//
+// Common options: WithLeaderCategory, WithSeason, WithLimit, WithFields.
+func (s *TeamsService) Leaders(ctx context.Context, teamID int, opts ...RequestOption) ([]models.TeamLeaderCategory, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/leaders", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.TeamLeadersResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling leaders response: %w", err)
+	}
+
+	return resp.TeamLeaders, nil
+}
+
+// StatsAll returns team-level statistics across all teams.
+// It wraps GET /api/v1/teams/stats.
+//
+// Common options: WithStatType, WithStatGroup, WithSeason, WithFields.
+func (s *TeamsService) StatsAll(ctx context.Context, opts ...RequestOption) ([]models.TeamStat, error) {
+	body, err := s.client.do(ctx, http.MethodGet, "v1/teams/stats", opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.StatsResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling stats response: %w", err)
+	}
+
+	return resp.Stats, nil
+}
+
+// LeadersAll returns league-wide team leaderboards across all teams.
+// It wraps GET /api/v1/teams/stats/leaders.
+//
+// Common options: WithLeaderCategory, WithSeason, WithLimit, WithFields.
+func (s *TeamsService) LeadersAll(ctx context.Context, opts ...RequestOption) ([]models.LeagueLeaderCategory, error) {
+	body, err := s.client.do(ctx, http.MethodGet, "v1/teams/stats/leaders", opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.LeagueLeadersResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling league leaders response: %w", err)
+	}
+
+	return resp.LeagueLeaders, nil
+}

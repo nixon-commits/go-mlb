@@ -7,8 +7,11 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"testing"
+
+	"github.com/pmurley/go-mlb/models"
 )
 
 // loadFixture reads a test fixture file and returns its contents.
@@ -280,5 +283,101 @@ func TestTeamsService_Alumni(t *testing.T) {
 	}
 	if !found {
 		t.Error("no alumni entry with non-empty FullName found")
+	}
+}
+
+func TestTeamsService_Stats(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/stats.json")
+
+	var capturedPath string
+	var capturedQuery url.Values
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.Query()
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	stats, err := client.Teams.Stats(
+		context.Background(),
+		147,
+		WithStatType(models.StatTypeSeason),
+		WithStatGroup(models.StatGroupHitting),
+	)
+	if err != nil {
+		t.Fatalf("Stats() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147/stats" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147/stats")
+	}
+
+	if capturedQuery.Get("stats") != "season" {
+		t.Errorf("stats query param = %q, want %q", capturedQuery.Get("stats"), "season")
+	}
+
+	if capturedQuery.Get("group") != "hitting" {
+		t.Errorf("group query param = %q, want %q", capturedQuery.Get("group"), "hitting")
+	}
+
+	if len(stats) == 0 {
+		t.Fatal("Stats() returned empty slice")
+	}
+
+	found := false
+	for _, sg := range stats {
+		if len(sg.Splits) > 0 && sg.Splits[0].Stat != nil {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("no stat group with at least one split with non-nil Stat map found")
+	}
+}
+
+func TestTeamsService_Leaders(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/leaders.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	leaders, err := client.Teams.Leaders(context.Background(), 147)
+	if err != nil {
+		t.Fatalf("Leaders() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147/leaders" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147/leaders")
+	}
+
+	if len(leaders) == 0 {
+		t.Fatal("Leaders() returned empty slice")
+	}
+
+	found := false
+	for _, cat := range leaders {
+		for _, leader := range cat.Leaders {
+			if leader.Person.ID != 0 {
+				found = true
+				break
+			}
+		}
+		if found {
+			break
+		}
+	}
+	if !found {
+		t.Error("no leader category with at least one leader with non-zero Person.ID found")
 	}
 }

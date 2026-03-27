@@ -117,3 +117,120 @@ type PeopleResponse struct {
 	// People contains the list of person records returned by the API.
 	People []Person `json:"people"`
 }
+
+// PersonStat represents a stat block for a person, containing a type, group,
+// and list of splits. The stat fields within each split vary by group (hitting,
+// pitching, fielding) and type (season, career, gameLog, etc.).
+type PersonStat struct {
+	// Type is the stat type (e.g., season, career, gameLog).
+	Type StatDisplayType `json:"type"`
+	// Group is the stat group (e.g., hitting, pitching, fielding).
+	Group StatDisplayType `json:"group"`
+	// Exemptions holds any stat exemptions applied to this block (typically empty).
+	Exemptions []any `json:"exemptions,omitempty"`
+	// Splits contains the individual stat rows for this type and group.
+	Splits []PersonStatSplit `json:"splits,omitempty"`
+	// TotalSplits is the total number of splits available.
+	TotalSplits *int `json:"totalSplits,omitempty"`
+}
+
+// PersonStatSplit represents a single row of statistics within a person's
+// stat block. The Stat field uses map[string]any because the fields vary
+// significantly by stat group (hitting has ~34 fields, pitching ~62, fielding
+// ~16) and type (season vs advanced vs sabermetrics vs hotColdZones).
+type PersonStatSplit struct {
+	// Season is the season year these stats apply to.
+	Season *string `json:"season,omitempty"`
+	// Stat contains the raw stat fields as a flexible key-value map.
+	Stat map[string]any `json:"stat,omitempty"`
+	// Team is the team context for these stats.
+	Team *TeamReference `json:"team,omitempty"`
+	// Player is the player these stats belong to.
+	Player *PersonReference `json:"player,omitempty"`
+	// League is the league context for these stats.
+	League *LeagueReference `json:"league,omitempty"`
+	// Sport is the sport context for these stats.
+	Sport *SportReference `json:"sport,omitempty"`
+	// GameType is the game type filter applied (e.g., "R", "P").
+	GameType *string `json:"gameType,omitempty"`
+	// Rank is the player's rank for this stat, if applicable.
+	Rank *int `json:"rank,omitempty"`
+	// Position is the fielding position for these stats.
+	Position *Position `json:"position,omitempty"`
+
+	// gameLog-specific fields
+	// Date is the date of the game for gameLog splits.
+	Date *string `json:"date,omitempty"`
+	// Game is the game identifier for gameLog splits.
+	Game *GameReference `json:"game,omitempty"`
+	// IsHome indicates whether the game was a home game.
+	IsHome *bool `json:"isHome,omitempty"`
+	// IsWin indicates whether the game was a win.
+	IsWin *bool `json:"isWin,omitempty"`
+	// Opponent is the opposing team for gameLog splits.
+	Opponent *TeamReference `json:"opponent,omitempty"`
+
+	// Split describes the split category for statSplits/careerStatSplits.
+	Split *StatSplitInfo `json:"split,omitempty"`
+}
+
+// Award represents a single award received by a person.
+type Award struct {
+	// ID is the award code (e.g., "ALMVP", "SALMSAS").
+	ID string `json:"id"`
+	// Name is the award display name (e.g., "AL Most Valuable Player").
+	Name string `json:"name"`
+	// Date is the award date in YYYY-MM-DD format.
+	Date *string `json:"date,omitempty"`
+	// Season is the season year for the award (as a string).
+	Season *string `json:"season,omitempty"`
+	// Team is the team the player was on when receiving the award.
+	Team *TeamReference `json:"team,omitempty"`
+	// Player is the award recipient.
+	Player *PersonReference `json:"player,omitempty"`
+}
+
+// FreeAgent represents a free agent signing or declaration for a season.
+type FreeAgent struct {
+	// Player is the free agent.
+	Player PersonReference `json:"player"`
+	// OriginalTeam is the team the player left.
+	OriginalTeam *TeamReference `json:"originalTeam,omitempty"`
+	// NewTeam is the team the player signed with. For unsigned players, this may
+	// contain a malformed object with link "/api/v1/teams/null".
+	NewTeam *TeamReference `json:"newTeam,omitempty"`
+	// Notes is the contract details text (e.g., "Seven-Year Contract").
+	Notes *string `json:"notes,omitempty"`
+	// DateSigned is the signing date in YYYY-MM-DD format. Absent for unsigned players.
+	DateSigned *string `json:"dateSigned,omitempty"`
+	// DateDeclared is the free agency declaration date in YYYY-MM-DD format.
+	DateDeclared *string `json:"dateDeclared,omitempty"`
+	// Position is the player's position.
+	Position *Position `json:"position,omitempty"`
+}
+
+// PersonStatsResponse is the top-level response wrapper for person stats endpoints.
+type PersonStatsResponse struct {
+	// Copyright is the MLB copyright string returned in API responses.
+	Copyright *string `json:"copyright,omitempty"`
+	// Stats contains the stat blocks returned by the API.
+	Stats []PersonStat `json:"stats"`
+}
+
+// AwardsResponse is the top-level response wrapper for person awards endpoints.
+type AwardsResponse struct {
+	// Copyright is the MLB copyright string returned in API responses.
+	Copyright *string `json:"copyright,omitempty"`
+	// Awards contains the list of awards returned by the API.
+	Awards []Award `json:"awards"`
+}
+
+// FreeAgentsResponse is the top-level response wrapper for the free agents endpoint.
+type FreeAgentsResponse struct {
+	// Copyright is the MLB copyright string returned in API responses.
+	Copyright *string `json:"copyright,omitempty"`
+	// FreeAgents contains the list of free agent entries.
+	FreeAgents []FreeAgent `json:"freeAgents"`
+	// Season is the season year for these free agent records.
+	Season *int `json:"season,omitempty"`
+}

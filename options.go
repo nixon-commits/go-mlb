@@ -1,0 +1,241 @@
+package mlb
+
+import (
+	"fmt"
+	"log/slog"
+	"net/http"
+	"strings"
+	"time"
+)
+
+// ClientOption is a functional option for configuring a Client at construction time.
+type ClientOption func(*clientConfig)
+
+// clientConfig holds all configuration for a Client.
+type clientConfig struct {
+	httpClient      *http.Client
+	baseURL         string
+	userAgent       string
+	rateLimit       int // requests per second; 0 disables rate limiting
+	cache           Cache
+	maxCacheEntries int
+	defaultCacheTTL time.Duration
+	maxRetries      int
+	logger          *slog.Logger
+}
+
+// defaultClientConfig returns a clientConfig populated with sensible defaults.
+func defaultClientConfig() clientConfig {
+	return clientConfig{
+		httpClient:      &http.Client{Timeout: 30 * time.Second},
+		baseURL:         "https://statsapi.mlb.com",
+		userAgent:       "go-mlb/0.1.0",
+		rateLimit:       10,
+		maxCacheEntries: 1000,
+		defaultCacheTTL: 5 * time.Minute,
+		maxRetries:      3,
+	}
+}
+
+// newClientConfig applies options to the default config. Used by tests and NewClient.
+func newClientConfig(opts ...ClientOption) clientConfig {
+	cfg := defaultClientConfig()
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+	return cfg
+}
+
+// WithHTTPClient sets a custom *http.Client for the SDK to use. This allows
+// callers to configure transport-level settings such as TLS, proxies, or
+// custom timeouts.
+func WithHTTPClient(c *http.Client) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.httpClient = c
+	}
+}
+
+// WithBaseURL overrides the default MLB Stats API base URL. Any trailing slash
+// is trimmed. Useful for testing against a local stub server.
+func WithBaseURL(u string) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.baseURL = strings.TrimRight(u, "/")
+	}
+}
+
+// WithUserAgent sets the User-Agent header sent with every request.
+func WithUserAgent(ua string) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.userAgent = ua
+	}
+}
+
+// WithRateLimit sets the maximum number of requests per second the client will
+// issue. A value of 0 disables rate limiting entirely.
+func WithRateLimit(rps int) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.rateLimit = rps
+	}
+}
+
+// WithCache sets the Cache implementation used for response caching. Passing
+// nil disables caching. The SDK provides InMemoryCache as a default
+// implementation; callers may supply any Cache-compatible implementation.
+func WithCache(c Cache) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.cache = c
+	}
+}
+
+// WithMaxRetries sets the maximum number of retry attempts for transient
+// failures (e.g. 429 Too Many Requests, 503 Service Unavailable). Setting this
+// to 0 disables retries.
+func WithMaxRetries(n int) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.maxRetries = n
+	}
+}
+
+// WithLogger attaches a *slog.Logger for debug-level visibility into request
+// lifecycle events. Each request is tagged with a correlation ID. Passing nil
+// disables logging.
+func WithLogger(l *slog.Logger) ClientOption {
+	return func(cfg *clientConfig) {
+		cfg.logger = l
+	}
+}
+
+// RequestOption is a functional option for configuring a single API request.
+type RequestOption func(*requestConfig)
+
+// requestConfig holds per-request parameters that are applied on top of client
+// defaults.
+type requestConfig struct {
+	queryParams map[string]string
+	noCache     bool
+	cacheTTL    time.Duration
+}
+
+// newRequestConfig applies options to a zero-value requestConfig. Used by
+// individual API methods to build query parameters.
+func newRequestConfig(opts ...RequestOption) requestConfig {
+	cfg := requestConfig{queryParams: make(map[string]string)}
+	for _, opt := range opts {
+		opt(&cfg)
+	}
+	return cfg
+}
+
+// setQueryParam returns a RequestOption that sets the named query parameter to
+// the given value, overwriting any previously set value for the same key.
+func setQueryParam(key, value string) RequestOption {
+	return func(cfg *requestConfig) {
+		if cfg.queryParams == nil {
+			cfg.queryParams = make(map[string]string)
+		}
+		cfg.queryParams[key] = value
+	}
+}
+
+// joinInts converts a slice of ints to a comma-separated string, suitable for
+// MLB API parameters that accept multiple IDs.
+func joinInts(ids []int) string {
+	parts := make([]string, len(ids))
+	for i, id := range ids {
+		parts[i] = fmt.Sprintf("%d", id)
+	}
+	return strings.Join(parts, ",")
+}
+
+// WithSeason filters results to the given season year (e.g. 2024). Maps to the
+// "season" query parameter.
+func WithSeason(year int) RequestOption {
+	return setQueryParam("season", fmt.Sprintf("%d", year))
+}
+
+// WithSportID filters results to the given sport ID. Maps to the "sportId"
+// query parameter. The primary MLB sport ID is 1.
+func WithSportID(id int) RequestOption {
+	return setQueryParam("sportId", fmt.Sprintf("%d", id))
+}
+
+// WithLeagueID filters results to one or more league IDs. Multiple IDs are
+// joined as a comma-separated string in the "leagueId" query parameter.
+func WithLeagueID(ids ...int) RequestOption {
+	return setQueryParam("leagueId", joinInts(ids))
+}
+
+// WithTeamID filters results to one or more team IDs. Multiple IDs are joined
+// as a comma-separated string in the "teamId" query parameter.
+func WithTeamID(ids ...int) RequestOption {
+	return setQueryParam("teamId", joinInts(ids))
+}
+
+// WithHydrate requests additional data to be embedded in the response via the
+// MLB API's hydration system. Multiple values are joined with commas. Example:
+// WithHydrate("team", "person") produces hydrate=team,person.
+func WithHydrate(values ...string) RequestOption {
+	return setQueryParam("hydrate", strings.Join(values, ","))
+}
+
+// WithFields limits the response to specific fields, reducing payload size.
+// Multiple field names are joined with commas. Maps to the "fields" query
+// parameter.
+func WithFields(fields ...string) RequestOption {
+	return setQueryParam("fields", strings.Join(fields, ","))
+}
+
+// WithGameType filters results to the given game type code. Common values
+// include "R" (regular season), "P" (postseason), "S" (spring training), and
+// "A" (All-Star). Maps to the "gameType" query parameter.
+func WithGameType(gt string) RequestOption {
+	return setQueryParam("gameType", gt)
+}
+
+// WithStartDate sets the inclusive start date for date-ranged queries. The
+// expected format is "YYYY-MM-DD". Maps to the "startDate" query parameter.
+func WithStartDate(date string) RequestOption {
+	return setQueryParam("startDate", date)
+}
+
+// WithEndDate sets the inclusive end date for date-ranged queries. The
+// expected format is "YYYY-MM-DD". Maps to the "endDate" query parameter.
+func WithEndDate(date string) RequestOption {
+	return setQueryParam("endDate", date)
+}
+
+// WithLimit sets the maximum number of results to return per page. Maps to the
+// "limit" query parameter.
+func WithLimit(n int) RequestOption {
+	return setQueryParam("limit", fmt.Sprintf("%d", n))
+}
+
+// WithOffset sets the zero-based starting index for paginated results. Maps to
+// the "offset" query parameter.
+func WithOffset(n int) RequestOption {
+	return setQueryParam("offset", fmt.Sprintf("%d", n))
+}
+
+// WithQueryParam is an escape hatch that sets an arbitrary query parameter by
+// key and value. Use this for parameters the SDK does not yet have a typed
+// option for, or when you need to pass raw API syntax directly.
+func WithQueryParam(key, value string) RequestOption {
+	return setQueryParam(key, value)
+}
+
+// WithNoCache bypasses the cache for this request, always fetching a fresh
+// response from the API regardless of any cached value.
+func WithNoCache() RequestOption {
+	return func(cfg *requestConfig) {
+		cfg.noCache = true
+	}
+}
+
+// WithCacheTTL sets a per-request cache TTL, overriding the client's default
+// cache TTL for this response only. A duration of zero means the entry never
+// expires.
+func WithCacheTTL(d time.Duration) RequestOption {
+	return func(cfg *requestConfig) {
+		cfg.cacheTTL = d
+	}
+}

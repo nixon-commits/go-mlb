@@ -231,3 +231,85 @@ type BoxscoreFieldingStats struct {
 	CaughtStealingPercentage *string `json:"caughtStealingPercentage,omitempty"`
 	StolenBasePercentage     *string `json:"stolenBasePercentage,omitempty"`
 }
+
+// Boxscore represents the full boxscore for a game.
+// Returned by GET /api/v1/game/{gamePk}/boxscore and embedded in the
+// live feed at liveData.boxscore.
+type Boxscore struct {
+	Teams         BoxscoreTeams  `json:"teams"`
+	Officials     []Official     `json:"officials,omitempty"`
+	Info          []InfoItem     `json:"info,omitempty"`
+	PitchingNotes []string       `json:"pitchingNotes,omitempty"`
+	TopPerformers []TopPerformer `json:"topPerformers,omitempty"`
+}
+
+// BoxscoreTeams holds the home and away team boxscores.
+type BoxscoreTeams struct {
+	Home *TeamBoxscore `json:"home,omitempty"`
+	Away *TeamBoxscore `json:"away,omitempty"`
+}
+
+// TeamBoxscore represents one team's full boxscore data including team stats,
+// per-player stats, lineup info, and game notes.
+type TeamBoxscore struct {
+	Team         *Team                     `json:"team,omitempty"`
+	TeamStats    BoxscoreStatGroup         `json:"teamStats"`
+	Players      map[string]PlayerBoxscore `json:"players,omitempty"`
+	Batters      []int                     `json:"batters,omitempty"`
+	Pitchers     []int                     `json:"pitchers,omitempty"`
+	Bench        []int                     `json:"bench,omitempty"`
+	Bullpen      []int                     `json:"bullpen,omitempty"`
+	BattingOrder []int                     `json:"battingOrder,omitempty"`
+	Info         []BoxscoreInfoSection     `json:"info,omitempty"`
+	Note         []InfoItem                `json:"note,omitempty"`
+}
+
+// PlayerBoxscore represents a single player's boxscore entry with game stats,
+// season stats, position, and game status.
+type PlayerBoxscore struct {
+	Person       PersonReference   `json:"person"`
+	JerseyNumber *string           `json:"jerseyNumber,omitempty"`
+	Position     *Position         `json:"position,omitempty"`
+	Status       *CodeDescription  `json:"status,omitempty"`
+	ParentTeamID *int              `json:"parentTeamId,omitempty"`
+	BattingOrder *string           `json:"battingOrder,omitempty"`
+	Stats        BoxscoreStatGroup `json:"stats"`
+	SeasonStats  BoxscoreStatGroup `json:"seasonStats"`
+	GameStatus   *PlayerGameStatus `json:"gameStatus,omitempty"`
+	AllPositions []Position        `json:"allPositions,omitempty"`
+}
+
+// PlayerGameStatus indicates a player's current state in a live game.
+type PlayerGameStatus struct {
+	IsCurrentBatter  bool `json:"isCurrentBatter"`
+	IsCurrentPitcher bool `json:"isCurrentPitcher"`
+	IsOnBench        bool `json:"isOnBench"`
+	IsSubstitute     bool `json:"isSubstitute"`
+}
+
+// Official represents an umpire or other game official.
+type Official struct {
+	Official     PersonReference `json:"official"`
+	OfficialType string          `json:"officialType"`
+}
+
+// InfoItem represents a label/value pair used in game notes and team info.
+// The Value field is optional — the date entry in boxscore info has only a label.
+type InfoItem struct {
+	Label string  `json:"label"`
+	Value *string `json:"value,omitempty"`
+}
+
+// BoxscoreInfoSection represents a titled section of game notes (e.g., "BATTING",
+// "BASERUNNING") with a list of label/value items.
+type BoxscoreInfoSection struct {
+	Title     string     `json:"title"`
+	FieldList []InfoItem `json:"fieldList,omitempty"`
+}
+
+// TopPerformer identifies a standout player from the game (typically both
+// starting pitchers and the best hitter).
+type TopPerformer struct {
+	Type   string         `json:"type"`
+	Player PlayerBoxscore `json:"player"`
+}

@@ -313,3 +313,82 @@ type TopPerformer struct {
 	Type   string         `json:"type"`
 	Player PlayerBoxscore `json:"player"`
 }
+
+// Count represents a balls/strikes/outs count. Used at the Play level (final count)
+// and inside each PlayEvent (count after that event).
+type Count struct {
+	Balls   int `json:"balls"`
+	Strikes int `json:"strikes"`
+	Outs    int `json:"outs"`
+}
+
+// Coordinates3D represents a 3D point used in strike zone edge positioning.
+type Coordinates3D struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+	Z float64 `json:"z"`
+}
+
+// Violation represents a pitch timer or other rule violation on a no-pitch event.
+type Violation struct {
+	Type        string           `json:"type"`
+	Description string           `json:"description"`
+	Player      *PersonReference `json:"player,omitempty"`
+}
+
+// ReviewDetails contains information about a replay review. Appears at both
+// the Play level and PlayEvent level.
+type ReviewDetails struct {
+	ChallengeTeamID *int             `json:"challengeTeamId,omitempty"`
+	InProgress      bool             `json:"inProgress"`
+	IsOverturned    bool             `json:"isOverturned"`
+	Player          *PersonReference `json:"player,omitempty"`
+	ReviewType      *string          `json:"reviewType,omitempty"`
+}
+
+// PlayMatchupSplits describes the batter/pitcher split context for a plate appearance.
+type PlayMatchupSplits struct {
+	Batter    string `json:"batter"`
+	Pitcher   string `json:"pitcher"`
+	MenOnBase string `json:"menOnBase"`
+}
+
+// RunnerMovement describes where a runner moved during a play.
+// Base values are nil (batter), "1B", "2B", "3B", or "score".
+type RunnerMovement struct {
+	OriginBase *string `json:"originBase,omitempty"`
+	Start      *string `json:"start,omitempty"`
+	End        *string `json:"end,omitempty"`
+	OutBase    *string `json:"outBase,omitempty"`
+	IsOut      bool    `json:"isOut"`
+	OutNumber  *int    `json:"outNumber,omitempty"`
+}
+
+// RunnerDetails contains event information for a specific runner's movement.
+type RunnerDetails struct {
+	Event              string           `json:"event"`
+	EventType          string           `json:"eventType"`
+	MovementReason     *string          `json:"movementReason,omitempty"`
+	Runner             PersonReference  `json:"runner"`
+	ResponsiblePitcher *PersonReference `json:"responsiblePitcher,omitempty"`
+	IsScoringEvent     bool             `json:"isScoringEvent"`
+	RBI                bool             `json:"rbi"`
+	Earned             bool             `json:"earned"`
+	TeamUnearned       bool             `json:"teamUnearned"`
+	PlayIndex          int              `json:"playIndex"`
+}
+
+// RunnerCredit assigns fielding credit for a play involving a runner.
+type RunnerCredit struct {
+	Player   PersonReference `json:"player"`
+	Position Position        `json:"position"`
+	Credit   string          `json:"credit"`
+}
+
+// Runner represents one runner's movement, details, and fielding credits
+// during a play.
+type Runner struct {
+	Movement RunnerMovement `json:"movement"`
+	Details  RunnerDetails  `json:"details"`
+	Credits  []RunnerCredit `json:"credits,omitempty"`
+}

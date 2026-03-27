@@ -54,6 +54,22 @@ type GameReference struct {
 	Link string `json:"link"`
 }
 
+// StatDisplayType represents the display name for a stat type or group in
+// stats responses across teams, people, and other endpoint groups.
+type StatDisplayType struct {
+	// DisplayName is the human-readable label for this stat type or group.
+	DisplayName string `json:"displayName"`
+}
+
+// StatSplitInfo represents the code and description for a statistical split
+// category (e.g., "vl" / "vs. Left").
+type StatSplitInfo struct {
+	// Code is the short code identifying the split.
+	Code string `json:"code"`
+	// Description is the human-readable description of the split.
+	Description string `json:"description"`
+}
+
 // CodeDescription represents a code/description pair used throughout the API
 // for bat side, pitch hand, game type, and similar enumerations.
 type CodeDescription struct {

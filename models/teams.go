@@ -93,25 +93,10 @@ type CoachEntry struct {
 	Title *string `json:"title,omitempty"`
 }
 
-// StatDisplayType represents the display name for a stat type or group in team stats responses.
-type StatDisplayType struct {
-	// DisplayName is the human-readable label for this stat type or group.
-	DisplayName string `json:"displayName"`
-}
-
-// StatSplitInfo represents the code and description for a statistical split category
-// (e.g., "vl" / "vs. Left").
-type StatSplitInfo struct {
-	// Code is the short code identifying the split.
-	Code string `json:"code"`
-	// Description is the human-readable description of the split.
-	Description string `json:"description"`
-}
-
 // TeamStatSplit represents a single row of team statistics within a stat type/group response.
 type TeamStatSplit struct {
 	// Season is the season year these stats apply to.
-	Season string `json:"season,omitempty"`
+	Season *string `json:"season,omitempty"`
 	// Stat contains the raw stat fields as a flexible key-value map, since the
 	// fields vary significantly by stat group and type.
 	Stat map[string]any `json:"stat,omitempty"`

@@ -1,0 +1,65 @@
+// Package models defines the response types for the MLB Stats API.
+//
+// Types are organized by endpoint group, with shared types that appear
+// across multiple endpoints in this file (common.go).
+package models
+
+// TeamReference is a lightweight team identifier embedded in API responses.
+// When hydrated, the full Team type is used instead.
+type TeamReference struct {
+	ID   int    `json:"id"`
+	Name string `json:"name,omitempty"`
+	Link string `json:"link"`
+}
+
+// PersonReference is a lightweight person identifier embedded in API responses.
+// When hydrated, the full Person type is used instead.
+type PersonReference struct {
+	ID       int    `json:"id"`
+	FullName string `json:"fullName,omitempty"`
+	Link     string `json:"link"`
+}
+
+// VenueReference is a lightweight venue identifier embedded in API responses.
+// When hydrated, the full Venue type is used instead.
+type VenueReference struct {
+	ID   int    `json:"id"`
+	Name string `json:"name,omitempty"`
+	Link string `json:"link"`
+}
+
+// DivisionReference is a lightweight division identifier embedded in API responses.
+type DivisionReference struct {
+	ID   int    `json:"id"`
+	Name string `json:"name,omitempty"`
+	Link string `json:"link"`
+}
+
+// LeagueReference is a lightweight league identifier embedded in API responses.
+type LeagueReference struct {
+	ID   int    `json:"id"`
+	Name string `json:"name,omitempty"`
+	Link string `json:"link"`
+}
+
+// SportReference is a lightweight sport identifier embedded in API responses.
+type SportReference struct {
+	ID   int    `json:"id"`
+	Name string `json:"name,omitempty"`
+	Link string `json:"link"`
+}
+
+// CodeDescription represents a code/description pair used throughout the API
+// for bat side, pitch hand, game type, and similar enumerations.
+type CodeDescription struct {
+	Code        string `json:"code"`
+	Description string `json:"description"`
+}
+
+// Position represents a player's fielding position.
+type Position struct {
+	Code         string `json:"code"`
+	Name         string `json:"name"`
+	Type         string `json:"type"`
+	Abbreviation string `json:"abbreviation"`
+}

@@ -22,7 +22,9 @@ import (
 // It is safe for concurrent use from multiple goroutines.
 type Client struct {
 	// Teams provides access to the Teams endpoints of the MLB Stats API.
-	Teams    *TeamsService
+	Teams *TeamsService
+	// People provides access to the People endpoints of the MLB Stats API.
+	People   *PeopleService
 	internal *internalClient
 }
 
@@ -68,6 +70,7 @@ func NewClient(opts ...ClientOption) *Client {
 
 	c := &Client{internal: ic}
 	c.Teams = &TeamsService{client: ic}
+	c.People = &PeopleService{client: ic}
 	return c
 }
 

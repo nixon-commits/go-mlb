@@ -37,14 +37,28 @@ const (
 	TeamBrewers       = 158
 )
 
-// Well-known sport IDs.
+// Well-known sport IDs for active sport levels tracked by the MLB Stats API.
 const (
-	SportMLB      = 1
-	SportTripleA  = 11
-	SportDoubleA  = 12
-	SportHighA    = 13
-	SportSingleA  = 14
-	SportRookie   = 16
+	SportMLB            = 1
+	SportTripleA        = 11
+	SportDoubleA        = 12
+	SportHighA          = 13
+	SportSingleA        = 14
+	SportRookie         = 16
+	SportWinterLeagues  = 17
+	SportMinorLeagues   = 21
+	SportCollege        = 22
+	SportIndependent    = 23
+	SportNPB            = 31  // Nippon Professional Baseball
+	SportKBO            = 32  // Korean Baseball Organization
+	SportInternational  = 51
+	SportOlympic        = 52
+	SportNegroLeagues   = 61
+	SportHighSchool     = 586
+	SportInternational18U = 509
+	SportInternational16U = 510
+	SportWomensSoftball = 576
+	SportInternationalAmateur = 6005
 )
 
 // Well-known league IDs.

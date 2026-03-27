@@ -59,3 +59,27 @@ func (s *GameService) Boxscore(ctx context.Context, gamePk int, opts ...RequestO
 
 	return &wrapper.Boxscore, nil
 }
+
+// PlayByPlay returns the complete play-by-play data for the given game,
+// including every at-bat, pitch, and action event with Statcast tracking data.
+// It wraps GET /api/v1/game/{gamePk}/playByPlay.
+//
+// The Play types returned here are the same structure used by the live feed,
+// winProbability, and withMetrics endpoints.
+// Common options: WithTimecode, WithFields.
+func (s *GameService) PlayByPlay(ctx context.Context, gamePk int, opts ...RequestOption) (*models.PlayByPlayResponse, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/game/%d/playByPlay", gamePk), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var wrapper struct {
+		Copyright *string `json:"copyright,omitempty"`
+		models.PlayByPlayResponse
+	}
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling play-by-play response: %w", err)
+	}
+
+	return &wrapper.PlayByPlayResponse, nil
+}

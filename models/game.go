@@ -392,3 +392,93 @@ type Runner struct {
 	Details  RunnerDetails  `json:"details"`
 	Credits  []RunnerCredit `json:"credits,omitempty"`
 }
+
+// PitchCoordinates contains Statcast tracking coordinate data for a pitch.
+// pX/pZ are plate-crossing position (feet from center/ground) for strike zone plotting.
+// x/y are pixel coordinates for strike zone graphic rendering.
+// x0/y0/z0 are the release point. vX0/vY0/vZ0 are initial velocity. aX/aY/aZ are acceleration.
+type PitchCoordinates struct {
+	AX   *float64 `json:"aX,omitempty"`
+	AY   *float64 `json:"aY,omitempty"`
+	AZ   *float64 `json:"aZ,omitempty"`
+	PfxX *float64 `json:"pfxX,omitempty"`
+	PfxZ *float64 `json:"pfxZ,omitempty"`
+	PX   *float64 `json:"pX,omitempty"`
+	PZ   *float64 `json:"pZ,omitempty"`
+	VX0  *float64 `json:"vX0,omitempty"`
+	VY0  *float64 `json:"vY0,omitempty"`
+	VZ0  *float64 `json:"vZ0,omitempty"`
+	X    *float64 `json:"x,omitempty"`
+	Y    *float64 `json:"y,omitempty"`
+	X0   *float64 `json:"x0,omitempty"`
+	Y0   *float64 `json:"y0,omitempty"`
+	Z0   *float64 `json:"z0,omitempty"`
+}
+
+// PitchBreaks contains pitch movement data. BreakLength and BreakY are present
+// in 2024 data but absent in 2026. All fields are optional.
+type PitchBreaks struct {
+	BreakAngle           *float64 `json:"breakAngle,omitempty"`
+	BreakHorizontal      *float64 `json:"breakHorizontal,omitempty"`
+	BreakLength          *float64 `json:"breakLength,omitempty"`
+	BreakVertical        *float64 `json:"breakVertical,omitempty"`
+	BreakVerticalInduced *float64 `json:"breakVerticalInduced,omitempty"`
+	BreakY               *float64 `json:"breakY,omitempty"`
+	SpinRate             *int     `json:"spinRate,omitempty"`
+	SpinDirection        *int     `json:"spinDirection,omitempty"`
+}
+
+// StrikeZoneInfo contains detailed strike zone edge positioning data.
+// Present in 2026+ games only; nil for earlier games.
+type StrikeZoneInfo struct {
+	BaseballDiameterInches *float64       `json:"baseballDiameterInches,omitempty"`
+	DepthInches            *float64       `json:"depthInches,omitempty"`
+	EdgeDistance           *float64       `json:"edgeDistance,omitempty"`
+	EdgePositionBall       *Coordinates3D `json:"edgePositionBall,omitempty"`
+	EdgePositionZone       *Coordinates3D `json:"edgePositionZone,omitempty"`
+	IsStrike               *bool          `json:"isStrike,omitempty"`
+	PlateX                 *float64       `json:"plateX,omitempty"`
+	PlateY                 *float64       `json:"plateY,omitempty"`
+	PlateZ                 *float64       `json:"plateZ,omitempty"`
+	StrikeZoneBottom       *float64       `json:"strikeZoneBottom,omitempty"`
+	StrikeZoneTop          *float64       `json:"strikeZoneTop,omitempty"`
+	WidthInches            *float64       `json:"widthInches,omitempty"`
+}
+
+// PitchData contains Statcast pitch tracking data including speed, location,
+// movement, and strike zone information. Covers both 2024-era fields
+// (TypeConfidence) and 2026-era fields (StrikeZoneInfo, StrikeZoneDepth,
+// StrikeZoneWidth). Fields absent in a given era unmarshal as nil.
+type PitchData struct {
+	StartSpeed       *float64          `json:"startSpeed,omitempty"`
+	EndSpeed         *float64          `json:"endSpeed,omitempty"`
+	StrikeZoneTop    *float64          `json:"strikeZoneTop,omitempty"`
+	StrikeZoneBottom *float64          `json:"strikeZoneBottom,omitempty"`
+	Coordinates      *PitchCoordinates `json:"coordinates,omitempty"`
+	Breaks           *PitchBreaks      `json:"breaks,omitempty"`
+	Zone             *int              `json:"zone,omitempty"`
+	TypeConfidence   *float64          `json:"typeConfidence,omitempty"`
+	PlateTime        *float64          `json:"plateTime,omitempty"`
+	Extension        *float64          `json:"extension,omitempty"`
+	StrikeZoneDepth  *float64          `json:"strikeZoneDepth,omitempty"`
+	StrikeZoneWidth  *float64          `json:"strikeZoneWidth,omitempty"`
+	StrikeZoneInfo   *StrikeZoneInfo   `json:"strikeZoneInfo,omitempty"`
+}
+
+// HitCoordinates contains spray chart pixel coordinates for a batted ball.
+type HitCoordinates struct {
+	CoordX *float64 `json:"coordX,omitempty"`
+	CoordY *float64 `json:"coordY,omitempty"`
+}
+
+// HitData contains Statcast batted ball data. Only present on pitch events
+// where IsInPlay is true.
+type HitData struct {
+	LaunchSpeed   *float64        `json:"launchSpeed,omitempty"`
+	LaunchAngle   *float64        `json:"launchAngle,omitempty"`
+	TotalDistance *float64        `json:"totalDistance,omitempty"`
+	Trajectory    *string         `json:"trajectory,omitempty"`
+	Hardness      *string         `json:"hardness,omitempty"`
+	Location      *string         `json:"location,omitempty"`
+	Coordinates   *HitCoordinates `json:"coordinates,omitempty"`
+}

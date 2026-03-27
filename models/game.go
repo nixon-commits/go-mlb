@@ -482,3 +482,70 @@ type HitData struct {
 	Location      *string         `json:"location,omitempty"`
 	Coordinates   *HitCoordinates `json:"coordinates,omitempty"`
 }
+
+// PlayEventDetails contains the details for a play event. Fields vary by
+// event type (pitch, action, pickoff, stepoff, no_pitch). Type-specific
+// fields are pointers and nil when not applicable.
+type PlayEventDetails struct {
+	// Common (all types)
+	Description string `json:"description"`
+	IsOut       bool   `json:"isOut"`
+	HasReview   bool   `json:"hasReview"`
+
+	// Pitch
+	Call       *CodeDescription `json:"call,omitempty"`
+	Code       *string          `json:"code,omitempty"`
+	BallColor  *string          `json:"ballColor,omitempty"`
+	TrailColor *string          `json:"trailColor,omitempty"`
+	IsInPlay   *bool            `json:"isInPlay,omitempty"`
+	IsStrike   *bool            `json:"isStrike,omitempty"`
+	IsBall     *bool            `json:"isBall,omitempty"`
+	Type       *CodeDescription `json:"type,omitempty"`
+
+	// Action
+	Event         *string `json:"event,omitempty"`
+	EventType     *string `json:"eventType,omitempty"`
+	AwayScore     *int    `json:"awayScore,omitempty"`
+	HomeScore     *int    `json:"homeScore,omitempty"`
+	IsScoringPlay *bool   `json:"isScoringPlay,omitempty"`
+
+	// Pickoff / stepoff
+	FromCatcher      *bool `json:"fromCatcher,omitempty"`
+	DisengagementNum *int  `json:"disengagementNum,omitempty"`
+
+	// No-pitch
+	Violation *Violation `json:"violation,omitempty"`
+}
+
+// PlayEvent represents a single event within a plate appearance. Five event
+// types share this struct: "pitch", "action", "pickoff", "stepoff", "no_pitch".
+// Type-specific fields use pointers and are nil when not applicable to the
+// event's type.
+type PlayEvent struct {
+	// Common (all types)
+	Type      string           `json:"type"`
+	Index     int              `json:"index"`
+	IsPitch   bool             `json:"isPitch"`
+	Count     Count            `json:"count"`
+	Details   PlayEventDetails `json:"details"`
+	StartTime *string          `json:"startTime,omitempty"`
+	EndTime   *string          `json:"endTime,omitempty"`
+	PlayID    *string          `json:"playId,omitempty"`
+
+	// Pitch-specific
+	PitchData   *PitchData `json:"pitchData,omitempty"`
+	HitData     *HitData   `json:"hitData,omitempty"`
+	PitchNumber *int       `json:"pitchNumber,omitempty"`
+
+	// Action-specific
+	Player            *PersonReference `json:"player,omitempty"`
+	IsSubstitution    *bool            `json:"isSubstitution,omitempty"`
+	Position          *Position        `json:"position,omitempty"`
+	ReplacedPlayer    *PersonReference `json:"replacedPlayer,omitempty"`
+	BattingOrder      *string          `json:"battingOrder,omitempty"`
+	IsBaseRunningPlay *bool            `json:"isBaseRunningPlay,omitempty"`
+	ActionPlayID      *string          `json:"actionPlayId,omitempty"`
+
+	// Review (can appear on pitch events)
+	ReviewDetails *ReviewDetails `json:"reviewDetails,omitempty"`
+}

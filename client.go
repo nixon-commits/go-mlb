@@ -27,6 +27,8 @@ type Client struct {
 	People *PeopleService
 	// Schedule provides access to the Schedule endpoints of the MLB Stats API.
 	Schedule *ScheduleService
+	// Sports provides access to the Sports endpoints of the MLB Stats API.
+	Sports *SportsService
 	internal *internalClient
 }
 
@@ -74,6 +76,7 @@ func NewClient(opts ...ClientOption) *Client {
 	c.Teams = &TeamsService{client: ic}
 	c.People = &PeopleService{client: ic}
 	c.Schedule = &ScheduleService{client: ic}
+	c.Sports = &SportsService{client: ic}
 	return c
 }
 

@@ -80,3 +80,154 @@ type LinescoreHalf struct {
 	BattingOrder *int             `json:"battingOrder,omitempty"`
 	Team         *TeamReference   `json:"team,omitempty"`
 }
+
+// BoxscoreStatGroup holds batting, pitching, and fielding stat blocks.
+// Used at both the team level (TeamBoxscore.TeamStats) and player level
+// (PlayerBoxscore.Stats, PlayerBoxscore.SeasonStats).
+type BoxscoreStatGroup struct {
+	Batting  *BoxscoreBattingStats  `json:"batting,omitempty"`
+	Pitching *BoxscorePitchingStats `json:"pitching,omitempty"`
+	Fielding *BoxscoreFieldingStats `json:"fielding,omitempty"`
+}
+
+// BoxscoreBattingStats contains batting statistics. Used at team-level (totals),
+// player-game, and player-season levels. Fields not present at a given level
+// unmarshal as nil. Rate stats (avg, obp, etc.) are strings because the API
+// returns them as formatted strings (e.g., ".279", ".---").
+type BoxscoreBattingStats struct {
+	// Counting stats
+	GamesPlayed          *int `json:"gamesPlayed,omitempty"`
+	AirOuts              *int `json:"airOuts,omitempty"`
+	AtBats               *int `json:"atBats,omitempty"`
+	BaseOnBalls          *int `json:"baseOnBalls,omitempty"`
+	CatchersInterference *int `json:"catchersInterference,omitempty"`
+	CaughtStealing       *int `json:"caughtStealing,omitempty"`
+	Doubles              *int `json:"doubles,omitempty"`
+	FlyOuts              *int `json:"flyOuts,omitempty"`
+	GroundIntoDoublePlay *int `json:"groundIntoDoublePlay,omitempty"`
+	GroundIntoTriplePlay *int `json:"groundIntoTriplePlay,omitempty"`
+	GroundOuts           *int `json:"groundOuts,omitempty"`
+	HitByPitch           *int `json:"hitByPitch,omitempty"`
+	Hits                 *int `json:"hits,omitempty"`
+	HomeRuns             *int `json:"homeRuns,omitempty"`
+	IntentionalWalks     *int `json:"intentionalWalks,omitempty"`
+	LeftOnBase           *int `json:"leftOnBase,omitempty"`
+	LineOuts             *int `json:"lineOuts,omitempty"`
+	Pickoffs             *int `json:"pickoffs,omitempty"`
+	PlateAppearances     *int `json:"plateAppearances,omitempty"`
+	PopOuts              *int `json:"popOuts,omitempty"`
+	RBI                  *int `json:"rbi,omitempty"`
+	Runs                 *int `json:"runs,omitempty"`
+	SacBunts             *int `json:"sacBunts,omitempty"`
+	SacFlies             *int `json:"sacFlies,omitempty"`
+	StolenBases          *int `json:"stolenBases,omitempty"`
+	StrikeOuts           *int `json:"strikeOuts,omitempty"`
+	TotalBases           *int `json:"totalBases,omitempty"`
+	Triples              *int `json:"triples,omitempty"`
+
+	// Rate/string stats (absent at some levels)
+	Avg                      *string `json:"avg,omitempty"`
+	OBP                      *string `json:"obp,omitempty"`
+	SLG                      *string `json:"slg,omitempty"`
+	OPS                      *string `json:"ops,omitempty"`
+	BABIP                    *string `json:"babip,omitempty"`
+	AtBatsPerHomeRun         *string `json:"atBatsPerHomeRun,omitempty"`
+	CaughtStealingPercentage *string `json:"caughtStealingPercentage,omitempty"`
+	GroundOutsToAirouts      *string `json:"groundOutsToAirouts,omitempty"`
+	StolenBasePercentage     *string `json:"stolenBasePercentage,omitempty"`
+
+	// Player-game-only fields
+	Summary *string `json:"summary,omitempty"`
+	Note    *string `json:"note,omitempty"`
+}
+
+// BoxscorePitchingStats contains pitching statistics. Used at team-level (totals),
+// player-game, and player-season levels.
+type BoxscorePitchingStats struct {
+	// Counting stats
+	GamesPlayed            *int `json:"gamesPlayed,omitempty"`
+	GamesPitched           *int `json:"gamesPitched,omitempty"`
+	GamesStarted           *int `json:"gamesStarted,omitempty"`
+	GamesFinished          *int `json:"gamesFinished,omitempty"`
+	CompleteGames          *int `json:"completeGames,omitempty"`
+	Shutouts               *int `json:"shutouts,omitempty"`
+	AirOuts                *int `json:"airOuts,omitempty"`
+	AtBats                 *int `json:"atBats,omitempty"`
+	Balks                  *int `json:"balks,omitempty"`
+	Balls                  *int `json:"balls,omitempty"`
+	BaseOnBalls            *int `json:"baseOnBalls,omitempty"`
+	BattersFaced           *int `json:"battersFaced,omitempty"`
+	BlownSaves             *int `json:"blownSaves,omitempty"`
+	CatchersInterference   *int `json:"catchersInterference,omitempty"`
+	CaughtStealing         *int `json:"caughtStealing,omitempty"`
+	Doubles                *int `json:"doubles,omitempty"`
+	EarnedRuns             *int `json:"earnedRuns,omitempty"`
+	FlyOuts                *int `json:"flyOuts,omitempty"`
+	GroundOuts             *int `json:"groundOuts,omitempty"`
+	HitBatsmen             *int `json:"hitBatsmen,omitempty"`
+	HitByPitch             *int `json:"hitByPitch,omitempty"`
+	Hits                   *int `json:"hits,omitempty"`
+	Holds                  *int `json:"holds,omitempty"`
+	HomeRuns               *int `json:"homeRuns,omitempty"`
+	InheritedRunners       *int `json:"inheritedRunners,omitempty"`
+	InheritedRunnersScored *int `json:"inheritedRunnersScored,omitempty"`
+	IntentionalWalks       *int `json:"intentionalWalks,omitempty"`
+	LineOuts               *int `json:"lineOuts,omitempty"`
+	Losses                 *int `json:"losses,omitempty"`
+	NumberOfPitches        *int `json:"numberOfPitches,omitempty"`
+	Outs                   *int `json:"outs,omitempty"`
+	PassedBall             *int `json:"passedBall,omitempty"`
+	Pickoffs               *int `json:"pickoffs,omitempty"`
+	PitchesThrown          *int `json:"pitchesThrown,omitempty"`
+	PopOuts                *int `json:"popOuts,omitempty"`
+	RBI                    *int `json:"rbi,omitempty"`
+	Runs                   *int `json:"runs,omitempty"`
+	SacBunts               *int `json:"sacBunts,omitempty"`
+	SacFlies               *int `json:"sacFlies,omitempty"`
+	SaveOpportunities      *int `json:"saveOpportunities,omitempty"`
+	Saves                  *int `json:"saves,omitempty"`
+	StolenBases            *int `json:"stolenBases,omitempty"`
+	StrikeOuts             *int `json:"strikeOuts,omitempty"`
+	Strikes                *int `json:"strikes,omitempty"`
+	Triples                *int `json:"triples,omitempty"`
+	WildPitches            *int `json:"wildPitches,omitempty"`
+	Wins                   *int `json:"wins,omitempty"`
+
+	// Rate/string stats (absent at some levels)
+	ERA                      *string `json:"era,omitempty"`
+	WHIP                     *string `json:"whip,omitempty"`
+	OBP                      *string `json:"obp,omitempty"`
+	InningsPitched           *string `json:"inningsPitched,omitempty"`
+	CaughtStealingPercentage *string `json:"caughtStealingPercentage,omitempty"`
+	GroundOutsToAirouts      *string `json:"groundOutsToAirouts,omitempty"`
+	HomeRunsPer9             *string `json:"homeRunsPer9,omitempty"`
+	HitsPer9Inn              *string `json:"hitsPer9Inn,omitempty"`
+	PitchesPerInning         *string `json:"pitchesPerInning,omitempty"`
+	RunsScoredPer9           *string `json:"runsScoredPer9,omitempty"`
+	StolenBasePercentage     *string `json:"stolenBasePercentage,omitempty"`
+	StrikePercentage         *string `json:"strikePercentage,omitempty"`
+	StrikeoutWalkRatio       *string `json:"strikeoutWalkRatio,omitempty"`
+	StrikeoutsPer9Inn        *string `json:"strikeoutsPer9Inn,omitempty"`
+	WalksPer9Inn             *string `json:"walksPer9Inn,omitempty"`
+	WinPercentage            *string `json:"winPercentage,omitempty"`
+
+	// Player-game-only fields
+	Summary *string `json:"summary,omitempty"`
+	Note    *string `json:"note,omitempty"`
+}
+
+// BoxscoreFieldingStats contains fielding statistics.
+type BoxscoreFieldingStats struct {
+	GamesStarted             *int    `json:"gamesStarted,omitempty"`
+	Assists                  *int    `json:"assists,omitempty"`
+	PutOuts                  *int    `json:"putOuts,omitempty"`
+	Errors                   *int    `json:"errors,omitempty"`
+	Chances                  *int    `json:"chances,omitempty"`
+	PassedBall               *int    `json:"passedBall,omitempty"`
+	Pickoffs                 *int    `json:"pickoffs,omitempty"`
+	CaughtStealing           *int    `json:"caughtStealing,omitempty"`
+	StolenBases              *int    `json:"stolenBases,omitempty"`
+	Fielding                 *string `json:"fielding,omitempty"`
+	CaughtStealingPercentage *string `json:"caughtStealingPercentage,omitempty"`
+	StolenBasePercentage     *string `json:"stolenBasePercentage,omitempty"`
+}

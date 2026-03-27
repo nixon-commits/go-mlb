@@ -89,12 +89,32 @@ func TestStandingsService_List(t *testing.T) {
 		t.Error("team.Streak.StreakCode is empty")
 	}
 
+	// Verify optional pointer fields on division leader
+	if team.ClinchIndicator == nil {
+		t.Error("team.ClinchIndicator is nil for division leader")
+	}
+	if team.MagicNumber == nil {
+		t.Error("team.MagicNumber is nil for division leader")
+	}
+
+	// Verify optional pointer fields absent on non-leader
+	nonLeader := rec.TeamRecords[1]
+	if nonLeader.ClinchIndicator != nil {
+		t.Errorf("non-leader ClinchIndicator = %q, want nil", *nonLeader.ClinchIndicator)
+	}
+	if nonLeader.MagicNumber != nil {
+		t.Errorf("non-leader MagicNumber = %q, want nil", *nonLeader.MagicNumber)
+	}
+
 	// Verify split records deserialized
 	if len(team.Records.SplitRecords) == 0 {
 		t.Error("team.Records.SplitRecords is empty")
 	}
 	if len(team.Records.DivisionRecords) == 0 {
 		t.Error("team.Records.DivisionRecords is empty")
+	}
+	if len(team.Records.OverallRecords) == 0 {
+		t.Error("team.Records.OverallRecords is empty")
 	}
 	if len(team.Records.LeagueRecords) == 0 {
 		t.Error("team.Records.LeagueRecords is empty")

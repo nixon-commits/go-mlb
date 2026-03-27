@@ -314,3 +314,62 @@ func TestRequestOption_WithGroupBy(t *testing.T) {
 		t.Errorf("groupBy = %q, want %q", got, "SEASON")
 	}
 }
+
+func TestRequestOption_WithDate(t *testing.T) {
+	cfg := newRequestConfig(WithDate("2024-07-04"))
+	got := cfg.queryParams["date"]
+	if got != "2024-07-04" {
+		t.Errorf("date = %q, want %q", got, "2024-07-04")
+	}
+}
+
+func TestRequestOption_WithGameTypes(t *testing.T) {
+	cfg := newRequestConfig(WithGameTypes(models.GameTypeWorldSeries, models.GameTypeDivisionSeries))
+	got := cfg.queryParams["gameTypes"]
+	want := "W,D"
+	if got != want {
+		t.Errorf("gameTypes = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithGamePk(t *testing.T) {
+	cfg := newRequestConfig(WithGamePk(746418))
+	got := cfg.queryParams["gamePk"]
+	if got != "746418" {
+		t.Errorf("gamePk = %q, want %q", got, "746418")
+	}
+}
+
+func TestRequestOption_WithGamePks(t *testing.T) {
+	cfg := newRequestConfig(WithGamePks(746418, 746419))
+	got := cfg.queryParams["gamePks"]
+	want := "746418,746419"
+	if got != want {
+		t.Errorf("gamePks = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithVenueIDs(t *testing.T) {
+	cfg := newRequestConfig(WithVenueIDs(3313, 15))
+	got := cfg.queryParams["venueIds"]
+	want := "3313,15"
+	if got != want {
+		t.Errorf("venueIds = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithSeriesNumber(t *testing.T) {
+	cfg := newRequestConfig(WithSeriesNumber(1))
+	got := cfg.queryParams["seriesNumber"]
+	if got != "1" {
+		t.Errorf("seriesNumber = %q, want %q", got, "1")
+	}
+}
+
+func TestRequestOption_WithOpponentID(t *testing.T) {
+	cfg := newRequestConfig(WithOpponentID(121))
+	got := cfg.queryParams["opponentId"]
+	if got != "121" {
+		t.Errorf("opponentId = %q, want %q", got, "121")
+	}
+}

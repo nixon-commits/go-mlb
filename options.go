@@ -360,3 +360,50 @@ func WithGamesBack(n int) RequestOption {
 func WithGroupBy(group string) RequestOption {
 	return setQueryParam("groupBy", group)
 }
+
+// WithDate sets the date for schedule queries. Accepts "YYYY-MM-DD" or
+// "MM/DD/YYYY" format. Maps to the "date" query parameter.
+func WithDate(date string) RequestOption {
+	return setQueryParam("date", date)
+}
+
+// WithGameTypes filters results to one or more game types. Multiple types are
+// joined with commas in the "gameTypes" query parameter. This is distinct from
+// WithGameType which sets a single "gameType" parameter.
+func WithGameTypes(types ...models.GameType) RequestOption {
+	parts := make([]string, len(types))
+	for i, gt := range types {
+		parts[i] = string(gt)
+	}
+	return setQueryParam("gameTypes", strings.Join(parts, ","))
+}
+
+// WithGamePk filters results to a single game by its primary key. Maps to the
+// "gamePk" query parameter.
+func WithGamePk(pk int) RequestOption {
+	return setQueryParam("gamePk", fmt.Sprintf("%d", pk))
+}
+
+// WithGamePks filters results to multiple games by their primary keys. Maps to
+// the "gamePks" query parameter.
+func WithGamePks(pks ...int) RequestOption {
+	return setQueryParam("gamePks", joinInts(pks))
+}
+
+// WithVenueIDs filters results to one or more venues. Multiple IDs are joined
+// with commas in the "venueIds" query parameter.
+func WithVenueIDs(ids ...int) RequestOption {
+	return setQueryParam("venueIds", joinInts(ids))
+}
+
+// WithSeriesNumber filters postseason results to the given series number.
+// Maps to the "seriesNumber" query parameter.
+func WithSeriesNumber(n int) RequestOption {
+	return setQueryParam("seriesNumber", fmt.Sprintf("%d", n))
+}
+
+// WithOpponentID filters schedule results to games against the given opponent.
+// Must be used with WithTeamID. Maps to the "opponentId" query parameter.
+func WithOpponentID(id int) RequestOption {
+	return setQueryParam("opponentId", fmt.Sprintf("%d", id))
+}

@@ -1,0 +1,164 @@
+package mlb
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"testing"
+)
+
+// loadFixture reads a test fixture file and returns its contents.
+func loadFixture(t *testing.T, path string) []byte {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("failed to read fixture %s: %v", path, err)
+	}
+	return data
+}
+
+func TestTeamsService_List(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/list.json")
+
+	var capturedPath string
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	teams, err := client.Teams.List(context.Background(), WithSportID(1))
+	if err != nil {
+		t.Fatalf("List() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams")
+	}
+
+	if capturedQuery != "sportId=1" {
+		t.Errorf("query = %q, want %q", capturedQuery, "sportId=1")
+	}
+
+	if len(teams) == 0 {
+		t.Fatal("List() returned empty teams slice")
+	}
+
+	// Verify at least one team has a non-zero ID and non-empty name.
+	found := false
+	for _, tm := range teams {
+		if tm.ID != 0 && tm.Name != "" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("no team with non-zero ID and non-empty name found")
+	}
+}
+
+func TestTeamsService_Get(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/get.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	team, err := client.Teams.Get(context.Background(), 147)
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147")
+	}
+
+	if team == nil {
+		t.Fatal("Get() returned nil team")
+	}
+
+	if team.ID != 147 {
+		t.Errorf("team.ID = %d, want 147", team.ID)
+	}
+
+	if team.Abbreviation == "" {
+		t.Error("team.Abbreviation is empty")
+	}
+}
+
+func TestTeamsService_Get_NotFound(t *testing.T) {
+	notFoundBody, _ := json.Marshal(map[string]any{
+		"messageNumber": 10,
+		"message":       "Object not found",
+	})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		_, _ = w.Write(notFoundBody)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	team, err := client.Teams.Get(context.Background(), 999999)
+
+	if err == nil {
+		t.Fatal("Get() expected error for 404, got nil")
+	}
+
+	if team != nil {
+		t.Errorf("Get() expected nil team on error, got %+v", team)
+	}
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("Get() error type = %T, want *APIError", err)
+	}
+
+	if !apiErr.IsNotFound() {
+		t.Errorf("apiErr.IsNotFound() = false, want true (StatusCode = %d)", apiErr.StatusCode)
+	}
+}
+
+func TestTeamsService_Affiliates(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/affiliates.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	affiliates, err := client.Teams.Affiliates(context.Background(), 147)
+	if err != nil {
+		t.Fatalf("Affiliates() error = %v", err)
+	}
+
+	wantPath := fmt.Sprintf("/api/v1/teams/147/affiliates")
+	if capturedPath != wantPath {
+		t.Errorf("path = %q, want %q", capturedPath, wantPath)
+	}
+
+	if len(affiliates) == 0 {
+		t.Fatal("Affiliates() returned empty slice")
+	}
+}

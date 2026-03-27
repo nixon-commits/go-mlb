@@ -21,6 +21,8 @@ import (
 // Client provides access to the MLB Stats API.
 // It is safe for concurrent use from multiple goroutines.
 type Client struct {
+	// Teams provides access to the Teams endpoints of the MLB Stats API.
+	Teams    *TeamsService
 	internal *internalClient
 }
 
@@ -64,7 +66,9 @@ func NewClient(opts ...ClientOption) *Client {
 		ic.cache = NewInMemoryCache(cfg.maxCacheEntries)
 	}
 
-	return &Client{internal: ic}
+	c := &Client{internal: ic}
+	c.Teams = &TeamsService{client: ic}
+	return c
 }
 
 // do executes a full API request lifecycle: cache check, retry loop with

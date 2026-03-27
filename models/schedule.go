@@ -198,8 +198,8 @@ type ScheduleEvent struct {
 	NonGameGuid string `json:"nonGameGuid"`
 	// Name is the event name.
 	Name string `json:"name"`
-	// EventType describes the type of event.
-	EventType CodeDescription `json:"eventType"`
+	// EventType describes the type of event (e.g., code "B", name "Ballpark Tours").
+	EventType CodeName `json:"eventType"`
 	// EventDate is the event date in ISO 8601 format.
 	EventDate string `json:"eventDate"`
 	// Venue is the event venue.

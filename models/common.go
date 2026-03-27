@@ -77,6 +77,13 @@ type CodeDescription struct {
 	Description string `json:"description"`
 }
 
+// CodeName represents a code/name pair used in the API for event types and
+// similar classifications where the second field is "name" rather than "description".
+type CodeName struct {
+	Code string `json:"code"`
+	Name string `json:"name"`
+}
+
 // Position represents a player's fielding position.
 type Position struct {
 	Code         string `json:"code"`

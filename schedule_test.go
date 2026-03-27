@@ -2,6 +2,8 @@ package mlb
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -86,6 +88,49 @@ func TestScheduleService_Events(t *testing.T) {
 
 	if resp == nil {
 		t.Fatal("Events() returned nil")
+	}
+
+	// Verify events deserialized with correct field mapping
+	if len(resp.Dates) > 0 {
+		for _, date := range resp.Dates {
+			for _, event := range date.Events {
+				if event.Name != "" && event.EventType.Name == "" {
+					t.Errorf("event %q has empty EventType.Name, expected non-empty", event.Name)
+				}
+				break
+			}
+			break
+		}
+	}
+}
+
+func TestScheduleService_Games_APIError(t *testing.T) {
+	errBody, _ := json.Marshal(map[string]any{
+		"messageNumber": 7,
+		"message":       "Missing required parameter sportId or gamePk",
+	})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write(errBody)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	resp, err := client.Schedule.Games(context.Background())
+
+	if err == nil {
+		t.Fatal("Games() expected error for 400, got nil")
+	}
+
+	if resp != nil {
+		t.Errorf("Games() expected nil resp on error, got %+v", resp)
+	}
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("Games() error type = %T, want *APIError", err)
 	}
 }
 

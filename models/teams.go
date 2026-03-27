@@ -129,7 +129,8 @@ type Person struct {
 	// PitchHand indicates which hand the person pitches with.
 	PitchHand *CodeDescription `json:"pitchHand,omitempty"`
 	// AlumniLastSeason is the last season year this person was active with the team (alumni context).
-	AlumniLastSeason *int `json:"alumniLastSeason,omitempty"`
+	// The API returns this as a string (e.g., "2022").
+	AlumniLastSeason *string `json:"alumniLastSeason,omitempty"`
 }
 
 // StatDisplayType represents the display name for a stat type or group in team stats responses.

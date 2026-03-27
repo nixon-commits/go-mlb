@@ -129,3 +129,75 @@ func (s *TeamsService) AffiliatesAll(ctx context.Context, opts ...RequestOption)
 
 	return resp.Teams, nil
 }
+
+// Roster returns the roster for the team with the given teamID.
+// It wraps GET /api/v1/teams/{teamId}/roster.
+//
+// Common options: WithRosterType, WithSeason, WithDate, WithHydrate, WithFields.
+func (s *TeamsService) Roster(ctx context.Context, teamID int, opts ...RequestOption) ([]models.RosterEntry, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/roster", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.RosterResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling roster response: %w", err)
+	}
+
+	return resp.Roster, nil
+}
+
+// Coaches returns the coaching staff for the team with the given teamID.
+// It wraps GET /api/v1/teams/{teamId}/coaches.
+//
+// Common options: WithSeason, WithDate, WithFields.
+func (s *TeamsService) Coaches(ctx context.Context, teamID int, opts ...RequestOption) ([]models.CoachEntry, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/coaches", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.CoachResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling coaches response: %w", err)
+	}
+
+	return resp.Roster, nil
+}
+
+// Personnel returns the full personnel list for the team with the given teamID,
+// including non-uniformed staff. It wraps GET /api/v1/teams/{teamId}/personnel.
+//
+// Common options: WithSeason, WithDate, WithFields.
+func (s *TeamsService) Personnel(ctx context.Context, teamID int, opts ...RequestOption) ([]models.CoachEntry, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/personnel", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.CoachResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling personnel response: %w", err)
+	}
+
+	return resp.Roster, nil
+}
+
+// Alumni returns alumni for the team with the given teamID.
+// It wraps GET /api/v1/teams/{teamId}/alumni.
+//
+// Common options: WithSeason, WithHydrate, WithFields.
+func (s *TeamsService) Alumni(ctx context.Context, teamID int, opts ...RequestOption) ([]models.Person, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1/teams/%d/alumni", teamID), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var resp models.PeopleResponse
+	if err := json.Unmarshal(body, &resp); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling alumni response: %w", err)
+	}
+
+	return resp.People, nil
+}

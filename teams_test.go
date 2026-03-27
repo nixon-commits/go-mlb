@@ -162,3 +162,123 @@ func TestTeamsService_Affiliates(t *testing.T) {
 		t.Fatal("Affiliates() returned empty slice")
 	}
 }
+
+func TestTeamsService_Roster(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/roster.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	roster, err := client.Teams.Roster(context.Background(), 147)
+	if err != nil {
+		t.Fatalf("Roster() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147/roster" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147/roster")
+	}
+
+	if len(roster) == 0 {
+		t.Fatal("Roster() returned empty slice")
+	}
+
+	found := false
+	for _, entry := range roster {
+		if entry.Person.ID != 0 && entry.Position.Code != "" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("no roster entry with non-zero Person.ID and non-empty Position.Code found")
+	}
+}
+
+func TestTeamsService_Coaches(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/coaches.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	coaches, err := client.Teams.Coaches(context.Background(), 147)
+	if err != nil {
+		t.Fatalf("Coaches() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147/coaches" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147/coaches")
+	}
+
+	if len(coaches) == 0 {
+		t.Fatal("Coaches() returned empty slice")
+	}
+
+	found := false
+	for _, entry := range coaches {
+		if entry.Job != "" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("no coach entry with non-empty Job found")
+	}
+}
+
+func TestTeamsService_Alumni(t *testing.T) {
+	fixture := loadFixture(t, "testdata/teams/alumni.json")
+
+	var capturedPath string
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.Query().Get("season")
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	alumni, err := client.Teams.Alumni(context.Background(), 147, WithSeason(2023))
+	if err != nil {
+		t.Fatalf("Alumni() error = %v", err)
+	}
+
+	if capturedPath != "/api/v1/teams/147/alumni" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/teams/147/alumni")
+	}
+
+	if capturedQuery != "2023" {
+		t.Errorf("season query param = %q, want %q", capturedQuery, "2023")
+	}
+
+	if len(alumni) == 0 {
+		t.Fatal("Alumni() returned empty slice")
+	}
+
+	found := false
+	for _, person := range alumni {
+		if person.FullName != "" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Error("no alumni entry with non-empty FullName found")
+	}
+}

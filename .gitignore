@@ -4,6 +4,7 @@ CLAUDE.md
 research/
 design/
 docs/
+tmp/
 
 # IDE
 .idea/

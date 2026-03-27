@@ -310,3 +310,53 @@ func WithSitCodes(codes ...string) RequestOption {
 func WithPlayerPool(pool string) RequestOption {
 	return setQueryParam("playerPool", pool)
 }
+
+// WithPersonIDs filters results to the given person IDs. Multiple IDs are
+// joined as a comma-separated string in the "personIds" query parameter.
+func WithPersonIDs(ids ...int) RequestOption {
+	return setQueryParam("personIds", joinInts(ids))
+}
+
+// WithNames sets the search names for people search queries. Multiple names
+// are joined with commas in the "names" query parameter.
+func WithNames(names ...string) RequestOption {
+	return setQueryParam("names", strings.Join(names, ","))
+}
+
+// WithAccent controls whether names include diacritical marks (e.g., "Acuña"
+// vs "Acuna"). Maps to the "accent" query parameter.
+func WithAccent(enabled bool) RequestOption {
+	return setQueryParam("accent", fmt.Sprintf("%t", enabled))
+}
+
+// WithSeasons filters results to multiple season years. Multiple years are
+// joined as a comma-separated string in the "seasons" query parameter. This is
+// distinct from WithSeason which sets a single "season" parameter.
+func WithSeasons(years ...int) RequestOption {
+	return setQueryParam("seasons", joinInts(years))
+}
+
+// WithOpposingPlayerID filters stats to matchups against the given player.
+// Maps to the "opposingPlayerId" query parameter.
+func WithOpposingPlayerID(id int) RequestOption {
+	return setQueryParam("opposingPlayerId", fmt.Sprintf("%d", id))
+}
+
+// WithDaysBack filters stats to the last N days from yesterday. Maps to the
+// "daysBack" query parameter.
+func WithDaysBack(n int) RequestOption {
+	return setQueryParam("daysBack", fmt.Sprintf("%d", n))
+}
+
+// WithGamesBack filters stats to the last N games. Maps to the "gamesBack"
+// query parameter.
+func WithGamesBack(n int) RequestOption {
+	return setQueryParam("gamesBack", fmt.Sprintf("%d", n))
+}
+
+// WithGroupBy sets how stat results are grouped. Common values: "PLAYER",
+// "TEAM", "SEASON", "VENUE", "SPORT", "STAT_GROUP". Maps to the "groupBy"
+// query parameter.
+func WithGroupBy(group string) RequestOption {
+	return setQueryParam("groupBy", group)
+}

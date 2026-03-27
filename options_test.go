@@ -240,3 +240,77 @@ func TestRequestOption_WithPlayerPool(t *testing.T) {
 		t.Errorf("playerPool = %q, want %q", got, "ALL")
 	}
 }
+
+func TestRequestOption_WithPersonIDs(t *testing.T) {
+	cfg := newRequestConfig(WithPersonIDs(592450, 660271, 545361))
+	got := cfg.queryParams["personIds"]
+	want := "592450,660271,545361"
+	if got != want {
+		t.Errorf("personIds = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithNames(t *testing.T) {
+	cfg := newRequestConfig(WithNames("judge", "ohtani"))
+	got := cfg.queryParams["names"]
+	want := "judge,ohtani"
+	if got != want {
+		t.Errorf("names = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithAccent(t *testing.T) {
+	cfg := newRequestConfig(WithAccent(true))
+	got := cfg.queryParams["accent"]
+	if got != "true" {
+		t.Errorf("accent = %q, want %q", got, "true")
+	}
+
+	cfg = newRequestConfig(WithAccent(false))
+	got = cfg.queryParams["accent"]
+	if got != "false" {
+		t.Errorf("accent = %q, want %q", got, "false")
+	}
+}
+
+func TestRequestOption_WithSeasons(t *testing.T) {
+	cfg := newRequestConfig(WithSeasons(2022, 2023, 2024))
+	got := cfg.queryParams["seasons"]
+	want := "2022,2023,2024"
+	if got != want {
+		t.Errorf("seasons = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithOpposingPlayerID(t *testing.T) {
+	cfg := newRequestConfig(WithOpposingPlayerID(660271))
+	got := cfg.queryParams["opposingPlayerId"]
+	want := "660271"
+	if got != want {
+		t.Errorf("opposingPlayerId = %q, want %q", got, want)
+	}
+}
+
+func TestRequestOption_WithDaysBack(t *testing.T) {
+	cfg := newRequestConfig(WithDaysBack(7))
+	got := cfg.queryParams["daysBack"]
+	if got != "7" {
+		t.Errorf("daysBack = %q, want %q", got, "7")
+	}
+}
+
+func TestRequestOption_WithGamesBack(t *testing.T) {
+	cfg := newRequestConfig(WithGamesBack(10))
+	got := cfg.queryParams["gamesBack"]
+	if got != "10" {
+		t.Errorf("gamesBack = %q, want %q", got, "10")
+	}
+}
+
+func TestRequestOption_WithGroupBy(t *testing.T) {
+	cfg := newRequestConfig(WithGroupBy("SEASON"))
+	got := cfg.queryParams["groupBy"]
+	if got != "SEASON" {
+		t.Errorf("groupBy = %q, want %q", got, "SEASON")
+	}
+}

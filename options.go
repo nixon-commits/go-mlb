@@ -407,3 +407,15 @@ func WithSeriesNumber(n int) RequestOption {
 func WithOpponentID(id int) RequestOption {
 	return setQueryParam("opponentId", fmt.Sprintf("%d", id))
 }
+
+// WithStandingsTypes sets the standings view types to return. Multiple types
+// can be combined. Use the models.StandingsType constants
+// (e.g. models.StandingsTypeRegularSeason, models.StandingsTypeWildCard).
+// Maps to the "standingsTypes" query parameter.
+func WithStandingsTypes(types ...models.StandingsType) RequestOption {
+	parts := make([]string, len(types))
+	for i, st := range types {
+		parts[i] = string(st)
+	}
+	return setQueryParam("standingsTypes", strings.Join(parts, ","))
+}

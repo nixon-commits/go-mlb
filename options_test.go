@@ -373,3 +373,15 @@ func TestRequestOption_WithOpponentID(t *testing.T) {
 		t.Errorf("opponentId = %q, want %q", got, "121")
 	}
 }
+
+func TestWithStandingsTypes(t *testing.T) {
+	cfg := newRequestConfig(WithStandingsTypes(
+		models.StandingsTypeRegularSeason,
+		models.StandingsTypeWildCard,
+	))
+	got := cfg.queryParams["standingsTypes"]
+	want := "regularSeason,wildCard"
+	if got != want {
+		t.Errorf("standingsTypes = %q, want %q", got, want)
+	}
+}

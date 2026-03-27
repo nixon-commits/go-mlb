@@ -28,3 +28,4 @@ vendor/
 # Environment
 .env
 .env.local
+.worktrees/

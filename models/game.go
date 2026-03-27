@@ -509,6 +509,9 @@ type PlayEventDetails struct {
 	HomeScore     *int    `json:"homeScore,omitempty"`
 	IsScoringPlay *bool   `json:"isScoringPlay,omitempty"`
 
+	// Pitch — runner stealing
+	RunnerGoing *bool `json:"runnerGoing,omitempty"`
+
 	// Pickoff / stepoff
 	FromCatcher      *bool `json:"fromCatcher,omitempty"`
 	DisengagementNum *int  `json:"disengagementNum,omitempty"`
@@ -545,6 +548,7 @@ type PlayEvent struct {
 	BattingOrder      *string          `json:"battingOrder,omitempty"`
 	IsBaseRunningPlay *bool            `json:"isBaseRunningPlay,omitempty"`
 	ActionPlayID      *string          `json:"actionPlayId,omitempty"`
+	Base              *int             `json:"base,omitempty"`
 
 	// Review (can appear on pitch events)
 	ReviewDetails *ReviewDetails `json:"reviewDetails,omitempty"`

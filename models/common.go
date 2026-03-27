@@ -1,7 +1,3 @@
-// Package models defines the response types for the MLB Stats API.
-//
-// Types are organized by endpoint group, with shared types that appear
-// across multiple endpoints in this file (common.go).
 package models
 
 // TeamReference is a lightweight team identifier embedded in API responses.

@@ -394,3 +394,310 @@ func TestGameService_Boxscore_APIError(t *testing.T) {
 		t.Fatalf("Boxscore() error type = %T, want *APIError", err)
 	}
 }
+
+func TestGameService_PlayByPlay(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/playbyplay.json")
+
+	var capturedPath string
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	pbp, err := client.Game.PlayByPlay(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("PlayByPlay() error = %v", err)
+	}
+
+	// Verify URL path
+	if capturedPath != "/api/v1/game/744834/playByPlay" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1/game/744834/playByPlay")
+	}
+	if capturedQuery != "" {
+		t.Errorf("query = %q, want empty", capturedQuery)
+	}
+
+	if pbp == nil {
+		t.Fatal("PlayByPlay() returned nil")
+	}
+
+	// Verify top-level response
+	if len(pbp.AllPlays) != 61 {
+		t.Errorf("len(AllPlays) = %d, want 61", len(pbp.AllPlays))
+	}
+	if pbp.CurrentPlay == nil {
+		t.Error("CurrentPlay is nil")
+	}
+	if len(pbp.ScoringPlays) != 1 || pbp.ScoringPlays[0] != 55 {
+		t.Errorf("ScoringPlays = %v, want [55]", pbp.ScoringPlays)
+	}
+	if len(pbp.PlaysByInning) != 9 {
+		t.Errorf("len(PlaysByInning) = %d, want 9", len(pbp.PlaysByInning))
+	}
+
+	// Verify HR play (atBatIndex 55)
+	hr := pbp.AllPlays[55]
+	if hr.Result.Event == nil || *hr.Result.Event != "Home Run" {
+		t.Errorf("HR result.event = %v, want %q", hr.Result.Event, "Home Run")
+	}
+	if hr.Result.RBI == nil || *hr.Result.RBI != 1 {
+		t.Errorf("HR result.rbi = %v, want 1", hr.Result.RBI)
+	}
+	if hr.Result.HomeScore == nil || *hr.Result.HomeScore != 1 {
+		t.Errorf("HR result.homeScore = %v, want 1", hr.Result.HomeScore)
+	}
+	if hr.About.Inning != 8 {
+		t.Errorf("HR about.inning = %d, want 8", hr.About.Inning)
+	}
+	if !hr.About.IsScoringPlay {
+		t.Error("HR about.isScoringPlay = false, want true")
+	}
+	if hr.Matchup.Batter.ID != 608385 {
+		t.Errorf("HR matchup.batter.id = %d, want 608385", hr.Matchup.Batter.ID)
+	}
+	if hr.Matchup.Pitcher.ID != 605288 {
+		t.Errorf("HR matchup.pitcher.id = %d, want 605288", hr.Matchup.Pitcher.ID)
+	}
+
+	// Verify runner on HR
+	if len(hr.Runners) != 1 {
+		t.Fatalf("HR runners count = %d, want 1", len(hr.Runners))
+	}
+	runner := hr.Runners[0]
+	if runner.Movement.End == nil || *runner.Movement.End != "score" {
+		t.Errorf("HR runner.movement.end = %v, want %q", runner.Movement.End, "score")
+	}
+	if !runner.Details.Earned {
+		t.Error("HR runner.details.earned = false, want true")
+	}
+
+	// Verify playsByInning[0]
+	pbi := pbp.PlaysByInning[0]
+	if pbi.StartIndex != 0 {
+		t.Errorf("playsByInning[0].startIndex = %d, want 0", pbi.StartIndex)
+	}
+	if pbi.Hits == nil {
+		t.Fatal("playsByInning[0].hits is nil")
+	}
+	if len(pbi.Hits.Away) == 0 {
+		t.Error("playsByInning[0].hits.away is empty")
+	}
+}
+
+func TestGameService_PlayByPlay_PitchData(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/playbyplay.json")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	pbp, err := client.Game.PlayByPlay(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("PlayByPlay() error = %v", err)
+	}
+
+	// Play 0, event 8 is an in-play pitch with hitData
+	play0 := pbp.AllPlays[0]
+	if len(play0.PlayEvents) < 9 {
+		t.Fatalf("play 0 has %d events, need at least 9", len(play0.PlayEvents))
+	}
+	pitch := play0.PlayEvents[8]
+	if pitch.Type != "pitch" {
+		t.Fatalf("play0.event[8].type = %q, want %q", pitch.Type, "pitch")
+	}
+
+	// Verify pitchData
+	if pitch.PitchData == nil {
+		t.Fatal("pitchData is nil")
+	}
+	if pitch.PitchData.StartSpeed == nil {
+		t.Error("pitchData.startSpeed is nil")
+	}
+	if pitch.PitchData.Coordinates == nil {
+		t.Error("pitchData.coordinates is nil")
+	}
+	if pitch.PitchData.Breaks == nil {
+		t.Error("pitchData.breaks is nil")
+	}
+	if pitch.PitchData.Zone == nil {
+		t.Error("pitchData.zone is nil")
+	}
+	// 2024 game should have typeConfidence
+	if pitch.PitchData.TypeConfidence == nil {
+		t.Error("pitchData.typeConfidence is nil (expected for 2024 game)")
+	}
+
+	// Verify hitData (in-play pitch)
+	if pitch.HitData == nil {
+		t.Fatal("hitData is nil for in-play pitch")
+	}
+	if pitch.HitData.Trajectory == nil || *pitch.HitData.Trajectory != "ground_ball" {
+		t.Errorf("hitData.trajectory = %v, want %q", pitch.HitData.Trajectory, "ground_ball")
+	}
+	if pitch.HitData.LaunchSpeed == nil {
+		t.Error("hitData.launchSpeed is nil")
+	}
+	if pitch.HitData.Coordinates == nil {
+		t.Error("hitData.coordinates is nil")
+	}
+}
+
+func TestGameService_PlayByPlay_ActionEvents(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/playbyplay.json")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	pbp, err := client.Game.PlayByPlay(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("PlayByPlay() error = %v", err)
+	}
+
+	// Play 55, event 0 is an offensive substitution (Jesse Winker PH)
+	sub := pbp.AllPlays[55].PlayEvents[0]
+	if sub.Type != "action" {
+		t.Fatalf("sub.type = %q, want %q", sub.Type, "action")
+	}
+	if sub.IsSubstitution == nil || !*sub.IsSubstitution {
+		t.Error("sub.isSubstitution is nil or false")
+	}
+	if sub.Player == nil || sub.Player.ID != 608385 {
+		t.Errorf("sub.player.id = %v, want 608385", sub.Player)
+	}
+	if sub.Position == nil || sub.Position.Abbreviation != "PH" {
+		t.Errorf("sub.position.abbreviation = %v, want %q", sub.Position, "PH")
+	}
+	if sub.ReplacedPlayer == nil || sub.ReplacedPlayer.ID != 623912 {
+		t.Errorf("sub.replacedPlayer.id = %v, want 623912", sub.ReplacedPlayer)
+	}
+	if sub.BattingOrder == nil || *sub.BattingOrder != "301" {
+		t.Errorf("sub.battingOrder = %v, want %q", sub.BattingOrder, "301")
+	}
+}
+
+func TestGameService_PlayByPlay_PickoffStepoff(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/playbyplay.json")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	pbp, err := client.Game.PlayByPlay(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("PlayByPlay() error = %v", err)
+	}
+
+	// Find a pickoff event
+	foundPickoff := false
+	for _, p := range pbp.AllPlays {
+		for _, pe := range p.PlayEvents {
+			if pe.Type == "pickoff" {
+				foundPickoff = true
+				if pe.Details.Code == nil || *pe.Details.Code != "1" {
+					t.Errorf("pickoff code = %v, want %q", pe.Details.Code, "1")
+				}
+				if pe.Details.DisengagementNum == nil || *pe.Details.DisengagementNum != 1 {
+					t.Errorf("pickoff disengagementNum = %v, want 1", pe.Details.DisengagementNum)
+				}
+				break
+			}
+		}
+		if foundPickoff {
+			break
+		}
+	}
+	if !foundPickoff {
+		t.Fatal("no pickoff event found")
+	}
+
+	// Find a stepoff event
+	foundStepoff := false
+	for _, p := range pbp.AllPlays {
+		for _, pe := range p.PlayEvents {
+			if pe.Type == "stepoff" {
+				foundStepoff = true
+				if pe.Details.Code == nil || *pe.Details.Code != "PSO" {
+					t.Errorf("stepoff code = %v, want %q", pe.Details.Code, "PSO")
+				}
+				break
+			}
+		}
+		if foundStepoff {
+			break
+		}
+	}
+	if !foundStepoff {
+		t.Fatal("no stepoff event found")
+	}
+}
+
+func TestGameService_PlayByPlay_WithTimecode(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/playbyplay.json")
+
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	_, err := client.Game.PlayByPlay(context.Background(), 744834, WithTimecode("20240704_160000"))
+	if err != nil {
+		t.Fatalf("PlayByPlay() error = %v", err)
+	}
+
+	if !strings.Contains(capturedQuery, "timecode=20240704_160000") {
+		t.Errorf("query = %q, missing timecode", capturedQuery)
+	}
+}
+
+func TestGameService_PlayByPlay_APIError(t *testing.T) {
+	errBody, _ := json.Marshal(map[string]any{
+		"messageNumber": 1,
+		"message":       "Internal Server Error",
+	})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		_, _ = w.Write(errBody)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	pbp, err := client.Game.PlayByPlay(context.Background(), 744834)
+
+	if err == nil {
+		t.Fatal("PlayByPlay() expected error for 500, got nil")
+	}
+	if pbp != nil {
+		t.Errorf("PlayByPlay() expected nil result on error, got %+v", pbp)
+	}
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("PlayByPlay() error type = %T, want *APIError", err)
+	}
+}

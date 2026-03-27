@@ -231,6 +231,7 @@ type FreeAgentsResponse struct {
 	Copyright *string `json:"copyright,omitempty"`
 	// FreeAgents contains the list of free agent entries.
 	FreeAgents []FreeAgent `json:"freeAgents"`
-	// Season is the season year for these free agent records.
-	Season *int `json:"season,omitempty"`
+	// Season is the season year for these free agent records. The API returns
+	// this as a string (e.g., "2024").
+	Season *string `json:"season,omitempty"`
 }

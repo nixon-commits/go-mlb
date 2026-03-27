@@ -11,9 +11,10 @@ type TeamReference struct {
 // PersonReference is a lightweight person identifier embedded in API responses.
 // When hydrated, the full Person type is used instead.
 type PersonReference struct {
-	ID       int    `json:"id"`
-	FullName string `json:"fullName,omitempty"`
-	Link     string `json:"link"`
+	ID           int     `json:"id"`
+	FullName     string  `json:"fullName,omitempty"`
+	Link         string  `json:"link"`
+	BoxscoreName *string `json:"boxscoreName,omitempty"`
 }
 
 // VenueReference is a lightweight venue identifier embedded in API responses.

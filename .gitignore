@@ -1,0 +1,29 @@
+# Agent/Claude files (not committed)
+.claude/
+research/
+design/
+docs/
+testdata/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Dependency directories
+vendor/
+
+# Environment
+.env
+.env.local

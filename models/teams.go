@@ -93,46 +93,6 @@ type CoachEntry struct {
 	Title *string `json:"title,omitempty"`
 }
 
-// Person represents a minimal player or person record as returned in alumni and
-// people-related team API responses.
-type Person struct {
-	// ID is the unique person identifier used throughout the MLB Stats API.
-	ID int `json:"id"`
-	// FullName is the person's full display name.
-	FullName string `json:"fullName"`
-	// Link is the API path for this person resource.
-	Link string `json:"link"`
-	// FirstName is the person's first name.
-	FirstName *string `json:"firstName,omitempty"`
-	// LastName is the person's last name.
-	LastName *string `json:"lastName,omitempty"`
-	// BirthDate is the person's date of birth in YYYY-MM-DD format.
-	BirthDate *string `json:"birthDate,omitempty"`
-	// CurrentAge is the person's current age in years.
-	CurrentAge *int `json:"currentAge,omitempty"`
-	// BirthCity is the city where the person was born.
-	BirthCity *string `json:"birthCity,omitempty"`
-	// BirthCountry is the country where the person was born.
-	BirthCountry *string `json:"birthCountry,omitempty"`
-	// Height is the person's height as a formatted string (e.g., "6' 2\"").
-	Height *string `json:"height,omitempty"`
-	// Weight is the person's weight in pounds.
-	Weight *int `json:"weight,omitempty"`
-	// Active indicates whether the person is currently an active player.
-	Active *bool `json:"active,omitempty"`
-	// PrimaryNumber is the person's primary jersey number.
-	PrimaryNumber *string `json:"primaryNumber,omitempty"`
-	// PrimaryPosition is the person's primary fielding position.
-	PrimaryPosition *Position `json:"primaryPosition,omitempty"`
-	// BatSide indicates which side of the plate the person bats from.
-	BatSide *CodeDescription `json:"batSide,omitempty"`
-	// PitchHand indicates which hand the person pitches with.
-	PitchHand *CodeDescription `json:"pitchHand,omitempty"`
-	// AlumniLastSeason is the last season year this person was active with the team (alumni context).
-	// The API returns this as a string (e.g., "2022").
-	AlumniLastSeason *string `json:"alumniLastSeason,omitempty"`
-}
-
 // StatDisplayType represents the display name for a stat type or group in team stats responses.
 type StatDisplayType struct {
 	// DisplayName is the human-readable label for this stat type or group.
@@ -250,14 +210,6 @@ type CoachResponse struct {
 	TeamID int `json:"teamId,omitempty"`
 	// RosterType is the roster type descriptor for coaches.
 	RosterType string `json:"rosterType,omitempty"`
-}
-
-// PeopleResponse is the top-level response wrapper for team alumni and people-related endpoints.
-type PeopleResponse struct {
-	// Copyright is the MLB copyright string returned in API responses.
-	Copyright *string `json:"copyright,omitempty"`
-	// People contains the list of person records returned by the API.
-	People []Person `json:"people"`
 }
 
 // TeamLeadersResponse is the top-level response wrapper for the GET /teams/{teamId}/leaders endpoint.

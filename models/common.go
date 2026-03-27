@@ -45,6 +45,15 @@ type SportReference struct {
 	Link string `json:"link"`
 }
 
+// GameReference is a lightweight game identifier embedded in stat splits
+// and other API responses.
+type GameReference struct {
+	// GamePk is the unique game identifier used throughout the MLB Stats API.
+	GamePk int `json:"gamePk"`
+	// Link is the API path for this game resource.
+	Link string `json:"link"`
+}
+
 // CodeDescription represents a code/description pair used throughout the API
 // for bat side, pitch hand, game type, and similar enumerations.
 type CodeDescription struct {

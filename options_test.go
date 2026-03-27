@@ -5,6 +5,8 @@ import (
 	"net/http"
 	"testing"
 	"time"
+
+	"github.com/pmurley/go-mlb/models"
 )
 
 func TestRequestOption_WithSeason(t *testing.T) {
@@ -57,7 +59,7 @@ func TestRequestOption_WithFields(t *testing.T) {
 }
 
 func TestRequestOption_WithGameType(t *testing.T) {
-	cfg := newRequestConfig(WithGameType("R"))
+	cfg := newRequestConfig(WithGameType(models.GameTypeRegularSeason))
 	if got := cfg.queryParams["gameType"]; got != "R" {
 		t.Errorf("gameType = %q, want %q", got, "R")
 	}
@@ -166,5 +168,75 @@ func TestClientOption_WithUserAgent(t *testing.T) {
 	cfg := newClientConfig(WithUserAgent("my-app/1.0"))
 	if cfg.userAgent != "my-app/1.0" {
 		t.Errorf("userAgent = %q, want %q", cfg.userAgent, "my-app/1.0")
+	}
+}
+
+func TestRequestOption_WithRosterType(t *testing.T) {
+	cfg := newRequestConfig(WithRosterType(models.RosterTypeActive))
+	if got := cfg.queryParams["rosterType"]; got != "active" {
+		t.Errorf("rosterType = %q, want %q", got, "active")
+	}
+}
+
+func TestRequestOption_WithStatType(t *testing.T) {
+	cfg := newRequestConfig(WithStatType(models.StatTypeSeason))
+	if got := cfg.queryParams["stats"]; got != "season" {
+		t.Errorf("stats = %q, want %q", got, "season")
+	}
+}
+
+func TestRequestOption_WithStatGroup(t *testing.T) {
+	cfg := newRequestConfig(WithStatGroup(models.StatGroupHitting, models.StatGroupPitching))
+	if got := cfg.queryParams["group"]; got != "hitting,pitching" {
+		t.Errorf("group = %q, want %q", got, "hitting,pitching")
+	}
+}
+
+func TestRequestOption_WithLeaderCategories(t *testing.T) {
+	cfg := newRequestConfig(WithLeaderCategories("homeRuns", "battingAverage"))
+	if got := cfg.queryParams["leaderCategories"]; got != "homeRuns,battingAverage" {
+		t.Errorf("leaderCategories = %q, want %q", got, "homeRuns,battingAverage")
+	}
+}
+
+func TestRequestOption_WithSortStat(t *testing.T) {
+	cfg := newRequestConfig(WithSortStat("homeRuns"))
+	if got := cfg.queryParams["sortStat"]; got != "homeRuns" {
+		t.Errorf("sortStat = %q, want %q", got, "homeRuns")
+	}
+}
+
+func TestRequestOption_WithOrder(t *testing.T) {
+	cfg := newRequestConfig(WithOrder("desc"))
+	if got := cfg.queryParams["order"]; got != "desc" {
+		t.Errorf("order = %q, want %q", got, "desc")
+	}
+}
+
+func TestRequestOption_WithActiveStatus(t *testing.T) {
+	cfg := newRequestConfig(WithActiveStatus("Y"))
+	if got := cfg.queryParams["activeStatus"]; got != "Y" {
+		t.Errorf("activeStatus = %q, want %q", got, "Y")
+	}
+}
+
+func TestRequestOption_WithOpposingTeamID(t *testing.T) {
+	cfg := newRequestConfig(WithOpposingTeamID(111))
+	if got := cfg.queryParams["opposingTeamId"]; got != "111" {
+		t.Errorf("opposingTeamId = %q, want %q", got, "111")
+	}
+}
+
+func TestRequestOption_WithSitCodes(t *testing.T) {
+	cfg := newRequestConfig(WithSitCodes("h", "d"))
+	if got := cfg.queryParams["sitCodes"]; got != "h,d" {
+		t.Errorf("sitCodes = %q, want %q", got, "h,d")
+	}
+}
+
+func TestRequestOption_WithPlayerPool(t *testing.T) {
+	cfg := newRequestConfig(WithPlayerPool("ALL"))
+	if got := cfg.queryParams["playerPool"]; got != "ALL" {
+		t.Errorf("playerPool = %q, want %q", got, "ALL")
 	}
 }

@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/pmurley/go-mlb/models"
 )
 
 // ClientOption is a functional option for configuring a Client at construction time.
@@ -185,11 +187,11 @@ func WithFields(fields ...string) RequestOption {
 	return setQueryParam("fields", strings.Join(fields, ","))
 }
 
-// WithGameType filters results to the given game type code. Common values
-// include "R" (regular season), "P" (postseason), "S" (spring training), and
-// "A" (All-Star). Maps to the "gameType" query parameter.
-func WithGameType(gt string) RequestOption {
-	return setQueryParam("gameType", gt)
+// WithGameType filters results to the given game type. Use the models.GameType
+// constants (e.g. models.GameTypeRegularSeason, models.GameTypePostseason).
+// Maps to the "gameType" query parameter.
+func WithGameType(gt models.GameType) RequestOption {
+	return setQueryParam("gameType", string(gt))
 }
 
 // WithStartDate sets the inclusive start date for date-ranged queries. The
@@ -238,4 +240,73 @@ func WithCacheTTL(d time.Duration) RequestOption {
 	return func(cfg *requestConfig) {
 		cfg.cacheTTL = d
 	}
+}
+
+// WithRosterType filters results to the given roster type. Use the
+// models.RosterType constants (e.g. models.RosterTypeActive, models.RosterType40Man).
+// Maps to the "rosterType" query parameter.
+func WithRosterType(rt models.RosterType) RequestOption {
+	return setQueryParam("rosterType", string(rt))
+}
+
+// WithStatType sets the type of statistical query to perform. Use the
+// models.StatType constants (e.g. models.StatTypeSeason, models.StatTypeCareer).
+// Maps to the "stats" query parameter.
+func WithStatType(st models.StatType) RequestOption {
+	return setQueryParam("stats", string(st))
+}
+
+// WithStatGroup filters statistics to one or more stat groups. Use the
+// models.StatGroup constants (e.g. models.StatGroupHitting, models.StatGroupPitching).
+// Multiple groups are joined with commas in the "group" query parameter.
+func WithStatGroup(groups ...models.StatGroup) RequestOption {
+	parts := make([]string, len(groups))
+	for i, g := range groups {
+		parts[i] = string(g)
+	}
+	return setQueryParam("group", strings.Join(parts, ","))
+}
+
+// WithLeaderCategories sets the statistical categories for leaderboard queries.
+// Multiple categories are joined with commas in the "leaderCategories" query parameter.
+func WithLeaderCategories(cats ...string) RequestOption {
+	return setQueryParam("leaderCategories", strings.Join(cats, ","))
+}
+
+// WithSortStat sets the statistical category to sort results by. Maps to the
+// "sortStat" query parameter.
+func WithSortStat(stat string) RequestOption {
+	return setQueryParam("sortStat", stat)
+}
+
+// WithOrder sets the sort order for results, typically "asc" or "desc". Maps
+// to the "order" query parameter.
+func WithOrder(order string) RequestOption {
+	return setQueryParam("order", order)
+}
+
+// WithActiveStatus filters players by their active status. Common values
+// include "Y" (active), "N" (inactive), and "B" (both). Maps to the
+// "activeStatus" query parameter.
+func WithActiveStatus(status string) RequestOption {
+	return setQueryParam("activeStatus", status)
+}
+
+// WithOpposingTeamID filters results to games or stats against the given
+// opposing team ID. Maps to the "opposingTeamId" query parameter.
+func WithOpposingTeamID(id int) RequestOption {
+	return setQueryParam("opposingTeamId", fmt.Sprintf("%d", id))
+}
+
+// WithSitCodes filters pitching or batting stats by situation codes. Multiple
+// codes are joined with commas in the "sitCodes" query parameter.
+func WithSitCodes(codes ...string) RequestOption {
+	return setQueryParam("sitCodes", strings.Join(codes, ","))
+}
+
+// WithPlayerPool filters player leaderboard results by pool. Common values
+// include "ALL", "qualified", and "rookies". Maps to the "playerPool" query
+// parameter.
+func WithPlayerPool(pool string) RequestOption {
+	return setQueryParam("playerPool", pool)
 }

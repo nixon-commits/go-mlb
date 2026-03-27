@@ -385,3 +385,10 @@ func TestWithStandingsTypes(t *testing.T) {
 		t.Errorf("standingsTypes = %q, want %q", got, want)
 	}
 }
+
+func TestWithTimecode(t *testing.T) {
+	cfg := newRequestConfig(WithTimecode("20240704_150500"))
+	if got := cfg.queryParams["timecode"]; got != "20240704_150500" {
+		t.Errorf("WithTimecode() timecode = %q, want %q", got, "20240704_150500")
+	}
+}

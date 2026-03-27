@@ -408,6 +408,13 @@ func WithOpponentID(id int) RequestOption {
 	return setQueryParam("opponentId", fmt.Sprintf("%d", id))
 }
 
+// WithTimecode sets a historical timestamp to retrieve game state at that
+// point in time. Format: "YYYYMMDD_HHMMSS". Maps to the "timecode" query
+// parameter. Used by game endpoints (linescore, boxscore, playByPlay, etc.).
+func WithTimecode(tc string) RequestOption {
+	return setQueryParam("timecode", tc)
+}
+
 // WithStandingsTypes sets the standings view types to return. Multiple types
 // can be combined. Use the models.StandingsType constants
 // (e.g. models.StandingsTypeRegularSeason, models.StandingsTypeWildCard).

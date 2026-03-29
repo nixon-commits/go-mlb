@@ -63,6 +63,27 @@ type Team struct {
 	ParentOrgID *int `json:"parentOrgId,omitempty"`
 	// SpringLeague is the spring training league affiliation, if applicable.
 	SpringLeague *LeagueReference `json:"springLeague,omitempty"`
+	// Record is the team's current season record. Present in boxscore team
+	// objects and some schedule contexts; absent from the Teams endpoint itself.
+	Record *TeamRecord `json:"record,omitempty"`
+}
+
+// TeamRecord represents a team's season win-loss record as embedded in
+// boxscore and schedule game team objects.
+type TeamRecord struct {
+	GamesPlayed           int              `json:"gamesPlayed"`
+	WildCardGamesBack     string           `json:"wildCardGamesBack"`
+	LeagueGamesBack       string           `json:"leagueGamesBack"`
+	SpringLeagueGamesBack string           `json:"springLeagueGamesBack"`
+	SportGamesBack        string           `json:"sportGamesBack"`
+	DivisionGamesBack     string           `json:"divisionGamesBack"`
+	ConferenceGamesBack   string           `json:"conferenceGamesBack"`
+	LeagueRecord          *WinLossRecord   `json:"leagueRecord,omitempty"`
+	Records               map[string]any   `json:"records,omitempty"`
+	DivisionLeader        bool             `json:"divisionLeader"`
+	Wins                  int              `json:"wins"`
+	Losses                int              `json:"losses"`
+	WinningPercentage     string           `json:"winningPercentage"`
 }
 
 // RosterEntry represents a single player entry on a team roster.

@@ -18,6 +18,9 @@ type Linescore struct {
 	Balls                *int              `json:"balls,omitempty"`
 	Strikes              *int              `json:"strikes,omitempty"`
 	Outs                 *int              `json:"outs,omitempty"`
+	// Note contains a game-level annotation (e.g., "Two out when winning run
+	// scored."). Present on walkoff wins and other notable game situations.
+	Note *string `json:"note,omitempty"`
 }
 
 // LinescoreInning represents one inning's scoring for both teams.
@@ -310,8 +313,11 @@ type BoxscoreInfoSection struct {
 // TopPerformer identifies a standout player from the game (typically both
 // starting pitchers and the best hitter).
 type TopPerformer struct {
-	Type   string         `json:"type"`
-	Player PlayerBoxscore `json:"player"`
+	Type              string         `json:"type"`
+	Player            PlayerBoxscore `json:"player"`
+	GameScore         *int           `json:"gameScore,omitempty"`
+	PitchingGameScore *int           `json:"pitchingGameScore,omitempty"`
+	HittingGameScore  *int           `json:"hittingGameScore,omitempty"`
 }
 
 // Count represents a balls/strikes/outs count. Used at the Play level (final count)

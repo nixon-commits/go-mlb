@@ -1,11 +1,15 @@
 package models
 
 // TeamReference is a lightweight team identifier embedded in API responses.
-// When hydrated, the full Team type is used instead.
+// When hydrated, the full Team type is used instead. Some endpoints (e.g.,
+// playsByInning hits) return additional fields like SpringLeague and
+// AllStarStatus even on otherwise minimal team objects.
 type TeamReference struct {
-	ID   int    `json:"id"`
-	Name string `json:"name,omitempty"`
-	Link string `json:"link"`
+	ID            int              `json:"id"`
+	Name          string           `json:"name,omitempty"`
+	Link          string           `json:"link"`
+	SpringLeague  *LeagueReference `json:"springLeague,omitempty"`
+	AllStarStatus string           `json:"allStarStatus,omitempty"`
 }
 
 // PersonReference is a lightweight person identifier embedded in API responses.
@@ -27,16 +31,18 @@ type VenueReference struct {
 
 // DivisionReference is a lightweight division identifier embedded in API responses.
 type DivisionReference struct {
-	ID   int    `json:"id"`
-	Name string `json:"name,omitempty"`
-	Link string `json:"link"`
+	ID           int    `json:"id"`
+	Name         string `json:"name,omitempty"`
+	Link         string `json:"link"`
+	Abbreviation string `json:"abbreviation,omitempty"`
 }
 
 // LeagueReference is a lightweight league identifier embedded in API responses.
 type LeagueReference struct {
-	ID   int    `json:"id"`
-	Name string `json:"name,omitempty"`
-	Link string `json:"link"`
+	ID           int    `json:"id"`
+	Name         string `json:"name,omitempty"`
+	Link         string `json:"link"`
+	Abbreviation string `json:"abbreviation,omitempty"`
 }
 
 // SportReference is a lightweight sport identifier embedded in API responses.

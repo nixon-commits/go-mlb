@@ -5,6 +5,8 @@ research/
 design/
 docs/
 tmp/
+testdata/
+examples/
 
 # IDE
 .idea/

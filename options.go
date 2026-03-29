@@ -415,6 +415,20 @@ func WithTimecode(tc string) RequestOption {
 	return setQueryParam("timecode", tc)
 }
 
+// WithLeagueListID sets the league list shorthand for queries that accept it.
+// Known values include "mlb" (30 MLB teams), "mlb_hist", and "milb_full"
+// (minor league teams). Maps to the "leagueListId" query parameter.
+func WithLeagueListID(id string) RequestOption {
+	return setQueryParam("leagueListId", id)
+}
+
+// WithOrgID filters results to a specific organization ID. For awards, known
+// values include 1 (MLB), 11 (Minor leagues), 103 (AL), 104 (NL). Maps to the
+// "orgId" query parameter.
+func WithOrgID(id int) RequestOption {
+	return setQueryParam("orgId", fmt.Sprintf("%d", id))
+}
+
 // WithStandingsTypes sets the standings view types to return. Multiple types
 // can be combined. Use the models.StandingsType constants
 // (e.g. models.StandingsTypeRegularSeason, models.StandingsTypeWildCard).

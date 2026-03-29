@@ -33,6 +33,10 @@ type Client struct {
 	Standings *StandingsService
 	// Game provides access to the Game endpoints of the MLB Stats API.
 	Game *GameService
+	// Attendance provides access to the Attendance endpoint of the MLB Stats API.
+	Attendance *AttendanceService
+	// Awards provides access to the Awards endpoints of the MLB Stats API.
+	Awards *AwardsService
 	internal *internalClient
 }
 
@@ -83,6 +87,8 @@ func NewClient(opts ...ClientOption) *Client {
 	c.Sports = &SportsService{client: ic}
 	c.Standings = &StandingsService{client: ic}
 	c.Game = &GameService{client: ic}
+	c.Attendance = &AttendanceService{client: ic}
+	c.Awards = &AwardsService{client: ic}
 	return c
 }
 

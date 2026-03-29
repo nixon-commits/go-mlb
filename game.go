@@ -1,6 +1,7 @@
 package mlb
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -103,6 +104,58 @@ func (s *GameService) Timestamps(ctx context.Context, gamePk int, opts ...Reques
 	}
 
 	return timestamps, nil
+}
+
+// DiffPatch returns differential updates between timestamps for a game's live feed.
+// It wraps GET /api/v1.1/game/{gamePk}/feed/live/diffPatch.
+//
+// The response type varies based on parameters and timestamp range:
+//   - DiffPatchEmpty: nothing changed (empty array from API)
+//   - DiffPatchPatches: RFC 6902 JSON Patch operations (gap ≤4 timestamps, no fullUpdate)
+//   - DiffPatchSnapshot: full game state (gap >4, fullUpdate checkpoint, or single timecode)
+//
+// Common options: WithStartTimecode, WithEndTimecode, WithFields.
+func (s *GameService) DiffPatch(ctx context.Context, gamePk int, opts ...RequestOption) (*models.DiffPatchResponse, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1.1/game/%d/feed/live/diffPatch", gamePk), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	// The API returns three response shapes. Detect by first non-whitespace byte.
+	body = bytes.TrimSpace(body)
+	if len(body) == 0 {
+		return &models.DiffPatchResponse{Type: models.DiffPatchEmpty}, nil
+	}
+
+	switch body[0] {
+	case '[':
+		// Array: either empty [] or diff patches [{"diff": [...]}]
+		var entries []models.DiffPatchEntry
+		if err := json.Unmarshal(body, &entries); err != nil {
+			return nil, fmt.Errorf("mlb: unmarshaling diffpatch patches response: %w", err)
+		}
+		if len(entries) == 0 {
+			return &models.DiffPatchResponse{Type: models.DiffPatchEmpty}, nil
+		}
+		return &models.DiffPatchResponse{
+			Type:    models.DiffPatchPatches,
+			Patches: entries,
+		}, nil
+
+	case '{':
+		// Object: full game snapshot
+		var snapshot models.LiveFeedResponse
+		if err := json.Unmarshal(body, &snapshot); err != nil {
+			return nil, fmt.Errorf("mlb: unmarshaling diffpatch snapshot response: %w", err)
+		}
+		return &models.DiffPatchResponse{
+			Type:     models.DiffPatchSnapshot,
+			Snapshot: &snapshot,
+		}, nil
+
+	default:
+		return nil, fmt.Errorf("mlb: unexpected diffpatch response starting with %q", string(body[:1]))
+	}
 }
 
 // PlayByPlay returns the complete play-by-play data for the given game,

@@ -8,6 +8,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/pmurley/go-mlb/models"
 )
 
 func TestGameService_LiveFeed(t *testing.T) {
@@ -965,5 +967,158 @@ func TestGameService_PlayByPlay_APIError(t *testing.T) {
 	var apiErr *APIError
 	if !errors.As(err, &apiErr) {
 		t.Fatalf("PlayByPlay() error type = %T, want *APIError", err)
+	}
+}
+
+func TestGameService_DiffPatch_Empty(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/diffpatch_empty.json")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	resp, err := client.Game.DiffPatch(context.Background(), 744834, WithStartTimecode("20240704_170411"))
+	if err != nil {
+		t.Fatalf("DiffPatch() error = %v", err)
+	}
+
+	if resp.Type != models.DiffPatchEmpty {
+		t.Errorf("Type = %d, want DiffPatchEmpty (%d)", resp.Type, models.DiffPatchEmpty)
+	}
+	if resp.Patches != nil {
+		t.Errorf("Patches = %v, want nil", resp.Patches)
+	}
+	if resp.Snapshot != nil {
+		t.Errorf("Snapshot = %v, want nil", resp.Snapshot)
+	}
+}
+
+func TestGameService_DiffPatch_Patches(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/diffpatch_patches.json")
+
+	var capturedPath string
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	resp, err := client.Game.DiffPatch(context.Background(), 744834,
+		WithStartTimecode("20240704_152029"),
+		WithEndTimecode("20240704_152044"),
+	)
+	if err != nil {
+		t.Fatalf("DiffPatch() error = %v", err)
+	}
+
+	// Verify URL path uses v1.1
+	if capturedPath != "/api/v1.1/game/744834/feed/live/diffPatch" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1.1/game/744834/feed/live/diffPatch")
+	}
+
+	// Verify query params
+	if !strings.Contains(capturedQuery, "startTimecode=20240704_152029") {
+		t.Errorf("query = %q, missing startTimecode", capturedQuery)
+	}
+	if !strings.Contains(capturedQuery, "endTimecode=20240704_152044") {
+		t.Errorf("query = %q, missing endTimecode", capturedQuery)
+	}
+
+	// Verify response type
+	if resp.Type != models.DiffPatchPatches {
+		t.Fatalf("Type = %d, want DiffPatchPatches (%d)", resp.Type, models.DiffPatchPatches)
+	}
+	if resp.Snapshot != nil {
+		t.Errorf("Snapshot should be nil for patches response")
+	}
+
+	// Verify patches
+	if len(resp.Patches) == 0 {
+		t.Fatal("Patches is empty")
+	}
+	if len(resp.Patches[0].Diff) == 0 {
+		t.Fatal("Patches[0].Diff is empty")
+	}
+
+	// Verify patch ops have expected fields
+	op := resp.Patches[0].Diff[0]
+	if op.Op == "" {
+		t.Error("first op.Op is empty")
+	}
+	if op.Path == "" {
+		t.Error("first op.Path is empty")
+	}
+}
+
+func TestGameService_DiffPatch_Snapshot(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/diffpatch_snapshot.json")
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	resp, err := client.Game.DiffPatch(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("DiffPatch() error = %v", err)
+	}
+
+	if resp.Type != models.DiffPatchSnapshot {
+		t.Fatalf("Type = %d, want DiffPatchSnapshot (%d)", resp.Type, models.DiffPatchSnapshot)
+	}
+	if resp.Patches != nil {
+		t.Errorf("Patches should be nil for snapshot response")
+	}
+
+	// Verify snapshot is a valid live feed
+	if resp.Snapshot == nil {
+		t.Fatal("Snapshot is nil")
+	}
+	if resp.Snapshot.GamePk != 744834 {
+		t.Errorf("Snapshot.GamePk = %d, want 744834", resp.Snapshot.GamePk)
+	}
+	if resp.Snapshot.GameData.Status.AbstractGameState != "Final" {
+		t.Errorf("Snapshot status = %q, want %q", resp.Snapshot.GameData.Status.AbstractGameState, "Final")
+	}
+}
+
+func TestGameService_DiffPatch_APIError(t *testing.T) {
+	errBody, _ := json.Marshal(map[string]any{
+		"messageNumber": 11,
+		"message":       "Invalid Request with value: abc",
+	})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write(errBody)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	resp, err := client.Game.DiffPatch(context.Background(), 744834)
+
+	if err == nil {
+		t.Fatal("DiffPatch() expected error for 400, got nil")
+	}
+	if resp != nil {
+		t.Errorf("DiffPatch() expected nil result on error, got non-nil")
+	}
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("DiffPatch() error type = %T, want *APIError", err)
 	}
 }

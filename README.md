@@ -222,6 +222,7 @@ Runnable examples live in [`examples/`](examples/). Each is a standalone `main.g
 | [`standings`](examples/standings) | Division standings with W/L/PCT/GB |
 | [`team_roster`](examples/team_roster) | Active roster with positions and jersey numbers |
 | [`league_leaders`](examples/league_leaders) | Top 10 HR and batting average leaderboards |
+| [`statcast`](examples/statcast) | Sabermetrics (WAR, wOBA) and batted ball exit velo/launch angle |
 | [`transactions`](examples/transactions) | Recent trades and free agent signings |
 
 ```

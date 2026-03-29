@@ -60,6 +60,51 @@ func (s *GameService) Boxscore(ctx context.Context, gamePk int, opts ...RequestO
 	return &wrapper.Boxscore, nil
 }
 
+// LiveFeed returns the complete live feed (GUMBO) for the given game, including
+// game metadata, all plays with pitch-level tracking, boxscore, linescore, and
+// game information.
+// It wraps GET /api/v1.1/game/{gamePk}/feed/live.
+//
+// Note: uses API version v1.1 (v1 returns 404 for live feed endpoints).
+// Non-existent numeric gamePks return HTTP 200 with gamePk=0 and status "Unknown".
+// Common options: WithTimecode, WithLanguage, WithFields.
+func (s *GameService) LiveFeed(ctx context.Context, gamePk int, opts ...RequestOption) (*models.LiveFeedResponse, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1.1/game/%d/feed/live", gamePk), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var wrapper struct {
+		Copyright *string `json:"copyright,omitempty"`
+		models.LiveFeedResponse
+	}
+	if err := json.Unmarshal(body, &wrapper); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling live feed response: %w", err)
+	}
+
+	return &wrapper.LiveFeedResponse, nil
+}
+
+// Timestamps returns all available timecodes for a game's live feed.
+// Each timecode is a string in YYYYMMDD_HHMMSS format that can be passed
+// to WithTimecode on LiveFeed or to WithStartTimecode/WithEndTimecode on DiffPatch.
+// It wraps GET /api/v1.1/game/{gamePk}/feed/live/timestamps.
+//
+// Returns an empty slice for non-existent games (the API returns 200 with []).
+func (s *GameService) Timestamps(ctx context.Context, gamePk int, opts ...RequestOption) ([]string, error) {
+	body, err := s.client.do(ctx, http.MethodGet, fmt.Sprintf("v1.1/game/%d/feed/live/timestamps", gamePk), opts...)
+	if err != nil {
+		return nil, err
+	}
+
+	var timestamps []string
+	if err := json.Unmarshal(body, &timestamps); err != nil {
+		return nil, fmt.Errorf("mlb: unmarshaling timestamps response: %w", err)
+	}
+
+	return timestamps, nil
+}
+
 // PlayByPlay returns the complete play-by-play data for the given game,
 // including every at-bat, pitch, and action event with Statcast tracking data.
 // It wraps GET /api/v1/game/{gamePk}/playByPlay.

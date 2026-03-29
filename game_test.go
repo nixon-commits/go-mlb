@@ -10,6 +10,272 @@ import (
 	"testing"
 )
 
+func TestGameService_LiveFeed(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/live_feed.json")
+
+	var capturedPath string
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	feed, err := client.Game.LiveFeed(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("LiveFeed() error = %v", err)
+	}
+
+	// Verify URL path uses v1.1
+	if capturedPath != "/api/v1.1/game/744834/feed/live" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1.1/game/744834/feed/live")
+	}
+	if capturedQuery != "" {
+		t.Errorf("query = %q, want empty", capturedQuery)
+	}
+
+	if feed == nil {
+		t.Fatal("LiveFeed() returned nil")
+	}
+
+	// Verify top-level fields
+	if feed.GamePk != 744834 {
+		t.Errorf("GamePk = %d, want 744834", feed.GamePk)
+	}
+
+	// Verify metaData
+	if feed.MetaData.Wait != 10 {
+		t.Errorf("MetaData.Wait = %d, want 10", feed.MetaData.Wait)
+	}
+	if feed.MetaData.TimeStamp == "" {
+		t.Error("MetaData.TimeStamp is empty")
+	}
+
+	// Verify gameData.game
+	if feed.GameData.Game.Pk != 744834 {
+		t.Errorf("GameData.Game.Pk = %d, want 744834", feed.GameData.Game.Pk)
+	}
+	if feed.GameData.Game.Type != "R" {
+		t.Errorf("GameData.Game.Type = %q, want %q", feed.GameData.Game.Type, "R")
+	}
+	if feed.GameData.Game.Season != "2024" {
+		t.Errorf("GameData.Game.Season = %q, want %q", feed.GameData.Game.Season, "2024")
+	}
+
+	// Verify gameData.status
+	if feed.GameData.Status.AbstractGameState != "Final" {
+		t.Errorf("Status.AbstractGameState = %q, want %q", feed.GameData.Status.AbstractGameState, "Final")
+	}
+	if feed.GameData.Status.StatusCode != "F" {
+		t.Errorf("Status.StatusCode = %q, want %q", feed.GameData.Status.StatusCode, "F")
+	}
+
+	// Verify gameData.datetime
+	if feed.GameData.DateTime.OfficialDate != "2024-07-04" {
+		t.Errorf("DateTime.OfficialDate = %q, want %q", feed.GameData.DateTime.OfficialDate, "2024-07-04")
+	}
+	if feed.GameData.DateTime.DayNight != "day" {
+		t.Errorf("DateTime.DayNight = %q, want %q", feed.GameData.DateTime.DayNight, "day")
+	}
+
+	// Verify gameData.teams (reuses Team type)
+	if feed.GameData.Teams.Home.ID != 120 {
+		t.Errorf("Teams.Home.ID = %d, want 120", feed.GameData.Teams.Home.ID)
+	}
+	if feed.GameData.Teams.Away.ID != 121 {
+		t.Errorf("Teams.Away.ID = %d, want 121", feed.GameData.Teams.Away.ID)
+	}
+
+	// Verify gameData.players map
+	if len(feed.GameData.Players) == 0 {
+		t.Fatal("GameData.Players is empty")
+	}
+	player, ok := feed.GameData.Players["ID663623"]
+	if !ok {
+		t.Fatal("GameData.Players missing key ID663623")
+	}
+	if player.FullName != "Jake Irvin" {
+		t.Errorf("player.FullName = %q, want %q", player.FullName, "Jake Irvin")
+	}
+
+	// Verify gameData.venue (reuses Venue type)
+	if feed.GameData.Venue.ID != 3309 {
+		t.Errorf("Venue.ID = %d, want 3309", feed.GameData.Venue.ID)
+	}
+	if feed.GameData.Venue.Name != "Nationals Park" {
+		t.Errorf("Venue.Name = %q, want %q", feed.GameData.Venue.Name, "Nationals Park")
+	}
+
+	// Verify gameData.weather
+	if feed.GameData.Weather == nil {
+		t.Fatal("GameData.Weather is nil")
+	}
+	if feed.GameData.Weather.Condition == "" {
+		t.Error("Weather.Condition is empty")
+	}
+
+	// Verify gameData.flags
+	if feed.GameData.Flags == nil {
+		t.Fatal("GameData.Flags is nil")
+	}
+
+	// Verify gameData.probablePitchers
+	if feed.GameData.ProbablePitchers == nil {
+		t.Fatal("ProbablePitchers is nil")
+	}
+
+	// Verify gameData.gameInfo
+	if feed.GameData.GameInfo == nil {
+		t.Fatal("GameInfo is nil")
+	}
+	if feed.GameData.GameInfo.Attendance == nil || *feed.GameData.GameInfo.Attendance == 0 {
+		t.Error("GameInfo.Attendance is nil or zero")
+	}
+
+	// Verify liveData.plays (reuses PlayByPlayResponse)
+	if len(feed.LiveData.Plays.AllPlays) == 0 {
+		t.Error("LiveData.Plays.AllPlays is empty")
+	}
+
+	// Verify liveData.linescore (reuses Linescore)
+	if feed.LiveData.Linescore.CurrentInning == nil {
+		t.Error("LiveData.Linescore.CurrentInning is nil")
+	}
+
+	// Verify liveData.boxscore (reuses Boxscore)
+	if feed.LiveData.Boxscore.Teams.Home == nil {
+		t.Error("LiveData.Boxscore.Teams.Home is nil")
+	}
+
+	// Verify liveData.decisions (completed game)
+	if feed.LiveData.Decisions == nil {
+		t.Fatal("LiveData.Decisions is nil for completed game")
+	}
+	if feed.LiveData.Decisions.Winner == nil {
+		t.Error("Decisions.Winner is nil")
+	}
+	if feed.LiveData.Decisions.Loser == nil {
+		t.Error("Decisions.Loser is nil")
+	}
+}
+
+func TestGameService_LiveFeed_WithTimecode(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/live_feed.json")
+
+	var capturedQuery string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedQuery = r.URL.RawQuery
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	_, err := client.Game.LiveFeed(context.Background(), 744834, WithTimecode("20240704_160000"))
+	if err != nil {
+		t.Fatalf("LiveFeed() error = %v", err)
+	}
+
+	if !strings.Contains(capturedQuery, "timecode=20240704_160000") {
+		t.Errorf("query = %q, missing timecode", capturedQuery)
+	}
+}
+
+func TestGameService_LiveFeed_APIError(t *testing.T) {
+	errBody, _ := json.Marshal(map[string]any{
+		"messageNumber": 11,
+		"message":       "Invalid Request with value: abc",
+	})
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write(errBody)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	feed, err := client.Game.LiveFeed(context.Background(), 744834)
+
+	if err == nil {
+		t.Fatal("LiveFeed() expected error for 400, got nil")
+	}
+	if feed != nil {
+		t.Errorf("LiveFeed() expected nil result on error, got non-nil")
+	}
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("LiveFeed() error type = %T, want *APIError", err)
+	}
+}
+
+func TestGameService_Timestamps(t *testing.T) {
+	fixture := loadFixture(t, "testdata/game/timestamps.json")
+
+	var capturedPath string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		capturedPath = r.URL.Path
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(fixture)
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	ts, err := client.Game.Timestamps(context.Background(), 744834)
+	if err != nil {
+		t.Fatalf("Timestamps() error = %v", err)
+	}
+
+	// Verify URL path uses v1.1
+	if capturedPath != "/api/v1.1/game/744834/feed/live/timestamps" {
+		t.Errorf("path = %q, want %q", capturedPath, "/api/v1.1/game/744834/feed/live/timestamps")
+	}
+
+	// Verify we got timestamps
+	if len(ts) == 0 {
+		t.Fatal("Timestamps() returned empty slice")
+	}
+
+	// Verify format of first timestamp (YYYYMMDD_HHMMSS)
+	first := ts[0]
+	if len(first) != 15 || first[8] != '_' {
+		t.Errorf("first timestamp %q does not match YYYYMMDD_HHMMSS format", first)
+	}
+
+	// Verify sorted order
+	for i := 1; i < len(ts); i++ {
+		if ts[i] < ts[i-1] {
+			t.Errorf("timestamps not sorted: [%d]=%q > [%d]=%q", i-1, ts[i-1], i, ts[i])
+			break
+		}
+	}
+}
+
+func TestGameService_Timestamps_Empty(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("[]"))
+	}))
+	defer srv.Close()
+
+	client := NewClient(WithBaseURL(srv.URL), WithRateLimit(0), WithMaxRetries(0))
+	ts, err := client.Game.Timestamps(context.Background(), 999999999)
+	if err != nil {
+		t.Fatalf("Timestamps() error = %v", err)
+	}
+	if len(ts) != 0 {
+		t.Errorf("Timestamps() = %v, want empty slice", ts)
+	}
+}
+
 func TestGameService_Linescore(t *testing.T) {
 	fixture := loadFixture(t, "testdata/game/linescore.json")
 

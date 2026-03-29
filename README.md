@@ -2,6 +2,8 @@
 
 A comprehensive Go SDK for the unauthenticated portions of the MLB Stats API. Provides idiomatic, type-safe access to baseball data — teams, players, schedules, live game feeds, stats, standings, and more.
 
+> **Disclaimer:** This library is not affiliated with, endorsed by, or sponsored by Major League Baseball (MLB) or MLB Advanced Media. All MLB data accessed through this SDK is subject to MLB's [copyright notice](http://gdx.mlb.com/components/copyright.txt) and terms of service. A rate limiter is included by default (10 req/s), but users are ultimately responsible for using this SDK respectfully and in compliance with MLB's terms.
+
 ```go
 client := mlb.NewClient()
 

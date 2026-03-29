@@ -6,7 +6,7 @@ A comprehensive Go SDK for the [MLB Stats API](https://statsapi.mlb.com). Provid
 client := mlb.NewClient()
 
 // Get today's schedule
-schedule, _ := client.Schedule.Games(ctx, mlb.WithSportID(1))
+schedule, _ := client.Schedule.Games(ctx, mlb.WithSportID(models.SportMLB))
 
 // Look up a player
 ohtani, _ := client.People.Get(ctx, 660271)
@@ -51,14 +51,14 @@ All methods take a `context.Context` and optional request parameters:
 ctx := context.Background()
 
 // List all MLB teams
-teams, err := client.Teams.List(ctx, mlb.WithSportID(1))
+teams, err := client.Teams.List(ctx, mlb.WithSportID(models.SportMLB))
 
 // Get a specific team with roster data
-team, err := client.Teams.Get(ctx, 147, mlb.WithHydrate("roster"))
+team, err := client.Teams.Get(ctx, models.TeamYankees, mlb.WithHydrate("roster"))
 
 // Today's games
 schedule, err := client.Schedule.Games(ctx,
-    mlb.WithSportID(1),
+    mlb.WithSportID(models.SportMLB),
     mlb.WithDate("2024-07-04"),
 )
 
@@ -66,13 +66,13 @@ schedule, err := client.Schedule.Games(ctx,
 leaders, err := client.Stats.Leaders(ctx,
     []models.LeaderCategory{"homeRuns"},
     mlb.WithSeason(2024),
-    mlb.WithSportID(1),
+    mlb.WithSportID(models.SportMLB),
     mlb.WithLimit(10),
 )
 
 // AL standings
 standings, err := client.Standings.List(ctx,
-    mlb.WithLeagueID(103),
+    mlb.WithLeagueID(models.LeagueAmerican),
     mlb.WithSeason(2024),
 )
 ```
@@ -102,7 +102,7 @@ player, err := client.People.Get(ctx, 545361,
 )
 
 // Per-team stats
-stats, err := client.Teams.Stats(ctx, 147,
+stats, err := client.Teams.Stats(ctx, models.TeamYankees,
     []models.StatType{models.StatTypeSeason},
     []models.StatGroup{models.StatGroupHitting},
     mlb.WithSeason(2024),
@@ -116,8 +116,8 @@ Every API call accepts functional options for filtering and configuration:
 | Option | Description |
 |--------|-------------|
 | `WithSeason(2024)` | Filter by season year |
-| `WithSportID(1)` | Sport ID (1 = MLB) |
-| `WithTeamID(147, 121)` | Filter by team(s) |
+| `WithSportID(models.SportMLB)` | Sport level |
+| `WithTeamID(models.TeamYankees)` | Filter by team(s) |
 | `WithDate("2024-07-04")` | Specific date |
 | `WithStartDate` / `WithEndDate` | Date range |
 | `WithGameType(models.GameTypeRegularSeason)` | Game type filter |

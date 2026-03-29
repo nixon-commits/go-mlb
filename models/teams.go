@@ -226,8 +226,8 @@ type TeamLeadersResponse struct {
 	TeamLeaders []TeamLeaderCategory `json:"teamLeaders"`
 }
 
-// StatsResponse is the top-level response wrapper for the GET /teams/{teamId}/stats endpoint.
-type StatsResponse struct {
+// TeamStatsResponse is the top-level response wrapper for the GET /teams/{teamId}/stats endpoint.
+type TeamStatsResponse struct {
 	// Copyright is the MLB copyright string returned in API responses.
 	Copyright *string `json:"copyright,omitempty"`
 	// Stats contains the stat blocks returned by the API, grouped by type and group.

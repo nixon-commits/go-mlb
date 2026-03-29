@@ -212,7 +212,7 @@ func (s *TeamsService) Stats(ctx context.Context, teamID int, opts ...RequestOpt
 		return nil, err
 	}
 
-	var resp models.StatsResponse
+	var resp models.TeamStatsResponse
 	if err := json.Unmarshal(body, &resp); err != nil {
 		return nil, fmt.Errorf("mlb: unmarshaling stats response: %w", err)
 	}
@@ -248,7 +248,7 @@ func (s *TeamsService) StatsAll(ctx context.Context, opts ...RequestOption) ([]m
 		return nil, err
 	}
 
-	var resp models.StatsResponse
+	var resp models.TeamStatsResponse
 	if err := json.Unmarshal(body, &resp); err != nil {
 		return nil, fmt.Errorf("mlb: unmarshaling stats response: %w", err)
 	}

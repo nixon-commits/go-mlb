@@ -107,6 +107,9 @@ type Person struct {
 	// CurrentTeam is the person's current team, present when hydrated or in
 	// certain endpoint responses (e.g., /sports/{id}/players).
 	CurrentTeam *TeamReference `json:"currentTeam,omitempty"`
+	// Stats contains stat blocks when person data is hydrated with statistics
+	// (e.g., roster with person(stats(...)), Home Run Derby players array).
+	Stats []PersonStat `json:"stats,omitempty"`
 }
 
 // PeopleResponse is the top-level response wrapper for people endpoints

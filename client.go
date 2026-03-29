@@ -37,6 +37,40 @@ type Client struct {
 	Attendance *AttendanceService
 	// Awards provides access to the Awards endpoints of the MLB Stats API.
 	Awards *AwardsService
+	// Broadcast provides access to the Broadcast endpoints of the MLB Stats API.
+	Broadcast *BroadcastService
+	// Conferences provides access to the Conference endpoints of the MLB Stats API.
+	Conferences *ConferenceService
+	// Divisions provides access to the Divisions endpoints of the MLB Stats API.
+	Divisions *DivisionsService
+	// Draft provides access to the Draft endpoints of the MLB Stats API.
+	Draft *DraftService
+	// HomeRunDerby provides access to the Home Run Derby endpoints of the MLB Stats API.
+	HomeRunDerby *HomeRunDerbyService
+	// HighLow provides access to the High/Low statistical records endpoints of the MLB Stats API.
+	HighLow *HighLowService
+	// Jobs provides access to the Jobs endpoints of the MLB Stats API.
+	Jobs *JobsService
+	// League provides access to the League endpoints of the MLB Stats API.
+	League *LeagueService
+	// Meta provides access to the meta/lookup endpoints of the MLB Stats API.
+	Meta *MetaService
+	// Milestones provides access to the Milestones endpoints of the MLB Stats API.
+	Milestones *MilestonesService
+	// Misc provides access to additional lookup/config endpoints of the MLB Stats API.
+	Misc *MiscService
+	// Reviews provides access to the replay review endpoint of the MLB Stats API.
+	Reviews *ReviewService
+	// Seasons provides access to the Seasons endpoints of the MLB Stats API.
+	Seasons *SeasonsService
+	// Stats provides access to the league-wide stats and leaderboard endpoints of the MLB Stats API.
+	Stats *StatsService
+	// Transactions provides access to the Transactions endpoints of the MLB Stats API.
+	Transactions *TransactionsService
+	// Uniforms provides access to the Uniforms endpoints of the MLB Stats API.
+	Uniforms *UniformsService
+	// Venues provides access to the Venues endpoints of the MLB Stats API.
+	Venues *VenuesService
 	internal *internalClient
 }
 
@@ -89,6 +123,23 @@ func NewClient(opts ...ClientOption) *Client {
 	c.Game = &GameService{client: ic}
 	c.Attendance = &AttendanceService{client: ic}
 	c.Awards = &AwardsService{client: ic}
+	c.Broadcast = &BroadcastService{client: ic}
+	c.Conferences = &ConferenceService{client: ic}
+	c.Divisions = &DivisionsService{client: ic}
+	c.Draft = &DraftService{client: ic}
+	c.HomeRunDerby = &HomeRunDerbyService{client: ic}
+	c.HighLow = &HighLowService{client: ic}
+	c.Jobs = &JobsService{client: ic}
+	c.League = &LeagueService{client: ic}
+	c.Meta = &MetaService{client: ic}
+	c.Milestones = &MilestonesService{client: ic}
+	c.Misc = &MiscService{client: ic}
+	c.Reviews = &ReviewService{client: ic}
+	c.Seasons = &SeasonsService{client: ic}
+	c.Stats = &StatsService{client: ic}
+	c.Transactions = &TransactionsService{client: ic}
+	c.Uniforms = &UniformsService{client: ic}
+	c.Venues = &VenuesService{client: ic}
 	return c
 }
 
@@ -96,7 +147,7 @@ func NewClient(opts ...ClientOption) *Client {
 // exponential backoff, and cache storage on success.
 func (c *internalClient) do(ctx context.Context, method, path string, opts ...RequestOption) ([]byte, error) {
 	reqCfg := newRequestConfig(opts...)
-	reqURL := c.buildURL(path, reqCfg.queryParams)
+	reqURL := c.buildURL(path, reqCfg.queryParams, reqCfg.repeatedQueryParams)
 	reqID := c.requestCounter.Add(1)
 
 	c.logDebug(reqID, "starting request", "method", method, "url", reqURL)
@@ -196,16 +247,23 @@ func (c *internalClient) executeRequest(ctx context.Context, method, reqURL stri
 
 // buildURL constructs the full request URL from the base URL, path, and query
 // parameters. The path is prefixed with "/api/" to form the full API path.
-func (c *internalClient) buildURL(path string, queryParams map[string]string) string {
+// repeatedParams allows the same key to appear multiple times in the URL, which
+// some MLB API endpoints require instead of comma-separated values.
+func (c *internalClient) buildURL(path string, queryParams map[string]string, repeatedParams map[string][]string) string {
 	var b strings.Builder
 	b.WriteString(c.baseURL)
 	b.WriteString("/api/")
 	b.WriteString(path)
 
-	if len(queryParams) > 0 {
+	if len(queryParams) > 0 || len(repeatedParams) > 0 {
 		vals := url.Values{}
 		for k, v := range queryParams {
 			vals.Set(k, v)
+		}
+		for k, vs := range repeatedParams {
+			for _, v := range vs {
+				vals.Add(k, v)
+			}
 		}
 		b.WriteByte('?')
 		b.WriteString(vals.Encode())

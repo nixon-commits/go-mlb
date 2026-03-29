@@ -209,3 +209,22 @@ Or disable caching entirely:
 client := mlb.NewClient(mlb.WithCache(nil))
 ```
 
+## Examples
+
+Runnable examples live in [`examples/`](examples/). Each is a standalone `main.go`:
+
+| Example | What it demonstrates |
+|---------|---------------------|
+| [`quickstart`](examples/quickstart) | Create a client, list all MLB teams |
+| [`player_stats`](examples/player_stats) | Look up a player and fetch season hitting stats |
+| [`todays_schedule`](examples/todays_schedule) | Today's games with live scores and status |
+| [`live_game`](examples/live_game) | Inning-by-inning linescore from a completed game |
+| [`standings`](examples/standings) | Division standings with W/L/PCT/GB |
+| [`team_roster`](examples/team_roster) | Active roster with positions and jersey numbers |
+| [`league_leaders`](examples/league_leaders) | Top 10 HR and batting average leaderboards |
+| [`transactions`](examples/transactions) | Recent trades and free agent signings |
+
+```
+go run ./examples/quickstart/
+```
+

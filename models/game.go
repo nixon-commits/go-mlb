@@ -1,5 +1,7 @@
 package models
 
+import "encoding/json"
+
 // Linescore represents the inning-by-inning scoring summary for a game,
 // including current game state and defensive/offensive lineup positions.
 // Returned by GET /api/v1/game/{gamePk}/linescore and embedded in the
@@ -694,4 +696,194 @@ type PlayByPlayResponse struct {
 	CurrentPlay   *Play           `json:"currentPlay,omitempty"`
 	ScoringPlays  []int           `json:"scoringPlays,omitempty"`
 	PlaysByInning []PlaysByInning `json:"playsByInning,omitempty"`
+}
+
+// LiveFeedResponse is the top-level response from the live feed endpoint.
+// Returned by GET /api/v1.1/game/{gamePk}/feed/live and also used as the
+// snapshot type for DiffPatch responses.
+type LiveFeedResponse struct {
+	GamePk   int              `json:"gamePk"`
+	Link     string           `json:"link"`
+	MetaData LiveFeedMetaData `json:"metaData"`
+	GameData GameData         `json:"gameData"`
+	LiveData LiveData         `json:"liveData"`
+}
+
+// LiveFeedMetaData contains polling hints and event information for the live feed.
+// TimeStamp format is YYYYMMDD_HHMMSS. Wait is the suggested polling interval
+// in seconds (always 10 in practice).
+type LiveFeedMetaData struct {
+	Wait          int      `json:"wait"`
+	TimeStamp     string   `json:"timeStamp"`
+	GameEvents    []string `json:"gameEvents"`
+	LogicalEvents []string `json:"logicalEvents"`
+}
+
+// LiveData contains all dynamic game data: plays, linescore, boxscore,
+// decisions, and leaders.
+type LiveData struct {
+	Plays     PlayByPlayResponse `json:"plays"`
+	Linescore Linescore          `json:"linescore"`
+	Boxscore  Boxscore           `json:"boxscore"`
+	Decisions *Decisions         `json:"decisions,omitempty"`
+	Leaders   *Leaders           `json:"leaders,omitempty"`
+}
+
+// Decisions contains win/loss/save pitcher decisions. Only present for
+// completed games. Save may be absent even when Winner and Loser are present.
+type Decisions struct {
+	Winner *PersonReference `json:"winner,omitempty"`
+	Loser  *PersonReference `json:"loser,omitempty"`
+	Save   *PersonReference `json:"save,omitempty"`
+}
+
+// Leaders contains game leader data for hit distance, hit speed, and pitch speed.
+// These are typically empty objects in practice; json.RawMessage preserves the
+// raw JSON until populated data is observed and can be properly typed.
+type Leaders struct {
+	HitDistance json.RawMessage `json:"hitDistance,omitempty"`
+	HitSpeed    json.RawMessage `json:"hitSpeed,omitempty"`
+	PitchSpeed  json.RawMessage `json:"pitchSpeed,omitempty"`
+}
+
+// GameData contains static and semi-static game information including teams,
+// players, venue, weather, and game metadata.
+type GameData struct {
+	Game              GameDataGame          `json:"game"`
+	DateTime          GameDateTime          `json:"datetime"`
+	Status            GameStatus            `json:"status"`
+	Teams             GameDataTeams         `json:"teams"`
+	Players           map[string]Person     `json:"players"`
+	Venue             Venue                 `json:"venue"`
+	Weather           *GameWeather          `json:"weather,omitempty"`
+	GameInfo          *GameInfo             `json:"gameInfo,omitempty"`
+	Review            *GameReview           `json:"review,omitempty"`
+	Flags             *GameFlags            `json:"flags,omitempty"`
+	ProbablePitchers  *GameProbablePitchers `json:"probablePitchers,omitempty"`
+	OfficialScorer    *PersonReference      `json:"officialScorer,omitempty"`
+	PrimaryDatacaster *PersonReference      `json:"primaryDatacaster,omitempty"`
+	OfficialVenue     *VenueReference       `json:"officialVenue,omitempty"`
+	MoundVisits       *GameMoundVisits      `json:"moundVisits,omitempty"`
+	Alerts            []any                 `json:"alerts,omitempty"`
+}
+
+// GameDataGame contains game identity metadata.
+type GameDataGame struct {
+	Pk              int    `json:"pk"`
+	Type            string `json:"type"`
+	DoubleHeader    string `json:"doubleHeader"`
+	ID              string `json:"id"`
+	GamedayType     string `json:"gamedayType"`
+	Tiebreaker      string `json:"tiebreaker"`
+	GameNumber      int    `json:"gameNumber"`
+	CalendarEventID string `json:"calendarEventID"`
+	Season          string `json:"season"`
+	SeasonDisplay   string `json:"seasonDisplay"`
+}
+
+// GameDateTime contains game timing information. OriginalDate and OfficialDate
+// may differ for postponed or rescheduled games. Time and AMPM are in the
+// venue's local timezone.
+type GameDateTime struct {
+	DateTime     string `json:"dateTime"`
+	OriginalDate string `json:"originalDate"`
+	OfficialDate string `json:"officialDate"`
+	DayNight     string `json:"dayNight"`
+	Time         string `json:"time"`
+	AMPM         string `json:"ampm"`
+}
+
+// GameStatus represents the current state of a game. Key states:
+// Final (F), In Progress (I), Preview/Pre-Game (P), Unknown (X).
+type GameStatus struct {
+	AbstractGameState string `json:"abstractGameState"`
+	CodedGameState    string `json:"codedGameState"`
+	DetailedState     string `json:"detailedState"`
+	StatusCode        string `json:"statusCode"`
+	StartTimeTBD      bool   `json:"startTimeTBD"`
+	AbstractGameCode  string `json:"abstractGameCode"`
+}
+
+// GameDataTeams holds the away and home team data in the live feed.
+// Uses the full Team type — the live feed includes complete team details
+// with season records.
+type GameDataTeams struct {
+	Away Team `json:"away"`
+	Home Team `json:"home"`
+}
+
+// GameReview contains challenge/review status for both teams.
+type GameReview struct {
+	HasChallenges bool           `json:"hasChallenges"`
+	Away          GameReviewTeam `json:"away"`
+	Home          GameReviewTeam `json:"home"`
+}
+
+// GameReviewTeam contains challenge usage for one team.
+type GameReviewTeam struct {
+	Used      int `json:"used"`
+	Remaining int `json:"remaining"`
+}
+
+// GameProbablePitchers contains the probable starting pitchers for both teams.
+type GameProbablePitchers struct {
+	Away *PersonReference `json:"away,omitempty"`
+	Home *PersonReference `json:"home,omitempty"`
+}
+
+// GameMoundVisits contains mound visit usage for both teams.
+type GameMoundVisits struct {
+	Away GameMoundVisitTeam `json:"away"`
+	Home GameMoundVisitTeam `json:"home"`
+}
+
+// GameMoundVisitTeam contains mound visit usage for one team.
+type GameMoundVisitTeam struct {
+	Used      int `json:"used"`
+	Remaining int `json:"remaining"`
+}
+
+// DiffPatchResponseType indicates what kind of response the diffPatch endpoint returned.
+type DiffPatchResponseType int
+
+const (
+	// DiffPatchEmpty indicates the response was an empty array — nothing changed
+	// since the requested timecode.
+	DiffPatchEmpty DiffPatchResponseType = iota
+	// DiffPatchPatches indicates the response contains RFC 6902 JSON Patch
+	// operations. This occurs when the timestamp gap is 1-4 intervals and no
+	// fullUpdate checkpoint falls in the range.
+	DiffPatchPatches
+	// DiffPatchSnapshot indicates the response is a full game state snapshot.
+	// This occurs when the gap is >=5 intervals, a fullUpdate checkpoint is
+	// in the range, or only startTimecode/endTimecode (not both) is provided.
+	DiffPatchSnapshot
+)
+
+// DiffPatchResponse represents the polymorphic response from the diffPatch endpoint.
+// Check Type to determine which field is populated:
+//   - DiffPatchEmpty: neither Patches nor Snapshot is populated
+//   - DiffPatchPatches: Patches contains the RFC 6902 diff operations
+//   - DiffPatchSnapshot: Snapshot contains the full game state
+type DiffPatchResponse struct {
+	Type     DiffPatchResponseType
+	Patches  []DiffPatchEntry
+	Snapshot *LiveFeedResponse
+}
+
+// DiffPatchEntry represents one timestamp interval's diff operations.
+type DiffPatchEntry struct {
+	Diff []DiffPatchOp `json:"diff"`
+}
+
+// DiffPatchOp is a single RFC 6902 JSON Patch operation.
+// Op is one of "replace", "add", "remove", or "copy".
+// Path uses JSON Pointer format (RFC 6901).
+// Value is the raw JSON value for "replace" and "add" operations.
+// From is the source path for "copy" operations.
+type DiffPatchOp struct {
+	Op    string          `json:"op"`
+	Path  string          `json:"path"`
+	Value json.RawMessage `json:"value,omitempty"`
+	From  string          `json:"from,omitempty"`
 }

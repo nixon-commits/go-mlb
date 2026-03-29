@@ -1,6 +1,6 @@
 # go-mlb
 
-A comprehensive Go SDK for the [MLB Stats API](https://statsapi.mlb.com). Provides idiomatic, type-safe access to baseball data — teams, players, schedules, live game feeds, stats, standings, and more.
+A comprehensive Go SDK for the unauthenticated portions of the MLB Stats API. Provides idiomatic, type-safe access to baseball data — teams, players, schedules, live game feeds, stats, standings, and more.
 
 ```go
 client := mlb.NewClient()
@@ -9,10 +9,10 @@ client := mlb.NewClient()
 schedule, _ := client.Schedule.Games(ctx, mlb.WithSportID(models.SportMLB))
 
 // Look up a player
-ohtani, _ := client.People.Get(ctx, 660271)
+ohtani, _ := client.People.Get(ctx, 660271)  // (player ID for Shohei Ohtani)
 
 // Fetch live game data
-linescore, _ := client.Game.Linescore(ctx, 746436)
+linescore, _ := client.Game.Linescore(ctx, 746436) // (game ID)
 ```
 
 ## Install
@@ -207,6 +207,3 @@ Or disable caching entirely:
 client := mlb.NewClient(mlb.WithCache(nil))
 ```
 
-## License
-
-MIT

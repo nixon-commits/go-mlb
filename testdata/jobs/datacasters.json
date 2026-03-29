@@ -1,0 +1,16 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "roster": [
+    {
+      "person": {
+        "id": 654321,
+        "fullName": "Jane Doe",
+        "link": "/api/v1/people/654321"
+      },
+      "jerseyNumber": "",
+      "job": "Stringer",
+      "jobId": "MSTR",
+      "title": "Stringer"
+    }
+  ]
+}

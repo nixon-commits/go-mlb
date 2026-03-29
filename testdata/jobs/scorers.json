@@ -1,0 +1,16 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "roster": [
+    {
+      "person": {
+        "id": 123456,
+        "fullName": "John Smith",
+        "link": "/api/v1/people/123456"
+      },
+      "jerseyNumber": "",
+      "job": "Official Scorer",
+      "jobId": "SCOR",
+      "title": "Official Scorer"
+    }
+  ]
+}

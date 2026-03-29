@@ -1,0 +1,61 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "seasons": [
+        {
+            "seasonId": "1876",
+            "hasWildcard": false,
+            "preSeasonStartDate": "1876-01-01",
+            "seasonStartDate": "1876-04-22",
+            "regularSeasonStartDate": "1876-04-22",
+            "regularSeasonEndDate": "1876-10-09",
+            "seasonEndDate": "1876-10-09",
+            "offseasonStartDate": "1876-10-10",
+            "offSeasonEndDate": "1877-04-29",
+            "seasonLevelGamedayType": "S",
+            "gameLevelGamedayType": "S",
+            "qualifierPlateAppearances": 3.1,
+            "qualifierOutsPitched": 3.0
+        },
+        {
+            "seasonId": "1994",
+            "hasWildcard": true,
+            "preSeasonStartDate": "1994-01-01",
+            "seasonStartDate": "1994-04-03",
+            "regularSeasonStartDate": "1994-04-03",
+            "lastDate1stHalf": "1994-07-11",
+            "allStarDate": "1994-07-12",
+            "firstDate2ndHalf": "1994-07-13",
+            "regularSeasonEndDate": "1994-08-11",
+            "seasonEndDate": "1994-08-11",
+            "offseasonStartDate": "1994-08-12",
+            "offSeasonEndDate": "1995-04-24",
+            "seasonLevelGamedayType": "D",
+            "gameLevelGamedayType": "D",
+            "qualifierPlateAppearances": 3.1,
+            "qualifierOutsPitched": 3.0
+        },
+        {
+            "seasonId": "2024",
+            "hasWildcard": true,
+            "preSeasonStartDate": "2024-01-01",
+            "preSeasonEndDate": "2024-02-21",
+            "seasonStartDate": "2024-02-22",
+            "springStartDate": "2024-02-22",
+            "springEndDate": "2024-03-26",
+            "regularSeasonStartDate": "2024-03-20",
+            "lastDate1stHalf": "2024-07-14",
+            "allStarDate": "2024-07-16",
+            "firstDate2ndHalf": "2024-07-19",
+            "regularSeasonEndDate": "2024-09-30",
+            "postSeasonStartDate": "2024-10-01",
+            "postSeasonEndDate": "2024-10-30",
+            "seasonEndDate": "2024-10-30",
+            "offseasonStartDate": "2024-10-31",
+            "offSeasonEndDate": "2024-12-31",
+            "seasonLevelGamedayType": "P",
+            "gameLevelGamedayType": "P",
+            "qualifierPlateAppearances": 3.1,
+            "qualifierOutsPitched": 3.0
+        }
+    ]
+}

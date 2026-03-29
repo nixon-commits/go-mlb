@@ -1,0 +1,243 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "milestones": [
+        {
+            "milestoneAchievementId": 13154778,
+            "milestoneProjectionId": 422755,
+            "projectionValue": 250,
+            "projectionRank": 0,
+            "currentValue": 250,
+            "achievementValue": 250,
+            "achievementRank": 0,
+            "achievementDate": "2024-06-27",
+            "isLastAchievementStatus": true,
+            "gameId": 744919,
+            "playId": "cf83fb1e-a98a-41ae-b011-5b50de09ddac",
+            "atBatNumber": 10,
+            "pitchNumber": 4,
+            "player": {
+                "id": 543807,
+                "link": "/api/v1/people/543807"
+            },
+            "team": {
+                "id": 141,
+                "link": "/api/v1/teams/141"
+            },
+            "organizationId": 103,
+            "achievementStatus": {
+                "achievementStatusId": 1401,
+                "achievementStatusCode": "A",
+                "achievementStatusText": "Achieved"
+            },
+            "milestoneRule": {
+                "milestoneRuleId": 2586,
+                "milestoneValue": 250,
+                "milestoneRank": 0,
+                "gameTypeCode": "R",
+                "orgType": {
+                    "orgTypeId": 2,
+                    "orgTypeCode": "L",
+                    "orgTypeText": "League"
+                },
+                "milestoneType": {
+                    "milestoneTypeId": 1101,
+                    "milestoneTypeCode": "C",
+                    "milestoneTypeText": "Cumulative "
+                },
+                "milestoneDuration": {
+                    "milestoneDurationId": 1301,
+                    "milestoneDurationCode": "C",
+                    "milestoneDurationText": "Career"
+                },
+                "milestoneStatistic": {
+                    "statisticId": 1009,
+                    "statisticText": "b_home_run",
+                    "statisticDesc": "Home Runs",
+                    "category": "BATTER",
+                    "isStatcastStatus": false,
+                    "isStandardStatus": true,
+                    "statAbbr": "homeRuns",
+                    "statEnum": {
+                        "name": "homeRuns",
+                        "lookupParam": "hr",
+                        "isCounting": true,
+                        "label": "HR",
+                        "statGroups": [
+                            {
+                                "displayName": "hitting"
+                            },
+                            {
+                                "displayName": "pitching"
+                            },
+                            {
+                                "displayName": "catching"
+                            }
+                        ],
+                        "orgTypes": [],
+                        "highLowTypes": [],
+                        "streakLevels": []
+                    }
+                }
+            },
+            "ruleCount": 101
+        },
+        {
+            "milestoneAchievementId": 10837318,
+            "milestoneProjectionId": 422706,
+            "projectionValue": 200,
+            "projectionRank": 0,
+            "currentValue": 200,
+            "achievementValue": 200,
+            "achievementRank": 0,
+            "achievementDate": "2024-04-27",
+            "isLastAchievementStatus": true,
+            "gameId": 745833,
+            "playId": "ed06ca7b-e443-42b2-a831-808ae5bf7a4c",
+            "atBatNumber": 47,
+            "pitchNumber": 2,
+            "player": {
+                "id": 624413,
+                "link": "/api/v1/people/624413"
+            },
+            "team": {
+                "id": 121,
+                "link": "/api/v1/teams/121"
+            },
+            "organizationId": 1,
+            "achievementStatus": {
+                "achievementStatusId": 1401,
+                "achievementStatusCode": "A",
+                "achievementStatusText": "Achieved"
+            },
+            "milestoneRule": {
+                "milestoneRuleId": 4311,
+                "milestoneValue": 200,
+                "milestoneRank": 0,
+                "gameTypeCode": "R",
+                "orgType": {
+                    "orgTypeId": 1,
+                    "orgTypeCode": "S",
+                    "orgTypeText": "Sport"
+                },
+                "milestoneType": {
+                    "milestoneTypeId": 1101,
+                    "milestoneTypeCode": "C",
+                    "milestoneTypeText": "Cumulative "
+                },
+                "milestoneDuration": {
+                    "milestoneDurationId": 1301,
+                    "milestoneDurationCode": "C",
+                    "milestoneDurationText": "Career"
+                },
+                "milestoneStatistic": {
+                    "statisticId": 1009,
+                    "statisticText": "b_home_run",
+                    "statisticDesc": "Home Runs",
+                    "category": "BATTER",
+                    "isStatcastStatus": false,
+                    "isStandardStatus": true,
+                    "statAbbr": "homeRuns",
+                    "statEnum": {
+                        "name": "homeRuns",
+                        "lookupParam": "hr",
+                        "isCounting": true,
+                        "label": "HR",
+                        "statGroups": [
+                            {
+                                "displayName": "hitting"
+                            },
+                            {
+                                "displayName": "pitching"
+                            },
+                            {
+                                "displayName": "catching"
+                            }
+                        ],
+                        "orgTypes": [],
+                        "highLowTypes": [],
+                        "streakLevels": []
+                    }
+                }
+            },
+            "ruleCount": 389
+        },
+        {
+            "milestoneAchievementId": 6862182,
+            "milestoneProjectionId": 422752,
+            "projectionValue": 100,
+            "projectionRank": 0,
+            "currentValue": 93,
+            "achievementValue": 100,
+            "achievementRank": 0,
+            "achievementDate": "2023-09-29",
+            "isLastAchievementStatus": true,
+            "player": {
+                "id": 660162,
+                "link": "/api/v1/people/660162"
+            },
+            "team": {
+                "id": 145,
+                "link": "/api/v1/teams/145"
+            },
+            "organizationId": 145,
+            "achievementStatus": {
+                "achievementStatusId": 1403,
+                "achievementStatusCode": "P",
+                "achievementStatusDesc": "Pending",
+                "achievementStatusText": "Pending"
+            },
+            "milestoneRule": {
+                "milestoneRuleId": 4455,
+                "milestoneValue": 100,
+                "milestoneRank": 0,
+                "gameTypeCode": "R",
+                "orgType": {
+                    "orgTypeId": 7,
+                    "orgTypeCode": "CL",
+                    "orgTypeText": "Team"
+                },
+                "milestoneType": {
+                    "milestoneTypeId": 1101,
+                    "milestoneTypeCode": "C",
+                    "milestoneTypeText": "Cumulative "
+                },
+                "milestoneDuration": {
+                    "milestoneDurationId": 1301,
+                    "milestoneDurationCode": "C",
+                    "milestoneDurationText": "Career"
+                },
+                "milestoneStatistic": {
+                    "statisticId": 1009,
+                    "statisticText": "b_home_run",
+                    "statisticDesc": "Home Runs",
+                    "category": "BATTER",
+                    "isStatcastStatus": false,
+                    "isStandardStatus": true,
+                    "statAbbr": "homeRuns",
+                    "statEnum": {
+                        "name": "homeRuns",
+                        "lookupParam": "hr",
+                        "isCounting": true,
+                        "label": "HR",
+                        "statGroups": [
+                            {
+                                "displayName": "hitting"
+                            },
+                            {
+                                "displayName": "pitching"
+                            },
+                            {
+                                "displayName": "catching"
+                            }
+                        ],
+                        "orgTypes": [],
+                        "highLowTypes": [],
+                        "streakLevels": []
+                    }
+                }
+            },
+            "ruleCount": 23,
+            "statDifference": 7
+        }
+    ]
+}

@@ -1,0 +1,92 @@
+{
+    "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+    "transactions": [
+        {
+            "id": 791135,
+            "person": {
+                "id": 695445,
+                "fullName": "Chase Lee",
+                "link": "/api/v1/people/695445"
+            },
+            "fromTeam": {
+                "id": 140,
+                "name": "Texas Rangers",
+                "link": "/api/v1/teams/140"
+            },
+            "toTeam": {
+                "id": 116,
+                "name": "Detroit Tigers",
+                "link": "/api/v1/teams/116"
+            },
+            "date": "2024-07-30",
+            "effectiveDate": "2024-07-30",
+            "typeCode": "TR",
+            "typeDesc": "Trade",
+            "description": "Detroit Tigers traded LHP Andrew Chafin to Texas Rangers for RHP Joseph Montalvo and RHP Chase Lee."
+        },
+        {
+            "id": 791135,
+            "person": {
+                "id": 605177,
+                "fullName": "Andrew Chafin",
+                "link": "/api/v1/people/605177"
+            },
+            "fromTeam": {
+                "id": 116,
+                "name": "Detroit Tigers",
+                "link": "/api/v1/teams/116"
+            },
+            "toTeam": {
+                "id": 140,
+                "name": "Texas Rangers",
+                "link": "/api/v1/teams/140"
+            },
+            "date": "2024-07-30",
+            "effectiveDate": "2024-07-30",
+            "typeCode": "TR",
+            "typeDesc": "Trade",
+            "description": "Detroit Tigers traded LHP Andrew Chafin to Texas Rangers for RHP Joseph Montalvo and RHP Chase Lee."
+        },
+        {
+            "id": 791292,
+            "fromTeam": {
+                "id": 141,
+                "name": "Toronto Blue Jays",
+                "link": "/api/v1/teams/141"
+            },
+            "toTeam": {
+                "id": 119,
+                "name": "Los Angeles Dodgers",
+                "link": "/api/v1/teams/119"
+            },
+            "date": "2024-07-30",
+            "effectiveDate": "2024-07-30",
+            "typeCode": "TR",
+            "typeDesc": "Trade",
+            "description": "Toronto Blue Jays traded CF Kevin Kiermaier and cash to Los Angeles Dodgers for LHP Ryan Yarbrough."
+        },
+        {
+            "id": 791292,
+            "person": {
+                "id": 642232,
+                "fullName": "Ryan Yarbrough",
+                "link": "/api/v1/people/642232"
+            },
+            "fromTeam": {
+                "id": 119,
+                "name": "Los Angeles Dodgers",
+                "link": "/api/v1/teams/119"
+            },
+            "toTeam": {
+                "id": 141,
+                "name": "Toronto Blue Jays",
+                "link": "/api/v1/teams/141"
+            },
+            "date": "2024-07-30",
+            "effectiveDate": "2024-07-30",
+            "typeCode": "TR",
+            "typeDesc": "Trade",
+            "description": "Toronto Blue Jays traded CF Kevin Kiermaier and cash to Los Angeles Dodgers for LHP Ryan Yarbrough."
+        }
+    ]
+}

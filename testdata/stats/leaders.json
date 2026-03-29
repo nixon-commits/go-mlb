@@ -1,0 +1,34 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.",
+  "leagueLeaders": [
+    {
+      "leaderCategory": "homeRuns",
+      "season": "2025",
+      "gameType": {"id": "R", "description": "Regular Season"},
+      "leaders": [
+        {
+          "rank": 1,
+          "value": "60",
+          "team": {"id": 136, "name": "Seattle Mariners", "link": "/api/v1/teams/136"},
+          "league": {"id": 103, "name": "AL", "link": "/api/v1/league/103"},
+          "person": {"id": 663728, "fullName": "Cal Raleigh", "link": "/api/v1/people/663728"},
+          "sport": {"id": 1, "link": "/api/v1/sports/1", "abbreviation": "MLB"},
+          "season": "2025",
+          "numTeams": 1
+        },
+        {
+          "rank": 2,
+          "value": "53",
+          "team": {"id": 147, "name": "New York Yankees", "link": "/api/v1/teams/147"},
+          "league": {"id": 103, "name": "AL", "link": "/api/v1/league/103"},
+          "person": {"id": 592450, "fullName": "Aaron Judge", "link": "/api/v1/people/592450"},
+          "sport": {"id": 1, "link": "/api/v1/sports/1", "abbreviation": "MLB"},
+          "season": "2025",
+          "numTeams": 1
+        }
+      ],
+      "statGroup": "hitting",
+      "totalSplits": 522
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.",
+  "stats": [
+    {
+      "type": {"displayName": "season"},
+      "group": {"displayName": "hitting"},
+      "totalSplits": 145,
+      "exemptions": [],
+      "splits": [
+        {
+          "season": "2025",
+          "stat": {
+            "gamesPlayed": 152,
+            "runs": 137,
+            "homeRuns": 53,
+            "strikeOuts": 160,
+            "baseOnBalls": 124,
+            "hits": 179,
+            "avg": ".331",
+            "obp": ".457",
+            "slg": ".688",
+            "ops": "1.145",
+            "atBats": 541,
+            "plateAppearances": 680
+          },
+          "team": {"id": 147, "name": "New York Yankees", "link": "/api/v1/teams/147"},
+          "player": {"id": 592450, "fullName": "Aaron Judge", "link": "/api/v1/people/592450"},
+          "league": {"id": 103, "name": "AL", "link": "/api/v1/league/103"},
+          "sport": {"id": 1, "link": "/api/v1/sports/1", "abbreviation": "MLB"},
+          "numTeams": 1,
+          "rank": 1,
+          "position": {"code": "9", "name": "Outfielder", "type": "Outfielder", "abbreviation": "RF"}
+        },
+        {
+          "season": "2025",
+          "stat": {
+            "gamesPlayed": 160,
+            "runs": 120,
+            "homeRuns": 45,
+            "strikeOuts": 130,
+            "baseOnBalls": 90,
+            "hits": 170,
+            "avg": ".310",
+            "obp": ".400",
+            "slg": ".620",
+            "ops": "1.020",
+            "atBats": 548,
+            "plateAppearances": 660
+          },
+          "team": {"id": 136, "name": "Seattle Mariners", "link": "/api/v1/teams/136"},
+          "player": {"id": 663728, "fullName": "Cal Raleigh", "link": "/api/v1/people/663728"},
+          "league": {"id": 103, "name": "AL", "link": "/api/v1/league/103"},
+          "sport": {"id": 1, "link": "/api/v1/sports/1", "abbreviation": "MLB"},
+          "numTeams": 1,
+          "rank": 2,
+          "position": {"code": "2", "name": "Catcher", "type": "Catcher", "abbreviation": "C"}
+        }
+      ],
+      "splitsTiedWithOffset": [],
+      "splitsTiedWithLimit": [],
+      "playerPool": "QUALIFIED"
+    }
+  ]
+}

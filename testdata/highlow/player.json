@@ -1,0 +1,106 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "highLowResults": [
+    {
+      "group": {"displayName": "hitting"},
+      "totalSplits": 303,
+      "exemptions": [],
+      "splits": [
+        {
+          "season": "2024",
+          "stat": {"homeRuns": 3},
+          "team": {"id": 117, "name": "Houston Astros", "link": "/api/v1/teams/117"},
+          "player": {
+            "id": 670541,
+            "fullName": "Yordan Alvarez",
+            "link": "/api/v1/people/670541",
+            "firstName": "Yordan",
+            "lastName": "Alvarez"
+          },
+          "opponent": {"id": 140, "name": "Texas Rangers", "link": "/api/v1/teams/140"},
+          "date": "2024-09-14",
+          "gameType": "R",
+          "isHome": true,
+          "rank": 1,
+          "gameInnings": 9,
+          "game": {
+            "gamePk": 746374,
+            "link": "/api/v1.1/game/746374/feed/live",
+            "content": {"link": "/api/v1/game/746374/content"},
+            "gameNumber": 1,
+            "dayNight": "day"
+          }
+        },
+        {
+          "season": "2024",
+          "stat": {"homeRuns": 3},
+          "team": {"id": 147, "name": "New York Yankees", "link": "/api/v1/teams/147"},
+          "player": {
+            "id": 592450,
+            "fullName": "Aaron Judge",
+            "link": "/api/v1/people/592450",
+            "firstName": "Aaron",
+            "lastName": "Judge"
+          },
+          "opponent": {"id": 111, "name": "Boston Red Sox", "link": "/api/v1/teams/111"},
+          "date": "2024-06-15",
+          "gameType": "R",
+          "isHome": false,
+          "rank": 1,
+          "gameInnings": 9,
+          "game": {
+            "gamePk": 745123,
+            "link": "/api/v1.1/game/745123/feed/live",
+            "content": {"link": "/api/v1/game/745123/content"},
+            "gameNumber": 1,
+            "dayNight": "night"
+          }
+        }
+      ],
+      "splitsTiedWithOffset": [],
+      "splitsTiedWithLimit": [
+        {
+          "season": "2024",
+          "stat": {"homeRuns": 3},
+          "team": {"id": 133, "name": "Oakland Athletics", "link": "/api/v1/teams/133"},
+          "player": {
+            "id": 668709,
+            "fullName": "Lawrence Butler",
+            "link": "/api/v1/people/668709",
+            "firstName": "Lawrence",
+            "lastName": "Butler"
+          },
+          "opponent": {"id": 136, "name": "Seattle Mariners", "link": "/api/v1/teams/136"},
+          "date": "2024-08-20",
+          "gameType": "R",
+          "isHome": true,
+          "rank": 1,
+          "gameInnings": 9,
+          "game": {
+            "gamePk": 746000,
+            "link": "/api/v1.1/game/746000/feed/live",
+            "content": {"link": "/api/v1/game/746000/content"},
+            "gameNumber": 1,
+            "dayNight": "night"
+          }
+        }
+      ],
+      "season": "2024",
+      "gameType": {"id": "R", "description": "Regular Season"},
+      "sortStat": {
+        "name": "home_runs",
+        "lookupParam": "homeRuns",
+        "isCounting": true,
+        "label": "Home runs",
+        "statGroups": [
+          {"displayName": "hitting"},
+          {"displayName": "pitching"}
+        ],
+        "orgTypes": ["PLAYER", "TEAM"],
+        "highLowTypes": ["PLAYER", "TEAM"],
+        "streakLevels": []
+      },
+      "combinedStats": false
+    }
+  ]
+}

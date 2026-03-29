@@ -1,0 +1,27 @@
+{
+  "streakLevel": ["SEASON", "GAME"],
+  "streakSpan": ["CAREER", "SEASON"],
+  "streakOrg": ["PLAYER", "TEAM"],
+  "streakStat": [
+    {
+      "name": "at_bats",
+      "lookupParam": "atBats",
+      "isCounting": true,
+      "label": "At Bats",
+      "statGroups": [{"displayName": "hitting"}],
+      "orgTypes": ["PLAYER"],
+      "highLowTypes": [],
+      "streakLevels": ["GAME", "SEASON"]
+    },
+    {
+      "name": "home_runs",
+      "lookupParam": "homeRuns",
+      "isCounting": true,
+      "label": "Home Runs",
+      "statGroups": [{"displayName": "hitting"}],
+      "orgTypes": ["PLAYER", "TEAM"],
+      "highLowTypes": [],
+      "streakLevels": ["GAME", "SEASON"]
+    }
+  ]
+}

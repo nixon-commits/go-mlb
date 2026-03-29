@@ -1,0 +1,19 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.",
+  "venues": [
+    {
+      "id": 1,
+      "name": "Angel Stadium",
+      "link": "/api/v1/venues/1",
+      "active": true,
+      "season": "2026"
+    },
+    {
+      "id": 15,
+      "name": "Chase Field",
+      "link": "/api/v1/venues/15",
+      "active": true,
+      "season": "2026"
+    }
+  ]
+}

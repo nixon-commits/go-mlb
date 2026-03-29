@@ -1,0 +1,55 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "people": [
+    {
+      "id": 671213,
+      "fullName": "Triston Casas",
+      "link": "/api/v1/people/671213",
+      "firstName": "Triston",
+      "lastName": "Casas",
+      "primaryNumber": "36",
+      "birthDate": "2000-01-15",
+      "currentAge": 26,
+      "birthCity": "Miami",
+      "birthStateProvince": "FL",
+      "birthCountry": "USA",
+      "height": "6' 4\"",
+      "weight": 244,
+      "active": true,
+      "primaryPosition": {
+        "code": "3",
+        "name": "First Base",
+        "type": "Infielder",
+        "abbreviation": "1B"
+      },
+      "useName": "Triston",
+      "useLastName": "Casas",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "batSide": {"code": "L", "description": "Left"},
+      "pitchHand": {"code": "R", "description": "Right"},
+      "nameSlug": "triston-casas-671213",
+      "strikeZoneTop": 3.398,
+      "strikeZoneBottom": 1.715
+    },
+    {
+      "id": 592450,
+      "fullName": "Aaron Judge",
+      "link": "/api/v1/people/592450",
+      "firstName": "Aaron",
+      "lastName": "Judge",
+      "primaryNumber": "99",
+      "active": true,
+      "primaryPosition": {
+        "code": "9",
+        "name": "Outfielder",
+        "type": "Outfielder",
+        "abbreviation": "RF"
+      },
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true
+    }
+  ]
+}

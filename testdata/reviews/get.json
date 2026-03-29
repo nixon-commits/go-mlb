@@ -1,0 +1,108 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "exemptions": [],
+  "splits": [
+    {
+      "season": "2024",
+      "stat": {
+        "play": {
+          "details": {
+            "description": "White Sox challenged (tag play), call on the field was upheld: pitcher Héctor Neris picks off Duke Ellis at on throw to second baseman Nico Hoerner.",
+            "hasReview": true
+          },
+          "count": {
+            "balls": 1,
+            "strikes": 2,
+            "outs": 1,
+            "inning": 9,
+            "isTopInning": true
+          },
+          "reviewDetails": {
+            "isOverturned": false,
+            "reviewType": "MA",
+            "challengeTeamId": 145
+          },
+          "playId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "pitchNumber": 3,
+          "atBatNumber": 71
+        }
+      },
+      "homeTeam": {
+        "id": 112,
+        "link": "/api/v1/teams/112"
+      },
+      "awayTeam": {
+        "id": 145,
+        "link": "/api/v1/teams/145"
+      },
+      "date": "2024-06-04",
+      "pitcher": {
+        "id": 593576,
+        "link": "/api/v1/people/593576"
+      },
+      "batter": {
+        "id": 667452,
+        "link": "/api/v1/people/667452"
+      },
+      "game": {
+        "gamePk": 746872,
+        "link": "/api/v1.1/game/746872/feed/live",
+        "content": {
+          "link": "/api/v1/game/746872/content"
+        },
+        "gameNumber": 1,
+        "dayNight": "day"
+      }
+    },
+    {
+      "season": "2024",
+      "stat": {
+        "play": {
+          "details": {
+            "description": "Crew chief reviewed (home run), call on the field was overturned: Aaron Judge homers (30) on a fly ball to left center field.",
+            "hasReview": true
+          },
+          "count": {
+            "balls": 0,
+            "strikes": 0,
+            "outs": 0,
+            "inning": 5,
+            "isTopInning": false
+          },
+          "reviewDetails": {
+            "isOverturned": true,
+            "reviewType": "NH"
+          },
+          "pitchNumber": 1,
+          "atBatNumber": 42
+        }
+      },
+      "homeTeam": {
+        "id": 147,
+        "link": "/api/v1/teams/147"
+      },
+      "awayTeam": {
+        "id": 121,
+        "link": "/api/v1/teams/121"
+      },
+      "date": "2024-07-15",
+      "pitcher": {
+        "id": 543037,
+        "link": "/api/v1/people/543037"
+      },
+      "batter": {
+        "id": 592450,
+        "link": "/api/v1/people/592450"
+      },
+      "game": {
+        "gamePk": 747100,
+        "link": "/api/v1.1/game/747100/feed/live",
+        "content": {
+          "link": "/api/v1/game/747100/content"
+        },
+        "gameNumber": 1,
+        "dayNight": "night"
+      }
+    }
+  ]
+}

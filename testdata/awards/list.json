@@ -1,0 +1,36 @@
+{
+  "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+  "awards": [
+    {
+      "id": "MLBHOF",
+      "name": "Hall Of Fame",
+      "description": "Member of Hall of Fame",
+      "sortOrder": 1,
+      "sport": {
+        "id": 1,
+        "link": "/api/v1/sports/1"
+      },
+      "active": true
+    },
+    {
+      "id": "RETIREDUNI_108",
+      "name": "Uniform number retired",
+      "sortOrder": 4,
+      "sport": {
+        "id": 1,
+        "link": "/api/v1/sports/1"
+      },
+      "active": true
+    },
+    {
+      "id": "RETIREDUNI_109",
+      "name": "Uniform number retired",
+      "sortOrder": 4,
+      "sport": {
+        "id": 1,
+        "link": "/api/v1/sports/1"
+      },
+      "active": true
+    }
+  ]
+}

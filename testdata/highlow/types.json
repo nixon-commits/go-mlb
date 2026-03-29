@@ -1,0 +1,28 @@
+[
+  {
+    "name": "at_bats",
+    "lookupParam": "atBats",
+    "isCounting": true,
+    "label": "At bats",
+    "statGroups": [
+      {"displayName": "hitting"},
+      {"displayName": "pitching"}
+    ],
+    "orgTypes": ["PLAYER", "TEAM"],
+    "highLowTypes": ["PLAYER", "TEAM", "GAME"],
+    "streakLevels": []
+  },
+  {
+    "name": "home_runs",
+    "lookupParam": "homeRuns",
+    "isCounting": true,
+    "label": "Home runs",
+    "statGroups": [
+      {"displayName": "hitting"},
+      {"displayName": "pitching"}
+    ],
+    "orgTypes": ["PLAYER", "TEAM"],
+    "highLowTypes": ["PLAYER", "TEAM"],
+    "streakLevels": []
+  }
+]

@@ -1,0 +1,1250 @@
+{
+  "info": {
+    "id": 773161,
+    "nonGameGuid": "b95797fe-50af-4822-aae1-e49957a136ce",
+    "name": "2024 MLB All-Star Workout Day: Home Run Derby",
+    "eventType": {
+      "code": "A",
+      "name": "All-Star Weekend Event"
+    },
+    "eventDate": "2024-07-16T00:00:00Z",
+    "endDateTime": "2024-07-16T00:00:00Z",
+    "venue": {
+      "id": 5325,
+      "name": "Globe Life Field",
+      "link": "/api/v1/venues/5325"
+    },
+    "isMultiDay": false,
+    "isPrimaryCalendar": true,
+    "eventNumber": 34,
+    "publicFacing": true,
+    "teams": [
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "link": "/api/v1/teams/108"
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "link": "/api/v1/teams/109"
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "link": "/api/v1/teams/110"
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "link": "/api/v1/teams/111"
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "link": "/api/v1/teams/112"
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "link": "/api/v1/teams/113"
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "link": "/api/v1/teams/114"
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "link": "/api/v1/teams/115"
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "link": "/api/v1/teams/116"
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "link": "/api/v1/teams/117"
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "link": "/api/v1/teams/118"
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "link": "/api/v1/teams/119"
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "link": "/api/v1/teams/120"
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "link": "/api/v1/teams/121"
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "link": "/api/v1/teams/133"
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "link": "/api/v1/teams/134"
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "link": "/api/v1/teams/135"
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "link": "/api/v1/teams/136"
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "link": "/api/v1/teams/137"
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "link": "/api/v1/teams/138"
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "link": "/api/v1/teams/139"
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "link": "/api/v1/teams/140"
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "link": "/api/v1/teams/141"
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "link": "/api/v1/teams/142"
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "link": "/api/v1/teams/143"
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "link": "/api/v1/teams/144"
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "link": "/api/v1/teams/145"
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "link": "/api/v1/teams/146"
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "link": "/api/v1/teams/147"
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "link": "/api/v1/teams/158"
+      }
+    ]
+  },
+  "status": {
+    "state": "Final",
+    "currentRound": 3,
+    "currentRoundTimeLeft": "0:05",
+    "inTieBreaker": false,
+    "tieBreakerNum": 0,
+    "clockStopped": true,
+    "bonusTime": false,
+    "bonusDistanceNeededPerRound": 425,
+    "bonusCountNeededPerRound": 3,
+    "pitchesInRound": 27,
+    "pitchesRemaining": 27,
+    "bonusOutsCurrent": 0,
+    "bonusOutsTotal": 3,
+    "bonusTypeOuts": true
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "numBatters": 8,
+      "type": "Pool",
+      "roundTime": 180,
+      "numberOfPitches": 40,
+      "batters": [
+        {
+          "complete": true,
+          "started": true,
+          "winner": true,
+          "player": {
+            "id": 664761,
+            "fullName": "Alec Bohm",
+            "link": "/api/v1/people/664761"
+          },
+          "topDerbyHitData": {
+            "launchSpeed": 105.0,
+            "totalDistance": 445.0,
+            "coordinates": {}
+          },
+          "hits": [
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 100.0,
+                "launchAngle": 28.19738858672073,
+                "totalDistance": 389.0,
+                "coordinates": {
+                  "coordX": 8.84806037413992,
+                  "coordY": 91.20272649539505,
+                  "landingPosX": -279.3885907112348,
+                  "landingPosY": 270.19583010719197
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.3238718519487597,
+                    -79.03873427268736,
+                    6.515175811550994,
+                    -0.6847778472436541,
+                    0.021684690956193697,
+                    0.013849783066899496,
+                    -0.0022001081535665224,
+                    0.000111708517400641,
+                    -4.75120559627e-07
+                  ],
+                  "trajectoryPolynomialY": [
+                    2.6593989916246326,
+                    102.17815711993275,
+                    -23.908748663972585,
+                    6.133952388657827,
+                    -1.1739384308136078,
+                    0.15840103316196452,
+                    -0.013771167979007813,
+                    0.000719778189647672,
+                    -1.79297754705933e-05
+                  ],
+                  "trajectoryPolynomialZ": [
+                    4.727551914464943,
+                    66.90527533736113,
+                    -14.819478855119138,
+                    -0.7672761125270322,
+                    0.6060423962229223,
+                    -0.1937315459062322,
+                    0.03500747248344371,
+                    -0.0031944784684031623,
+                    0.0001143432385458554
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    4.8089600801467896
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    4.422567248344421
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T00:21:00.188Z",
+              "playId": "58308c4d-e9da-4d0f-9f45-5d00cc4ec859",
+              "timeRemaining": "2:55",
+              "timeRemainingSeconds": 175,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            },
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 85.0,
+                "launchAngle": 13.232602532818186,
+                "totalDistance": 170.0,
+                "coordinates": {
+                  "coordX": 70.69060141637647,
+                  "coordY": 159.20476798432472,
+                  "landingPosX": -131.90404676794185,
+                  "landingPosY": 108.02186527353466
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.236135979298117,
+                    -87.05082771988825,
+                    2.6542137463487974,
+                    1.2830044086445724,
+                    -1.115648692278694,
+                    0.7228215054690098,
+                    -0.17921182070150699,
+                    -0.037338398815388675,
+                    0.019430068053051697
+                  ],
+                  "trajectoryPolynomialY": [
+                    3.1830841254508497,
+                    85.73248634858959,
+                    -16.270557745669727,
+                    0.6342675548906237,
+                    4.670553364460876,
+                    -5.652699013793604,
+                    3.321778354834789,
+                    -0.9718828022260829,
+                    0.11070987097049412
+                  ],
+                  "trajectoryPolynomialZ": [
+                    2.6983020537257727,
+                    29.119800114635073,
+                    -21.09415534746283,
+                    -1.102930480748659,
+                    6.354690005737834,
+                    -6.894483762582197,
+                    3.720981793072139,
+                    -0.9563988444309248,
+                    0.08608427994948588
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    1.6204833984375
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    1.6093019247055054
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T00:21:05.031Z",
+              "playId": "8b8b471e-1f43-4eb1-9c5a-51eaef608884",
+              "timeRemaining": "2:53",
+              "timeRemainingSeconds": 173,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            }
+          ],
+          "seed": 8,
+          "order": 1,
+          "isWinner": true,
+          "isComplete": true,
+          "isStarted": true,
+          "numHomeRuns": 21
+        },
+        {
+          "complete": true,
+          "started": true,
+          "winner": true,
+          "player": {
+            "id": 677951,
+            "fullName": "Bobby Witt Jr.",
+            "link": "/api/v1/people/677951"
+          },
+          "topDerbyHitData": {
+            "launchSpeed": 111.0,
+            "totalDistance": 442.0,
+            "coordinates": {}
+          },
+          "hits": [
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 85.0,
+                "launchAngle": 35.63582286091014,
+                "totalDistance": 333.0,
+                "coordinates": {
+                  "coordX": 118.70746975746668,
+                  "coordY": 64.9558422957366,
+                  "landingPosX": -17.39151527228063,
+                  "landingPosY": 332.79044023932204
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.41635357867812106,
+                    -19.565818196443836,
+                    8.612684091426406,
+                    -2.4451174527964663,
+                    0.5303491789822687,
+                    -0.0857290445433994,
+                    0.010159868597056483,
+                    -0.000816573253926139,
+                    3.21487766042292e-05
+                  ],
+                  "trajectoryPolynomialY": [
+                    1.2937952701870805,
+                    101.40156725473703,
+                    -16.50359382679097,
+                    3.809944049039993,
+                    -0.6553998802491563,
+                    0.08077046643182939,
+                    -0.008194688208662284,
+                    0.000724453195633708,
+                    -3.44322137273172e-05
+                  ],
+                  "trajectoryPolynomialZ": [
+                    3.653919531789742,
+                    73.00033427139267,
+                    -16.580270832354053,
+                    0.12717436851226047,
+                    0.28487971903211284,
+                    -0.12211059562200371,
+                    0.024703402321385334,
+                    -0.0023077913185900615,
+                    8.0427164609324e-05
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    5.0579833984375
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    1.1803579330444336
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T00:29:54.489Z",
+              "playId": "2749523a-b81a-4afe-b6c8-e6d5821b27dc",
+              "timeRemaining": "2:51",
+              "timeRemainingSeconds": 171,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            },
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 70.0,
+                "launchAngle": 55.56836921584072,
+                "totalDistance": 188.0,
+                "coordinates": {
+                  "coordX": 141.33839172729822,
+                  "coordY": 127.30424854234164,
+                  "landingPosX": 36.57960476072869,
+                  "landingPosY": 184.09948889902196
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.5781299368788834,
+                    -3.250695779825116,
+                    7.352554982185636,
+                    -2.7082219666508283,
+                    0.7060147197844558,
+                    -0.13538190812185355,
+                    0.019722011845946515,
+                    -0.0019805593449835706,
+                    9.4282959826424e-05
+                  ],
+                  "trajectoryPolynomialY": [
+                    3.114475569089923,
+                    58.41901582191508,
+                    -12.033742635459799,
+                    3.382391120298817,
+                    -0.679263802782257,
+                    0.12188812420882088,
+                    -0.023781232605234938,
+                    0.003276431949125166,
+                    -0.000186383535060061
+                  ],
+                  "trajectoryPolynomialZ": [
+                    2.4367780142476674,
+                    84.31030024528188,
+                    -22.40374664063357,
+                    1.5885237969898631,
+                    0.19400635981182612,
+                    -0.21547025190463448,
+                    0.05483983938950981,
+                    -0.005920733612059038,
+                    0.0002379220562642931
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    4.9652099609375
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    4.257043957710266
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T00:30:02.531Z",
+              "playId": "1948d602-6ef6-46dd-a9c3-a3cd516dfc47",
+              "timeRemaining": "2:43",
+              "timeRemainingSeconds": 163,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            }
+          ],
+          "seed": 7,
+          "order": 2,
+          "isWinner": true,
+          "isComplete": true,
+          "isStarted": true,
+          "numHomeRuns": 20
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "numBatters": 2,
+      "type": "Bracket",
+      "roundTime": 120,
+      "numberOfPitches": 27,
+      "batters": [
+        {
+          "complete": true,
+          "started": true,
+          "winner": true,
+          "player": {
+            "id": 606192,
+            "fullName": "Teoscar Hern\u00e1ndez",
+            "link": "/api/v1/people/606192"
+          },
+          "topDerbyHitData": {
+            "launchSpeed": 111.0,
+            "totalDistance": 454.0,
+            "coordinates": {}
+          },
+          "hits": [
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 96.0,
+                "launchAngle": 50.49610484312631,
+                "totalDistance": 311.0,
+                "coordinates": {
+                  "coordX": 75.35620959130857,
+                  "coordY": 84.30945520754904,
+                  "landingPosX": -120.7773194003195,
+                  "landingPosY": 286.63517679365856
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.39100311768159496,
+                    -37.583978652533354,
+                    9.74296678899725,
+                    -2.7563955746846336,
+                    0.5863140428848026,
+                    -0.09857965616696433,
+                    0.0127410914151243,
+                    -0.001044845155205952,
+                    3.7771534724631e-05
+                  ],
+                  "trajectoryPolynomialY": [
+                    2.4879430926341306,
+                    82.63648433765786,
+                    -21.520286293695822,
+                    5.724094728103416,
+                    -0.9831151182360549,
+                    0.11324900950240631,
+                    -0.009919598764574026,
+                    0.00073285852378713,
+                    -2.9607075996215e-05
+                  ],
+                  "trajectoryPolynomialZ": [
+                    3.5493460806675063,
+                    105.14663805599902,
+                    -19.007218719515173,
+                    -0.3056647980245802,
+                    0.7179433424010063,
+                    -0.2563148128486037,
+                    0.04404593899675627,
+                    -0.003659813213275036,
+                    0.000119559533676538
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    6.7095948457717896
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    0.8251771926879883
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T02:36:56.123Z",
+              "playId": "2df7a442-3e4a-4104-9ae3-390eba6c0b83",
+              "timeRemaining": "1:52",
+              "timeRemainingSeconds": 112,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            },
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": true,
+              "hitData": {
+                "launchSpeed": 104.0,
+                "launchAngle": 30.19815859614922,
+                "totalDistance": 424.0,
+                "coordinates": {
+                  "coordX": 95.34870109833949,
+                  "coordY": 29.48825984704439,
+                  "landingPosX": -73.09843294914954,
+                  "landingPosY": 417.3749371577775
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.21106499218007793,
+                    -36.36932397930625,
+                    10.881275066397203,
+                    -2.9130411422469185,
+                    0.6394348184461939,
+                    -0.10820000912134102,
+                    0.013357155082869943,
+                    -0.0010495505478371092,
+                    3.79719496789823e-05
+                  ],
+                  "trajectoryPolynomialY": [
+                    2.1307830088810693,
+                    125.05186829330071,
+                    -21.21397100973822,
+                    4.8776998981754085,
+                    -0.8980933308281397,
+                    0.12743655291617897,
+                    -0.014000206143521826,
+                    0.0010734678449663365,
+                    -4.0040936479166e-05
+                  ],
+                  "trajectoryPolynomialZ": [
+                    2.611203248512266,
+                    75.92814419193937,
+                    -15.919586554003361,
+                    -0.00859736733307788,
+                    0.2853428784547597,
+                    -0.10367794574237199,
+                    0.018787379062714715,
+                    -0.001610449265159469,
+                    5.2196191714811e-05
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    5.4241944551467896
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    1.2349001169204712
+                  ]
+                }
+              },
+              "isHomeRun": true,
+              "time": "2024-07-16T02:37:00.653Z",
+              "playId": "2c33e828-a7d1-4ce2-889d-d1fc37850f0f",
+              "timeRemaining": "1:49",
+              "timeRemainingSeconds": 109,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            }
+          ],
+          "seed": 5,
+          "order": 1,
+          "isWinner": true,
+          "isComplete": true,
+          "isStarted": true,
+          "numHomeRuns": 14
+        },
+        {
+          "complete": true,
+          "started": true,
+          "winner": false,
+          "player": {
+            "id": 677951,
+            "fullName": "Bobby Witt Jr.",
+            "link": "/api/v1/people/677951"
+          },
+          "topDerbyHitData": {
+            "launchSpeed": 110.0,
+            "totalDistance": 457.0,
+            "coordinates": {}
+          },
+          "hits": [
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 107.0,
+                "launchAngle": 27.31734868310334,
+                "totalDistance": 409.0,
+                "coordinates": {
+                  "coordX": 1.0,
+                  "coordY": 90.0705475523757,
+                  "landingPosX": -304.9047955566528,
+                  "landingPosY": 272.89589534156465
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    -0.20171526903318807,
+                    -81.24599814136704,
+                    2.365188066849419,
+                    0.909019379676507,
+                    -0.4254123036859299,
+                    0.10984367977463037,
+                    -0.016624382743343182,
+                    0.0014189505860412992,
+                    -5.28097285597325e-05
+                  ],
+                  "trajectoryPolynomialY": [
+                    2.406596711356107,
+                    113.48366750288686,
+                    -26.536745136605496,
+                    6.449326300111044,
+                    -1.221235453435388,
+                    0.15874412123224763,
+                    -0.012107580861011243,
+                    0.000385530170349664,
+                    3.388899830076e-06
+                  ],
+                  "trajectoryPolynomialZ": [
+                    2.840169100256531,
+                    71.467400789914,
+                    -18.446996304178143,
+                    0.29642996667149507,
+                    0.35376762980242316,
+                    -0.15279213723524232,
+                    0.030984367144643227,
+                    -0.002996428793195464,
+                    0.0001098891054866074
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    4.5806885957717896
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    3.3123161792755127
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T02:47:58.929Z",
+              "playId": "24f88754-b58f-4592-b855-92bcc959fff0",
+              "timeRemaining": "1:55",
+              "timeRemainingSeconds": 115,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            },
+            {
+              "tieBreaker": false,
+              "bonusTime": false,
+              "homeRun": false,
+              "hitData": {
+                "launchSpeed": 103.0,
+                "launchAngle": 13.75898410080108,
+                "totalDistance": 263.0,
+                "coordinates": {
+                  "coordX": 75.27740259996227,
+                  "coordY": 106.56829446539274,
+                  "landingPosX": -120.96526143799086,
+                  "landingPosY": 233.5514143653316
+                },
+                "trajectoryData": {
+                  "trajectoryPolynomialX": [
+                    0.20171289027165468,
+                    -55.361106734310596,
+                    -1.8876999400856054,
+                    1.7913731224871907,
+                    -0.2981217193080432,
+                    -0.13384245179301926,
+                    0.1374820497836861,
+                    -0.04683568213273008,
+                    0.005902421565408088
+                  ],
+                  "trajectoryPolynomialY": [
+                    1.762604296318134,
+                    134.03905040292366,
+                    -19.486519448933777,
+                    2.4747005277004406,
+                    1.5018474539419122,
+                    -1.7037102601442593,
+                    0.7799220292356556,
+                    -0.17580733247244126,
+                    0.015713152651703765
+                  ],
+                  "trajectoryPolynomialZ": [
+                    3.9793134878007415,
+                    37.0820497295165,
+                    -19.24005074590817,
+                    -0.2340843178760805,
+                    2.172746116478102,
+                    -1.7059100906119335,
+                    0.663380324310599,
+                    -0.1230570766455601,
+                    0.008052895273951203
+                  ],
+                  "validTimeInterval": [
+                    0.0,
+                    2.2528076171875
+                  ],
+                  "measuredTimeInterval": [
+                    0.0,
+                    2.2346549034118652
+                  ]
+                }
+              },
+              "isHomeRun": false,
+              "time": "2024-07-16T02:48:02.847Z",
+              "playId": "6dac443e-8bae-4ac2-98b6-8364750c3e59",
+              "timeRemaining": "1:53",
+              "timeRemainingSeconds": 113,
+              "isBonusTime": false,
+              "isTieBreaker": false
+            }
+          ],
+          "seed": 7,
+          "order": 2,
+          "isWinner": false,
+          "isComplete": true,
+          "isStarted": true,
+          "numHomeRuns": 13
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "id": 683002,
+      "fullName": "Gunnar Henderson",
+      "link": "/api/v1/people/683002",
+      "firstName": "Gunnar",
+      "lastName": "Henderson",
+      "primaryNumber": "2",
+      "birthDate": "2001-06-29",
+      "currentAge": 24,
+      "birthCity": "Montgomery",
+      "birthStateProvince": "AL",
+      "birthCountry": "USA",
+      "height": "6' 3\"",
+      "weight": 220,
+      "active": true,
+      "currentTeam": {
+        "springLeague": {
+          "id": 115,
+          "name": "Grapefruit League",
+          "link": "/api/v1/league/115",
+          "abbreviation": "GL"
+        },
+        "allStarStatus": "N",
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "link": "/api/v1/teams/110",
+        "season": 2026,
+        "venue": {
+          "id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "link": "/api/v1/venues/2"
+        },
+        "springVenue": {
+          "id": 2508,
+          "link": "/api/v1/venues/2508"
+        },
+        "teamCode": "bal",
+        "fileCode": "bal",
+        "abbreviation": "BAL",
+        "teamName": "Orioles",
+        "locationName": "Baltimore",
+        "firstYearOfPlay": "1901",
+        "league": {
+          "id": 103,
+          "name": "American League",
+          "link": "/api/v1/league/103"
+        },
+        "division": {
+          "id": 201,
+          "name": "American League East",
+          "link": "/api/v1/divisions/201"
+        },
+        "sport": {
+          "id": 1,
+          "link": "/api/v1/sports/1",
+          "name": "Major League Baseball"
+        },
+        "shortName": "Baltimore",
+        "franchiseName": "Baltimore",
+        "clubName": "Orioles",
+        "active": true
+      },
+      "primaryPosition": {
+        "code": "6",
+        "name": "Shortstop",
+        "type": "Infielder",
+        "abbreviation": "SS"
+      },
+      "useName": "Gunnar",
+      "useLastName": "Henderson",
+      "middleName": "Randal",
+      "boxscoreName": "Henderson",
+      "gender": "M",
+      "isPlayer": true,
+      "isVerified": true,
+      "draftYear": 2019,
+      "stats": [
+        {
+          "type": {
+            "displayName": "metricAverages"
+          },
+          "group": {
+            "displayName": "hitting"
+          },
+          "exemptions": [],
+          "splits": [
+            {
+              "season": "2024",
+              "stat": {
+                "metric": {
+                  "group": "hitting",
+                  "name": "launchSpeed",
+                  "averageValue": 92.8,
+                  "minValue": 38.4,
+                  "maxValue": 113.1,
+                  "unit": "MPH",
+                  "metricId": 1003
+                }
+              },
+              "player": {
+                "id": 683002,
+                "fullName": "Gunnar Henderson",
+                "link": "/api/v1/people/683002",
+                "firstName": "Gunnar",
+                "lastName": "Henderson",
+                "primaryPosition": {
+                  "code": "6",
+                  "name": "Shortstop",
+                  "type": "Infielder",
+                  "abbreviation": "SS"
+                }
+              },
+              "gameType": "R",
+              "numOccurrences": 474
+            }
+          ]
+        },
+        {
+          "type": {
+            "displayName": "season"
+          },
+          "group": {
+            "displayName": "hitting"
+          },
+          "exemptions": [],
+          "splits": [
+            {
+              "season": "2024",
+              "stat": {
+                "age": 23,
+                "gamesPlayed": 159,
+                "groundOuts": 155,
+                "airOuts": 143,
+                "runs": 118,
+                "doubles": 31,
+                "triples": 7,
+                "homeRuns": 37,
+                "strikeOuts": 159,
+                "baseOnBalls": 78,
+                "intentionalWalks": 1,
+                "hits": 177,
+                "hitByPitch": 7,
+                "avg": ".281",
+                "atBats": 630,
+                "obp": ".364",
+                "slg": ".529",
+                "ops": ".893",
+                "caughtStealing": 4,
+                "stolenBases": 21,
+                "stolenBasePercentage": ".840",
+                "caughtStealingPercentage": ".160",
+                "groundIntoDoublePlay": 2,
+                "numberOfPitches": 2896,
+                "plateAppearances": 719,
+                "totalBases": 333,
+                "rbi": 92,
+                "leftOnBase": 210,
+                "sacBunts": 0,
+                "sacFlies": 4,
+                "babip": ".320",
+                "groundOutsToAirouts": "1.08",
+                "catchersInterference": 0,
+                "atBatsPerHomeRun": "17.03"
+              },
+              "team": {
+                "id": 110,
+                "name": "Baltimore Orioles",
+                "link": "/api/v1/teams/110"
+              },
+              "player": {
+                "id": 683002,
+                "fullName": "Gunnar Henderson",
+                "link": "/api/v1/people/683002"
+              },
+              "league": {
+                "id": 103,
+                "name": "American League",
+                "link": "/api/v1/league/103"
+              },
+              "sport": {
+                "id": 1,
+                "link": "/api/v1/sports/1",
+                "abbreviation": "MLB"
+              },
+              "gameType": "R"
+            }
+          ]
+        }
+      ],
+      "mlbDebutDate": "2022-08-31",
+      "batSide": {
+        "code": "L",
+        "description": "Left"
+      },
+      "pitchHand": {
+        "code": "R",
+        "description": "Right"
+      },
+      "nameFirstLast": "Gunnar Henderson",
+      "nameSlug": "gunnar-henderson-683002",
+      "firstLastName": "Gunnar Henderson",
+      "lastFirstName": "Henderson, Gunnar",
+      "lastInitName": "Henderson, G",
+      "initLastName": "G Henderson",
+      "fullFMLName": "Gunnar Randal Henderson",
+      "fullLFMName": "Henderson, Gunnar Randal",
+      "strikeZoneTop": 3.329,
+      "strikeZoneBottom": 1.68
+    },
+    {
+      "id": 542303,
+      "fullName": "Marcell Ozuna",
+      "link": "/api/v1/people/542303",
+      "firstName": "Marcell",
+      "lastName": "Ozuna",
+      "primaryNumber": "24",
+      "birthDate": "1990-11-12",
+      "currentAge": 35,
+      "birthCity": "Santo Domingo",
+      "birthCountry": "Dominican Republic",
+      "height": "6' 1\"",
+      "weight": 251,
+      "active": true,
+      "currentTeam": {
+        "springLeague": {
+          "id": 115,
+          "name": "Grapefruit League",
+          "link": "/api/v1/league/115",
+          "abbreviation": "GL"
+        },
+        "allStarStatus": "N",
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "link": "/api/v1/teams/134",
+        "season": 2026,
+        "venue": {
+          "id": 31,
+          "name": "PNC Park",
+          "link": "/api/v1/venues/31"
+        },
+        "springVenue": {
+          "id": 2526,
+          "link": "/api/v1/venues/2526"
+        },
+        "teamCode": "pit",
+        "fileCode": "pit",
+        "abbreviation": "PIT",
+        "teamName": "Pirates",
+        "locationName": "Pittsburgh",
+        "firstYearOfPlay": "1882",
+        "league": {
+          "id": 104,
+          "name": "National League",
+          "link": "/api/v1/league/104"
+        },
+        "division": {
+          "id": 205,
+          "name": "National League Central",
+          "link": "/api/v1/divisions/205"
+        },
+        "sport": {
+          "id": 1,
+          "link": "/api/v1/sports/1",
+          "name": "Major League Baseball"
+        },
+        "shortName": "Pittsburgh",
+        "franchiseName": "Pittsburgh",
+        "clubName": "Pirates",
+        "active": true
+      },
+      "primaryPosition": {
+        "code": "10",
+        "name": "Designated Hitter",
+        "type": "Hitter",
+        "abbreviation": "DH"
+      },
+      "useName": "Marcell",
+      "useLastName": "Ozuna",
+      "boxscoreName": "Ozuna",
+      "nickName": "The Big Bear",
+      "gender": "M",
+      "nameMatrilineal": "Idelfonso",
+      "isPlayer": true,
+      "isVerified": true,
+      "pronunciation": "oh-ZOO-nah",
+      "stats": [
+        {
+          "type": {
+            "displayName": "metricAverages"
+          },
+          "group": {
+            "displayName": "hitting"
+          },
+          "exemptions": [],
+          "splits": [
+            {
+              "season": "2024",
+              "stat": {
+                "metric": {
+                  "group": "hitting",
+                  "name": "launchSpeed",
+                  "averageValue": 92.1,
+                  "minValue": 43.3,
+                  "maxValue": 114.8,
+                  "unit": "MPH",
+                  "metricId": 1003
+                }
+              },
+              "player": {
+                "id": 542303,
+                "fullName": "Marcell Ozuna",
+                "link": "/api/v1/people/542303",
+                "firstName": "Marcell",
+                "lastName": "Ozuna",
+                "primaryPosition": {
+                  "code": "10",
+                  "name": "Designated Hitter",
+                  "type": "Hitter",
+                  "abbreviation": "DH"
+                }
+              },
+              "gameType": "R",
+              "numOccurrences": 439
+            }
+          ]
+        },
+        {
+          "type": {
+            "displayName": "season"
+          },
+          "group": {
+            "displayName": "hitting"
+          },
+          "exemptions": [],
+          "splits": [
+            {
+              "season": "2024",
+              "stat": {
+                "age": 33,
+                "gamesPlayed": 162,
+                "groundOuts": 121,
+                "airOuts": 136,
+                "runs": 96,
+                "doubles": 31,
+                "triples": 0,
+                "homeRuns": 39,
+                "strikeOuts": 170,
+                "baseOnBalls": 74,
+                "intentionalWalks": 2,
+                "hits": 183,
+                "hitByPitch": 3,
+                "avg": ".302",
+                "atBats": 606,
+                "obp": ".378",
+                "slg": ".546",
+                "ops": ".924",
+                "caughtStealing": 0,
+                "stolenBases": 1,
+                "stolenBasePercentage": "1.000",
+                "caughtStealingPercentage": ".000",
+                "groundIntoDoublePlay": 23,
+                "numberOfPitches": 2875,
+                "plateAppearances": 688,
+                "totalBases": 331,
+                "rbi": 104,
+                "leftOnBase": 240,
+                "sacBunts": 0,
+                "sacFlies": 4,
+                "babip": ".359",
+                "groundOutsToAirouts": "0.89",
+                "catchersInterference": 1,
+                "atBatsPerHomeRun": "15.54"
+              },
+              "team": {
+                "id": 144,
+                "name": "Atlanta Braves",
+                "link": "/api/v1/teams/144"
+              },
+              "player": {
+                "id": 542303,
+                "fullName": "Marcell Ozuna",
+                "link": "/api/v1/people/542303"
+              },
+              "league": {
+                "id": 104,
+                "name": "National League",
+                "link": "/api/v1/league/104"
+              },
+              "sport": {
+                "id": 1,
+                "link": "/api/v1/sports/1",
+                "abbreviation": "MLB"
+              },
+              "gameType": "R"
+            }
+          ]
+        }
+      ],
+      "mlbDebutDate": "2013-04-30",
+      "batSide": {
+        "code": "R",
+        "description": "Right"
+      },
+      "pitchHand": {
+        "code": "R",
+        "description": "Right"
+      },
+      "nameFirstLast": "Marcell Ozuna",
+      "nameSlug": "marcell-ozuna-542303",
+      "firstLastName": "Marcell Ozuna",
+      "lastFirstName": "Ozuna, Marcell",
+      "lastInitName": "Ozuna, M",
+      "initLastName": "M Ozuna",
+      "fullFMLName": "Marcell Ozuna",
+      "fullLFMName": "Ozuna, Marcell",
+      "strikeZoneTop": 3.256,
+      "strikeZoneBottom": 1.643
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # go-mlb
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/pmurley/go-mlb.svg)](https://pkg.go.dev/github.com/pmurley/go-mlb)
+[![Go Report Card](https://goreportcard.com/badge/github.com/pmurley/go-mlb)](https://goreportcard.com/report/github.com/pmurley/go-mlb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/pmurley/go-mlb)](https://github.com/pmurley/go-mlb/releases)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/pmurley/go-mlb)](go.mod)
+
 A comprehensive Go SDK for the unauthenticated portions of the MLB Stats API. Provides idiomatic, type-safe access to baseball data — teams, players, schedules, live game feeds, stats, standings, and more.
 
 > **Disclaimer:** This library is not affiliated with, endorsed by, or sponsored by Major League Baseball (MLB) or MLB Advanced Media. All MLB data accessed through this SDK is subject to MLB's [copyright notice](http://gdx.mlb.com/components/copyright.txt) and terms of service. A rate limiter is included by default (10 req/s), but users are ultimately responsible for using this SDK respectfully and in compliance with MLB's terms.

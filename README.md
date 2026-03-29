@@ -25,6 +25,27 @@ go get github.com/pmurley/go-mlb
 
 Requires Go 1.25.2+.
 
+## Examples
+
+Runnable examples in [`examples/`](examples/) — each is a standalone `main.go`:
+
+| Example | What it demonstrates |
+|---------|---------------------|
+| [`quickstart`](examples/quickstart/main.go) | Create a client, list all MLB teams |
+| [`player_stats`](examples/player_stats/main.go) | Look up a player and fetch season hitting stats |
+| [`todays_schedule`](examples/todays_schedule/main.go) | Today's games with live scores and status |
+| [`live_game`](examples/live_game/main.go) | Inning-by-inning linescore from a completed game |
+| [`standings`](examples/standings/main.go) | Division standings with W/L/PCT/GB |
+| [`team_roster`](examples/team_roster/main.go) | Active roster with positions and jersey numbers |
+| [`league_leaders`](examples/league_leaders/main.go) | Top 10 HR and batting average leaderboards |
+| [`statcast`](examples/statcast/main.go) | Sabermetrics (WAR, wOBA) and batted ball exit velo/launch angle |
+| [`reviews`](examples/reviews/main.go) | 2026 ABS (Automated Ball-Strike) challenge summary |
+| [`transactions`](examples/transactions/main.go) | Recent trades and free agent signings |
+
+```
+go run ./examples/quickstart/
+```
+
 ## Usage
 
 ### Creating a client
@@ -209,24 +230,4 @@ Or disable caching entirely:
 client := mlb.NewClient(mlb.WithCache(nil))
 ```
 
-## Examples
-
-Runnable examples live in [`examples/`](examples/). Each is a standalone `main.go`:
-
-| Example | What it demonstrates |
-|---------|---------------------|
-| [`quickstart`](examples/quickstart) | Create a client, list all MLB teams |
-| [`player_stats`](examples/player_stats) | Look up a player and fetch season hitting stats |
-| [`todays_schedule`](examples/todays_schedule) | Today's games with live scores and status |
-| [`live_game`](examples/live_game) | Inning-by-inning linescore from a completed game |
-| [`standings`](examples/standings) | Division standings with W/L/PCT/GB |
-| [`team_roster`](examples/team_roster) | Active roster with positions and jersey numbers |
-| [`league_leaders`](examples/league_leaders) | Top 10 HR and batting average leaderboards |
-| [`statcast`](examples/statcast) | Sabermetrics (WAR, wOBA) and batted ball exit velo/launch angle |
-| [`reviews`](examples/reviews) | 2026 ABS (Automated Ball-Strike) challenge summary |
-| [`transactions`](examples/transactions) | Recent trades and free agent signings |
-
-```
-go run ./examples/quickstart/
-```
 

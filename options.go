@@ -113,9 +113,10 @@ type RequestOption func(*requestConfig)
 // requestConfig holds per-request parameters that are applied on top of client
 // defaults.
 type requestConfig struct {
-	queryParams map[string]string
-	noCache     bool
-	cacheTTL    time.Duration
+	queryParams         map[string]string
+	repeatedQueryParams map[string][]string
+	noCache             bool
+	cacheTTL            time.Duration
 }
 
 // newRequestConfig applies options to a zero-value requestConfig. Used by
@@ -136,6 +137,19 @@ func setQueryParam(key, value string) RequestOption {
 			cfg.queryParams = make(map[string]string)
 		}
 		cfg.queryParams[key] = value
+	}
+}
+
+// addRepeatedQueryParam returns a RequestOption that appends a value to a
+// repeated query parameter. Unlike setQueryParam which overwrites, this allows
+// the same key to appear multiple times in the URL (e.g., key=a&key=b). Some
+// MLB API endpoints require this format instead of comma-separated values.
+func addRepeatedQueryParam(key, value string) RequestOption {
+	return func(cfg *requestConfig) {
+		if cfg.repeatedQueryParams == nil {
+			cfg.repeatedQueryParams = make(map[string][]string)
+		}
+		cfg.repeatedQueryParams[key] = append(cfg.repeatedQueryParams[key], value)
 	}
 }
 
@@ -165,6 +179,13 @@ func WithSportID(id int) RequestOption {
 // joined as a comma-separated string in the "leagueId" query parameter.
 func WithLeagueID(ids ...int) RequestOption {
 	return setQueryParam("leagueId", joinInts(ids))
+}
+
+// WithLeagueIDs filters results to one or more league IDs using the "leagueIds"
+// (plural) query parameter. Some endpoints like /league and /league/{id}/allStarBallot
+// use this parameter instead of the singular "leagueId".
+func WithLeagueIDs(ids ...int) RequestOption {
+	return setQueryParam("leagueIds", joinInts(ids))
 }
 
 // WithTeamID filters results to one or more team IDs. Multiple IDs are joined
@@ -267,6 +288,13 @@ func WithStatGroup(groups ...models.StatGroup) RequestOption {
 	return setQueryParam("group", strings.Join(parts, ","))
 }
 
+// WithLeaderStatGroup filters leaderboard results to a specific stat group.
+// Maps to the "statGroup" query parameter used by /stats/leaders (distinct from
+// the "group" parameter used by /stats).
+func WithLeaderStatGroup(group models.StatGroup) RequestOption {
+	return setQueryParam("statGroup", string(group))
+}
+
 // WithLeaderCategories sets the statistical categories for leaderboard queries.
 // Multiple categories are joined with commas in the "leaderCategories" query parameter.
 func WithLeaderCategories(cats ...string) RequestOption {
@@ -309,6 +337,19 @@ func WithSitCodes(codes ...string) RequestOption {
 // parameter.
 func WithPlayerPool(pool string) RequestOption {
 	return setQueryParam("playerPool", pool)
+}
+
+// WithLeaderGameTypes sets the game type filter for leaderboard queries.
+// Maps to the "leaderGameTypes" query parameter.
+func WithLeaderGameTypes(gameType string) RequestOption {
+	return setQueryParam("leaderGameTypes", gameType)
+}
+
+// WithPlayerActive filters leaderboard results by player active status.
+// Use "Y" for active players only, "N" for inactive. Maps to the
+// "playerActive" query parameter.
+func WithPlayerActive(status string) RequestOption {
+	return setQueryParam("playerActive", status)
 }
 
 // WithPersonIDs filters results to the given person IDs. Multiple IDs are
@@ -415,6 +456,25 @@ func WithTimecode(tc string) RequestOption {
 	return setQueryParam("timecode", tc)
 }
 
+// WithStartTimecode sets the starting timecode for diffPatch requests.
+// Format: YYYYMMDD_HHMMSS. Maps to the "startTimecode" query parameter.
+func WithStartTimecode(tc string) RequestOption {
+	return setQueryParam("startTimecode", tc)
+}
+
+// WithEndTimecode sets the ending timecode for diffPatch requests.
+// Format: YYYYMMDD_HHMMSS. Maps to the "endTimecode" query parameter.
+func WithEndTimecode(tc string) RequestOption {
+	return setQueryParam("endTimecode", tc)
+}
+
+// WithLanguage sets the language for translated content (e.g., play descriptions).
+// Example values: "es" (Spanish). Invalid codes silently fall back to English.
+// Maps to the "language" query parameter.
+func WithLanguage(lang string) RequestOption {
+	return setQueryParam("language", lang)
+}
+
 // WithLeagueListID sets the league list shorthand for queries that accept it.
 // Known values include "mlb" (30 MLB teams), "mlb_hist", and "milb_full"
 // (minor league teams). Maps to the "leagueListId" query parameter.
@@ -439,4 +499,148 @@ func WithStandingsTypes(types ...models.StandingsType) RequestOption {
 		parts[i] = string(st)
 	}
 	return setQueryParam("standingsTypes", strings.Join(parts, ","))
+}
+
+// WithDivisionID filters results to one or more division IDs. Multiple IDs are
+// joined as a comma-separated string in the "divisionId" query parameter.
+func WithDivisionID(ids ...int) RequestOption {
+	return setQueryParam("divisionId", joinInts(ids))
+}
+
+// WithDivisionIDs filters results to one or more division IDs using the
+// "divisionIds" (plural) query parameter. Some endpoints like /transactions
+// use this parameter instead of the singular "divisionId".
+func WithDivisionIDs(ids ...int) RequestOption {
+	return setQueryParam("divisionIds", joinInts(ids))
+}
+
+// WithTransactionIDs looks up specific transactions by their IDs. Multiple IDs
+// are joined as a comma-separated string in the "transactionIds" query parameter.
+func WithTransactionIDs(ids ...int) RequestOption {
+	return setQueryParam("transactionIds", joinInts(ids))
+}
+
+// WithTransactionTypes filters transactions to the given type codes (e.g.,
+// "TR" for trades, "SFA" for free agent signings). Multiple codes are joined
+// with commas in the "transactionTypes" query parameter.
+func WithTransactionTypes(types ...string) RequestOption {
+	return setQueryParam("transactionTypes", strings.Join(types, ","))
+}
+
+// WithIncludeInactive includes inactive/historical entities in the response
+// when set to true. Maps to the "includeInactive" query parameter.
+func WithIncludeInactive(include bool) RequestOption {
+	return setQueryParam("includeInactive", fmt.Sprintf("%t", include))
+}
+
+// WithIncludeEvents includes event venues in venue list results. Maps to the
+// "includeEvents" query parameter.
+func WithIncludeEvents(include bool) RequestOption {
+	return setQueryParam("includeEvents", fmt.Sprintf("%t", include))
+}
+
+// WithRound filters results to a specific draft round. Round identifiers are
+// strings: numeric rounds ("1", "2") and special rounds ("PPI", "CB-A", "CB-B",
+// "1C", "2C", "4C"). Maps to the "round" query parameter.
+func WithRound(round string) RequestOption {
+	return setQueryParam("round", round)
+}
+
+// WithPosition filters results by position abbreviation (e.g., "C", "P", "SS").
+// Maps to the "position" query parameter.
+func WithPosition(pos string) RequestOption {
+	return setQueryParam("position", pos)
+}
+
+// WithCountry filters results by country code (e.g., "USA", "AUS"). Maps to
+// the "country" query parameter.
+func WithCountry(country string) RequestOption {
+	return setQueryParam("country", country)
+}
+
+// WithState filters results by state code (e.g., "CA", "TX"). Maps to the
+// "state" query parameter.
+func WithState(state string) RequestOption {
+	return setQueryParam("state", state)
+}
+
+// WithDrafted filters draft prospects by drafted status. true = only drafted
+// players, false = only undrafted. Maps to the "drafted" query parameter.
+func WithDrafted(drafted bool) RequestOption {
+	return setQueryParam("drafted", fmt.Sprintf("%t", drafted))
+}
+
+// WithPlayerID filters results by MLB person ID. Maps to the "playerId"
+// query parameter.
+func WithPlayerID(id int) RequestOption {
+	return setQueryParam("playerId", fmt.Sprintf("%d", id))
+}
+
+// WithBisPlayerID filters results by BIS (Baseball Info Solutions) player ID.
+// Maps to the "bisPlayerId" query parameter.
+func WithBisPlayerID(id int) RequestOption {
+	return setQueryParam("bisPlayerId", fmt.Sprintf("%d", id))
+}
+
+// WithSortBy sets the sort field for paginated results (e.g., "pickNumber",
+// "rank"). Maps to the "sortBy" query parameter.
+func WithSortBy(field string) RequestOption {
+	return setQueryParam("sortBy", field)
+}
+
+// WithOrgType filters milestones by organization level. Common values are "S"
+// (Sport/MLB-wide), "T" (Team), "L" (League). Also accepts full names:
+// "Sport", "Team", "League" (case-insensitive). Maps to the "orgType" query
+// parameter.
+func WithOrgType(orgType string) RequestOption {
+	return setQueryParam("orgType", orgType)
+}
+
+// WithMilestoneStatistics filters milestones to specific statistic IDs (e.g.,
+// 1009 for Home Runs, 1007 for Hits). Each ID is added as a separate repeated
+// query parameter, as the API requires repeated params (not comma-separated).
+// Maps to the "milestoneStatistics" query parameter.
+func WithMilestoneStatistics(ids ...int) RequestOption {
+	return func(cfg *requestConfig) {
+		if cfg.repeatedQueryParams == nil {
+			cfg.repeatedQueryParams = make(map[string][]string)
+		}
+		for _, id := range ids {
+			cfg.repeatedQueryParams["milestoneStatistics"] = append(
+				cfg.repeatedQueryParams["milestoneStatistics"], fmt.Sprintf("%d", id))
+		}
+	}
+}
+
+// WithMilestoneValues filters milestones to specific target values (e.g., 500
+// for the 500-homer club). Maps to the "milestoneValues" query parameter.
+func WithMilestoneValues(values ...int) RequestOption {
+	return setQueryParam("milestoneValues", joinInts(values))
+}
+
+// WithMilestoneTypes filters milestones by type code: "C" (Cumulative) or "T"
+// (Top-n). Maps to the "milestoneTypes" query parameter.
+func WithMilestoneTypes(typeCode string) RequestOption {
+	return setQueryParam("milestoneTypes", typeCode)
+}
+
+// WithMilestoneStatGroup filters milestones by stat category: "hitting",
+// "pitching", or "running". Maps to the "statGroup" query parameter on
+// the milestones endpoint.
+func WithMilestoneStatGroup(group string) RequestOption {
+	return setQueryParam("statGroup", group)
+}
+
+// WithShowFirsts includes milestones with value=1 (first HR, first save, etc.)
+// when set to true. By default these are excluded. Maps to the "showFirsts"
+// query parameter.
+func WithShowFirsts(show bool) RequestOption {
+	return setQueryParam("showFirsts", fmt.Sprintf("%t", show))
+}
+
+// WithIsLastAchievement filters to milestones where isLastAchievementStatus is
+// true — the most recent milestone in each stat progression. Maps to the
+// "isLastAchievement" query parameter.
+func WithIsLastAchievement(isLast bool) RequestOption {
+	return setQueryParam("isLastAchievement", fmt.Sprintf("%t", isLast))
 }

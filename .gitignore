@@ -6,6 +6,7 @@ design/
 docs/
 tmp/
 examples/
+cmd/
 
 # IDE
 .idea/

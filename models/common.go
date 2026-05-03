@@ -1,13 +1,15 @@
 package models
 
 // TeamReference is a lightweight team identifier embedded in API responses.
-// When hydrated, the full Team type is used instead. Some endpoints (e.g.,
-// playsByInning hits) return additional fields like SpringLeague and
-// AllStarStatus even on otherwise minimal team objects.
+// When hydrated (e.g. WithHydrate("team")), the full Team object is returned
+// inline; the additional fields below (Abbreviation in particular) are
+// populated then. Some endpoints (e.g. playsByInning hits) also return
+// SpringLeague and AllStarStatus even on otherwise minimal team objects.
 type TeamReference struct {
 	ID            int              `json:"id"`
 	Name          string           `json:"name,omitempty"`
 	Link          string           `json:"link"`
+	Abbreviation  string           `json:"abbreviation,omitempty"`
 	SpringLeague  *LeagueReference `json:"springLeague,omitempty"`
 	AllStarStatus string           `json:"allStarStatus,omitempty"`
 }
@@ -46,10 +48,14 @@ type LeagueReference struct {
 }
 
 // SportReference is a lightweight sport identifier embedded in API responses.
+// Stat splits returned from the People stats endpoint include Abbreviation
+// (e.g. "MLB", "AAA", "AA", "A+", "A") to identify the level of play, so
+// callers grouping minor-league game logs by level can read it directly.
 type SportReference struct {
-	ID   int    `json:"id"`
-	Name string `json:"name,omitempty"`
-	Link string `json:"link"`
+	ID           int    `json:"id"`
+	Name         string `json:"name,omitempty"`
+	Link         string `json:"link"`
+	Abbreviation string `json:"abbreviation,omitempty"`
 }
 
 // GameReference is a lightweight game identifier embedded in stat splits
